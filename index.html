@@ -186,7 +186,7 @@ nav.tabs svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1
       <p class="lead" id="clead"></p>
       <ul class="perks">
         <li>Todos os esboços com mensagens liberados, com busca por tema e texto bíblico</li>
-        <li>Novos esboços toda segunda e quinta</li>
+        <li>Novos esboços com mensagens toda segunda e quinta</li>
         <li>Modo púlpito: letra grande e fundo preto para pregar</li>
         <li>Favoritos para montar sua série de mensagens</li>
       </ul>
@@ -260,7 +260,7 @@ function renderList(){
 function renderThemes(){
   const c={};D.forEach(x=>c[x.tema]=(c[x.tema]||0)+1);
   const T=Object.keys(c).sort((a,b)=>c[b]-c[a]);
-  $('#themes').innerHTML=T.map(t=>`<button class="th" data-t="${esc(t)}" aria-pressed="${t===tema}"><b>${esc(t)}</b><span>${c[t]} esboços</span></button>`).join('');
+  $('#themes').innerHTML=T.map(t=>`<button class="th" data-t="${esc(t)}" aria-pressed="${t===tema}"><b>${esc(t)}</b><span>${c[t]} ${c[t]===1?"esboço com mensagem":"esboços com mensagens"}</span></button>`).join('');
   $('#stats').innerHTML=`<span><b>${D.length}</b> esboços com mensagens</span><span>·</span><span><b>${T.length}</b> temas</span><span>·</span><span>novos toda segunda e quinta</span>`;
 }
 function renderWeek(){
