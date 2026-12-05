@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0a09">
+<meta name="description" content="Esboços com mensagens do Pr. Max Douglas, organizados por tema, com novos toda segunda e quinta.">
+<title>Construindo &amp; Compartilhando</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Great+Vibes&family=Inter:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<style>
+/* VOICE: nobre, sereno, de estudo — app pronto para a loja
+   IDEA: um estojo preto com letras douradas, como a capa de uma Bíblia de luxo
+   PICTURE: cartão do esboço da semana sobre a textura de manuscrito das capas
+   COLOUR and TYPE: preto quente, dourado em degradê como acento; Cinzel nos títulos, Literata na leitura, Inter na interface
+   LAYOUT: coluna única de app (máx. 560px), barra inferior, temas em cartões que deslizam */
+:root{color-scheme:dark;--bg:#0b0a09;--card:#161412;--card2:#1d1a17;--line:#2b2621;--ink:#f3eee6;--soft:#a39a8e;
+--gold:#d4b062;--gold2:#a9822e;--goldg:linear-gradient(135deg,#f1d68e,#c9a24d 45%,#9b7428)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.gt{background:var(--goldg);-webkit-background-clip:text;background-clip:text;color:transparent}
+.app{max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:90px;position:relative}
+header.top{padding:22px 18px 8px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.brand .sc{font:28px/1 "Great Vibes",cursive;color:var(--gold)}
+.brand h1{font:700 21px/1.15 Cinzel,Georgia,serif;margin:0 0 4px;letter-spacing:.04em}
+.brand small{display:block;font-size:12px;color:var(--soft);margin-top:4px;letter-spacing:.06em;text-transform:uppercase}
+.pill{border:1px solid var(--gold2);background:transparent;border-radius:99px;padding:8px 14px;font-size:13px;font-weight:600;color:var(--gold);min-height:38px;white-space:nowrap}
+.pill.ok{background:var(--goldg);color:#1a1205;border:0}
+.week{margin:14px 16px 0;position:relative;display:block;width:calc(100% - 32px);text-align:left;border:1px solid #3a3226;border-radius:20px;overflow:hidden;cursor:pointer;
+ background:linear-gradient(180deg,rgba(11,10,9,.15),rgba(11,10,9,.92) 75%),url(textura.jpg) center/cover,#000;padding:84px 22px 22px;color:var(--ink);box-shadow:0 18px 40px -18px #000}
+.week .k{font:600 12px Inter;color:var(--gold);letter-spacing:.12em;text-transform:uppercase}
+.week .sc{font:30px/1 "Great Vibes";color:var(--gold);display:block;margin-top:6px}
+.week h2{font:700 clamp(22px,6vw,28px)/1.15 Cinzel,serif;margin:6px 0 8px;text-wrap:balance}
+.week p{margin:0;font-size:14px;color:var(--soft)}
+.new{display:inline-block;background:var(--goldg);color:#1a1205;border-radius:6px;font-size:11px;font-weight:700;padding:2px 8px;margin-left:8px;letter-spacing:0;text-transform:none;vertical-align:2px}
+.stats{display:flex;gap:8px;padding:14px 16px 0;font-size:12px;color:var(--soft);flex-wrap:wrap}
+.stats b{color:var(--gold);font-weight:600}
+.sec{display:flex;justify-content:space-between;align-items:baseline;padding:22px 18px 10px}
+.sec h3{margin:0;font:700 15px Cinzel,serif;letter-spacing:.06em}
+.sec button{background:none;border:0;color:var(--gold);font-size:13px;min-height:36px}
+.themes{display:flex;gap:10px;overflow-x:auto;padding:0 16px 4px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.themes::-webkit-scrollbar{display:none}
+.th{flex:none;width:142px;height:112px;scroll-snap-align:start;border-radius:16px;border:1px solid var(--line);background:linear-gradient(160deg,var(--card2),#0f0e0c);text-align:left;padding:14px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.th::after{content:"";position:absolute;right:-18px;top:-18px;width:64px;height:64px;border-radius:50%;border:1px solid #4a3d24}
+.th b{font:600 14px/1.25 Inter;color:var(--ink)}
+.th span{font-size:12px;color:var(--gold)}
+.th[aria-pressed=true]{border-color:var(--gold);background:linear-gradient(160deg,#2a2213,#110e09)}
+.search{margin:6px 16px 8px;position:relative}
+.search input{width:100%;font-size:16px;padding:13px 14px 13px 44px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:50px}
+.search input::placeholder{color:#7d756b}
+.search svg{position:absolute;left:15px;top:16px;width:18px;height:18px;stroke:var(--gold)}
+.meta{display:flex;justify-content:space-between;align-items:center;padding:4px 18px 4px;font-size:13px;color:var(--soft);gap:10px;flex-wrap:wrap}
+.meta select{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 8px;min-height:38px}
+.fbadge{display:none;align-items:center;gap:6px;border:1px solid var(--gold2);color:var(--gold);border-radius:99px;padding:3px 4px 3px 10px;font-size:12px}
+.fbadge.on{display:inline-flex}.fbadge button{background:none;border:0;color:var(--gold);min-width:28px;min-height:28px}
+ul.list{list-style:none;margin:0;padding:0 16px}
+.item{display:grid;grid-template-columns:46px minmax(0,1fr) 26px;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 2px;min-height:68px}
+.num{width:46px;height:46px;border-radius:12px;border:1px solid #3a3226;display:grid;place-items:center;font:600 15px Cinzel,serif;color:var(--gold);background:var(--card)}
+.item b{display:block;font:600 15px/1.3 Literata,serif;color:var(--ink)}
+.item span.m{font-size:12.5px;color:var(--soft)}
+.ico{width:22px;height:22px;stroke:var(--soft);fill:none;stroke-width:1.7}
+.ico.fav{fill:var(--gold);stroke:var(--gold)}.ico.lk{stroke:var(--gold2)}
+.empty{text-align:center;color:var(--soft);padding:40px 20px}
+nav.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;display:grid;grid-template-columns:repeat(3,1fr);background:rgba(11,10,9,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav.tabs button{background:none;border:0;padding:10px 0 12px;font-size:11.5px;display:grid;justify-items:center;gap:3px;color:#8a8277;min-height:62px;letter-spacing:.03em}
+nav.tabs button[aria-current=true]{color:var(--gold)}
+nav.tabs svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7}
+.page{padding:24px 18px}
+.page h2{font:700 26px/1.15 Cinzel,serif;margin:0 0 6px}
+.page p.lead{color:var(--soft);margin:0 0 18px}
+.plans{display:grid;gap:12px;margin:16px 0}
+.plan{border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);text-align:left;width:100%}
+.plan[aria-pressed=true]{border-color:var(--gold);background:linear-gradient(160deg,#2a2213,#141009)}
+.plan b{font:700 18px Cinzel,serif;white-space:nowrap;color:var(--gold)}
+.plan small{display:block;color:var(--soft);font-size:13px}
+.cta{width:100%;background:var(--goldg);color:#1a1205;border:0;border-radius:14px;padding:15px;font-weight:700;font-size:16px;min-height:54px;letter-spacing:.02em}
+.ghost{width:100%;background:none;border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:10px;min-height:50px;color:var(--soft)}
+.perks{margin:18px 0;padding:0;list-style:none;display:grid;gap:10px}
+.perks li{padding-left:28px;position:relative}
+.perks li::before{content:"";position:absolute;left:4px;top:6px;width:12px;height:7px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+.reader{position:fixed;inset:0;background:var(--bg);z-index:10;overflow-y:auto;display:none}
+.reader.on{display:block}
+.rbar{position:sticky;top:0;background:rgba(11,10,9,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:2px;padding:6px 8px;z-index:2;color:var(--ink)}
+.rbar button{background:none;border:0;min-width:44px;min-height:44px;border-radius:10px;display:grid;place-items:center;font-weight:600;color:var(--ink)}
+.rbar button.on{color:var(--gold)}
+.rbar .sp{flex:1}
+.rhead{position:relative;padding:34px 20px 22px;background:linear-gradient(180deg,rgba(11,10,9,.25),var(--bg) 92%),url(textura.jpg) center/cover;border-bottom:1px solid var(--line)}
+.rhead .sc{font:30px/1 "Great Vibes";color:var(--gold)}
+.rhead h2{font:700 calc(25px * var(--z,1) * var(--pz,1))/1.15 Cinzel,serif;margin:8px 0 12px;text-wrap:balance}
+.rhead .n{font:600 11.5px Inter;color:var(--soft);letter-spacing:.1em;text-transform:uppercase}
+.base{display:inline-block;border:1px solid var(--gold2);border-radius:99px;padding:5px 14px;font:500 14px Inter;color:var(--gold)}
+.rbody{max-width:660px;margin:0 auto;padding:20px 20px 90px;font-family:Literata,Georgia,serif;font-size:calc(17px * var(--z,1) * var(--pz,1));line-height:1.65;-webkit-user-select:none;user-select:none;color:#e9e3d9}
+.rbody h3{font:600 12px Inter;color:var(--gold);margin:26px 0 8px;letter-spacing:.14em;text-transform:uppercase}
+.rbody p{margin:0 0 12px}
+.rbody .t{margin:20px 0 8px;padding:12px 14px;background:var(--card);border-left:3px solid var(--gold);border-radius:4px 12px 12px 4px;color:var(--ink)}
+.rbody .s{margin:10px 0 6px 12px}
+.rbody .i{margin:4px 0 4px 30px}
+.rbody .note{margin:6px 0 6px 20px;font-size:inherit;font-style:italic;color:#d9d1c4}
+.rbody .lq{margin:6px 0 6px 16px;font-style:italic;color:var(--soft)}
+.wm{font:12px Inter,sans-serif;color:#7d756b;border-top:1px solid var(--line);margin-top:34px;padding-top:12px}
+.reader.pulpit{--bg:#000}
+.reader.pulpit .rbody{--pz:1.28;color:#fff}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:20;display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet>div{background:#141210;border-top:1px solid var(--gold2);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:24px 18px calc(22px + env(safe-area-inset-bottom))}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--goldg);color:#1a1205;font-weight:600;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:30}
+.toast.on{opacity:1}
+.splash{position:fixed;inset:0;z-index:50;background:#000 url(textura.jpg) center/cover;display:grid;place-items:center;text-align:center;transition:opacity .6s}
+.splash::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.2),#000 75%)}
+.splash div{position:relative;animation:rise 1.1s ease-out both}
+.splash .sc{font:38px/1 "Great Vibes";color:var(--gold)}
+.splash h1{font:700 30px/1.15 Cinzel,serif;margin:0 0 10px;letter-spacing:.05em}
+.splash small{display:block;margin-top:14px;color:var(--soft);letter-spacing:.2em;font-size:12px;text-transform:uppercase}
+.splash.out{opacity:0;pointer-events:none}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.splash div{animation:none}.toast,.splash{transition:none}}
+.form{display:grid;gap:10px;margin:8px 0 6px}
+.form label{font-size:13px;color:var(--soft)}
+.form input{font-size:16px;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:50px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="splash" id="splash" aria-hidden="true"><div><h1 class="gt">CONSTRUINDO &amp;<br>COMPARTILHANDO</h1><span class="sc">Esboços com Mensagens</span><small>Pr. Max Douglas</small></div></div>
+<div class="app">
+  <section id="v-inicio">
+    <header class="top">
+      <div class="brand"><h1 class="gt">Construindo &amp; Compartilhando</h1><div class="sc">Esboços com Mensagens</div><small>Pr. Max Douglas</small></div>
+      <button class="pill" id="sub-pill">Entrar</button>
+    </header>
+    <button class="week" id="week" hidden></button>
+    <div class="stats" id="stats"></div>
+    <div class="sec"><h3>Temas</h3><button id="all-themes">Ver todos</button></div>
+    <div class="themes" id="themes"></div>
+    <div class="sec"><h3>Acervo</h3></div>
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Buscar por tema, título ou texto bíblico" aria-label="Buscar esboços com mensagens">
+    </div>
+    <div class="meta"><span id="count"></span><span class="fbadge" id="fbadge"><span id="ftxt"></span><button id="fclear" aria-label="Limpar filtro">✕</button></span>
+      <select id="ord" aria-label="Ordenar"><option value="n">Mais recentes</option><option value="livro">Ordem bíblica</option><option value="az">A–Z</option></select>
+    </div>
+    <ul class="list" id="list"><li class="empty">Carregando…</li></ul>
+  </section>
+
+  <section id="v-favoritos" class="page" hidden>
+    <h2 class="gt">Favoritos</h2>
+    <p class="lead">Os esboços com mensagens que você marcou para pregar ou estudar.</p>
+    <ul class="list" id="favlist" style="padding:0"></ul>
+  </section>
+
+  <section id="v-conta" class="page" hidden>
+    <div id="c-fora">
+      <h2 class="gt">Entrar</h2>
+      <p class="lead">Já é assinante? Entre com o <b>mesmo e-mail usado na compra</b>. Enviaremos um código de acesso.</p>
+      <form id="f-email" class="form">
+        <label for="email">E-mail</label>
+        <input id="email" type="email" autocomplete="email" required placeholder="seuemail@exemplo.com">
+        <button class="cta" type="submit">Receber código</button>
+      </form>
+      <form id="f-codigo" class="form" hidden>
+        <label for="codigo">Código recebido por e-mail</label>
+        <input id="codigo" inputmode="numeric" autocomplete="one-time-code" required maxlength="10" placeholder="000000">
+        <button class="cta" type="submit">Entrar</button>
+        <button class="ghost" type="button" id="b-voltar">Usar outro e-mail</button>
+      </form>
+      <form id="f-senha" class="form" hidden>
+        <label for="em2">E-mail</label><input id="em2" type="email" autocomplete="email" required>
+        <label for="pw">Senha</label><input id="pw" type="password" autocomplete="current-password" required>
+        <button class="cta" type="submit">Entrar</button>
+      </form>
+      <button class="ghost" type="button" id="b-senha" style="border:0;font-size:13px">Entrar com senha</button>
+      <p class="note" id="c-msg" role="status"></p>
+    </div>
+    <div id="c-dentro" hidden>
+      <h2 class="gt" id="ctitle">Minha conta</h2>
+      <p class="lead" id="clead"></p>
+      <ul class="perks">
+        <li>Todos os esboços com mensagens liberados, com busca por tema e texto bíblico</li>
+        <li>Novos esboços toda segunda e quinta</li>
+        <li>Modo púlpito: letra grande e fundo preto para pregar</li>
+        <li>Favoritos para montar sua série de mensagens</li>
+      </ul>
+      <button class="ghost" id="b-sair">Sair</button>
+    </div>
+    <div id="c-assinar" hidden>
+      <a class="cta" id="a-assinar" href="#" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:14px">Assinar agora</a>
+    </div>
+    <p class="note" id="c-suporte"></p>
+    <p class="note"><a href="privacidade.html" style="color:var(--soft)">Política de privacidade</a></p>
+  </section>
+</div>
+
+<nav class="tabs" aria-label="Navegação">
+  <button data-v="inicio" aria-current="true"><svg viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/></svg>Acervo</button>
+  <button data-v="favoritos"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Favoritos</button>
+  <button data-v="conta"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Conta</button>
+</nav>
+
+<div class="reader" id="reader" role="dialog" aria-label="Esboço com mensagem">
+  <div class="rbar">
+    <button id="back" aria-label="Voltar"><svg class="ico" viewBox="0 0 24 24" style="stroke:currentColor"><path d="m15 5-7 7 7 7"/></svg></button>
+    <span class="sp"></span>
+    <button id="zm" aria-label="Diminuir letra">A−</button>
+    <button id="zp" aria-label="Aumentar letra">A+</button>
+    <button id="pul" aria-label="Modo púlpito"><svg class="ico" viewBox="0 0 24 24" style="stroke:currentColor"><path d="M12 3v3M5.6 5.6l2.1 2.1M3 12h3M18.4 5.6l-2.1 2.1M21 12h-3"/><path d="M6 20h12M8 20v-4a4 4 0 0 1 8 0v4"/></svg></button>
+    <button id="fav" aria-label="Favoritar"><svg class="ico" id="favico" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
+  </div>
+  <div class="rhead" id="rhead"></div>
+  <article class="rbody" id="rbody"></article>
+</div>
+
+<div class="sheet" id="sheet"><div>
+  <h2 class="gt" style="font:700 22px/1.2 Cinzel,serif;margin:0 0 8px">Este esboço com mensagem é para assinantes</h2>
+  <p style="color:var(--soft);margin:0 0 18px" id="sheettxt"></p>
+  <button class="cta" id="sheetgo">Entrar</button>
+  <button class="ghost" id="sheetx">Agora não</button>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const C=window.APP_CONFIG||{};
+try{if(document.referrer.startsWith('android-app://'))sessionStorage.setItem('loja','1');if(sessionStorage.getItem('loja')==='1')C.MODO_LOJA=true}catch(e){}
+const DEMO=!C.SUPABASE_URL;
+const sb=DEMO?null:window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const BOOKS=['Gênesis','Êxodo','Levítico','Números','Deuteronômio','Josué','Juízes','Rute','1 Samuel','2 Samuel','1 Reis','2 Reis','1 Crônicas','2 Crônicas','Esdras','Neemias','Ester','Jó','Salmos','Provérbios','Eclesiastes','Cantares','Isaías','Jeremias','Lamentações','Ezequiel','Daniel','Oséias','Joel','Amós','Obadias','Jonas','Miquéias','Naum','Habacuque','Sofonias','Ageu','Zacarias','Malaquias','Mateus','Marcos','Lucas','João','Atos','Romanos','1 Coríntios','2 Coríntios','Gálatas','Efésios','Filipenses','Colossenses','1 Tessalonicenses','2 Tessalonicenses','1 Timóteo','2 Timóteo','Tito','Filemom','Hebreus','Tiago','1 Pedro','2 Pedro','1 João','2 João','3 João','Judas','Apocalipse'];
+let D=[],FULL={},tema='',sub=false,email='',favs=store.get('favs',[]),z=store.get('z',1),cur=null,WEEK=null,pendente=null;
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const open_=x=>!!x&&(x.gratuito||sub);
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)};
+const lockIco='<svg class="ico lk" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const favIco='<svg class="ico fav" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
+const row=x=>`<li><button class="item" data-n="${x.id}"><span class="num">${x.n}</span><span><b>${esc(x.titulo)}${x.id===WEEK?'<span class="new">Novo</span>':''}${x.gratuito&&!sub?'<span class="new" style="background:none;border:1px solid var(--gold2);color:var(--gold)">Grátis</span>':''}</b><span class="m">Vol. ${x.vol} · ${esc(x.texto||'Texto a critério')} · ${esc(x.tema)}</span></span>${!open_(x)?lockIco:favs.includes(x.id)?favIco:''}</button></li>`;
+function renderList(){
+  const q=norm($('#q').value.trim());
+  let L=D.filter(x=>!tema||x.tema===tema);
+  if(q)L=L.filter(x=>x._s.includes(q));
+  const o=$('#ord').value;
+  if(o==='n')L.sort((a,b)=>(b.lib||'').localeCompare(a.lib||'')||(b.vol-a.vol)||(a.n-b.n));
+  else if(o==='az')L.sort((a,b)=>a.titulo.localeCompare(b.titulo,'pt'));
+  else L.sort((a,b)=>(BOOKS.indexOf(a.livro)+1||99)-(BOOKS.indexOf(b.livro)+1||99));
+  if(q){const sc=x=>norm(x.titulo).includes(q)?0:1;L.sort((a,b)=>sc(a)-sc(b))}
+  $('#count').textContent=L.length+(L.length===1?' esboço com mensagem':' esboços com mensagens');
+  $('#fbadge').classList.toggle('on',!!tema);$('#ftxt').textContent=tema;
+  $('#list').innerHTML=L.length?L.map(row).join(''):'<li class="empty">Nenhum esboço com mensagem encontrado.</li>';
+}
+function renderThemes(){
+  const c={};D.forEach(x=>c[x.tema]=(c[x.tema]||0)+1);
+  const T=Object.keys(c).sort((a,b)=>c[b]-c[a]);
+  $('#themes').innerHTML=T.map(t=>`<button class="th" data-t="${esc(t)}" aria-pressed="${t===tema}"><b>${esc(t)}</b><span>${c[t]} esboços</span></button>`).join('');
+  $('#stats').innerHTML=`<span><b>${D.length}</b> esboços com mensagens</span><span>·</span><span><b>${T.length}</b> temas</span><span>·</span><span>novos toda segunda e quinta</span>`;
+}
+function renderWeek(){
+  const w=D.find(x=>x.id===WEEK);const b=$('#week');if(!w){b.hidden=true;return}
+  b.hidden=false;b.dataset.n=w.id;
+  b.innerHTML=`<span class="k">Esboço com mensagem da semana<span class="new">Novo</span></span><span class="sc">esboço ${w.n}</span><h2>${esc(w.titulo)}</h2><p>${esc(w.texto||'')} · ${esc(w.tema)}</p>`;
+}
+function renderConta(){
+  const logado=!!email;
+  $('#sub-pill').textContent=sub?'Assinante':logado?'Minha conta':'Entrar';$('#sub-pill').classList.toggle('ok',sub);
+  $('#c-fora').hidden=logado;$('#c-dentro').hidden=!logado;
+  if(logado){
+    $('#ctitle').textContent=sub?'Você é assinante':'Assinatura não encontrada';
+    $('#clead').innerHTML=sub?`Conectado como <b>${esc(email)}</b>. Todos os esboços com mensagens estão liberados. Obrigado por apoiar este ministério.`
+      :`Conectado como <b>${esc(email)}</b>, mas não encontramos uma assinatura ativa para este e-mail. Confira se é o mesmo e-mail usado na compra.`;
+  }
+  const podeVender=!C.MODO_LOJA&&C.CHECKOUT_URL;
+  $('#c-assinar').hidden=!(podeVender&&!sub);if(podeVender)$('#a-assinar').href=C.CHECKOUT_URL;
+  $('#c-suporte').innerHTML=C.SUPORTE_EMAIL?`Dúvidas: <span style="user-select:all">${esc(C.SUPORTE_EMAIL)}</span>`:'';
+}
+function renderFavs(){const L=D.filter(x=>favs.includes(x.id));$('#favlist').innerHTML=L.length?L.map(row).join(''):'<li class="empty">Toque no marcador dentro de um esboço com mensagem para guardá-lo aqui.</li>'}
+function renderAll(){renderThemes();renderWeek();renderList();renderFavs();renderConta()}
+function show(v){for(const s of['inicio','favoritos','conta'])$('#v-'+s).hidden=s!==v;document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));window.scrollTo(0,0)}
+const blk=([k,h])=>k==='p'?`<p>${h}</p>`:`<div class="${k==='q'?'lq':k}">${h}</div>`;
+async function conteudo(id){
+  if(FULL[id])return FULL[id];
+  if(DEMO){return FULL[id]=D.find(x=>x.id===id)}
+  const {data,error}=await sb.from('esbocos').select('*').eq('id',id).maybeSingle();
+  if(error||!data)return null;return FULL[id]=data;
+}
+async function openReader(id){
+  const x=D.find(e=>e.id===id);if(!x)return;
+  if(!open_(x)){$('#sheettxt').textContent=`"${x.titulo}" faz parte do acervo para assinantes.${email?'':' Se já é assinante, entre com o e-mail da compra.'}`;$('#sheetgo').textContent=email?'Ver minha conta':'Entrar';$('#sheet').classList.add('on');return}
+  const f=await conteudo(id);
+  if(!f){toast('Não foi possível abrir. Verifique sua conexão ou entre novamente.');return}
+  cur=id;
+  $('#rhead').innerHTML=`<div class="n">Volume ${f.vol} · ${esc(f.tema)}</div><span class="sc">esboço ${f.n}</span><h2 class="gt">${esc(f.titulo)}</h2><span class="base">Texto: ${esc(f.texto||'a critério do pregador')}</span>`;
+  $('#rbody').innerHTML=`${(f.leitura||[]).map(blk).join('')}
+  ${(f.intro||[]).length?'<h3>Introdução</h3>'+f.intro.map(blk).join(''):''}${(f.corpo||[]).map(blk).join('')}
+  ${(f.conclusao||[]).length?'<h3>Conclusão</h3>'+f.conclusao.map(blk).join(''):''}
+  <div class="wm">© Max Douglas · Construindo &amp; Compartilhando – Esboços com Mensagens. Uso pessoal${email?' de '+esc(email):''}; é proibida a reprodução. Citações bíblicas: ACF.</div>`;
+  $('#reader').style.setProperty('--z',z);
+  $('#favico').classList.toggle('fav',favs.includes(id));
+  $('#reader').classList.add('on');$('#reader').scrollTop=0;document.body.style.overflow='hidden';
+  if(location.hash!=='#esboco-'+id)history.replaceState(null,'','#esboco-'+id);
+}
+function closeReader(){$('#reader').classList.remove('on');document.body.style.overflow='';cur=null;history.replaceState(null,'',location.pathname+location.search);renderList();renderFavs()}
+document.addEventListener('click',e=>{
+  const it=e.target.closest('[data-n]');if(it&&!e.target.closest('.reader')){openReader(+it.dataset.n);return}
+  const c=e.target.closest('[data-t]');if(c){tema=tema===c.dataset.t?'':c.dataset.t;renderThemes();renderList();if(tema)$('#q').scrollIntoView({behavior:'smooth',block:'start'});return}
+  const t=e.target.closest('nav.tabs button');if(t){show(t.dataset.v)}
+});
+$('#fclear').onclick=$('#all-themes').onclick=()=>{tema='';renderThemes();renderList()};
+$('#q').addEventListener('input',renderList);$('#ord').addEventListener('change',renderList);
+$('#sub-pill').onclick=()=>show('conta');
+$('#sheetgo').onclick=()=>{$('#sheet').classList.remove('on');show('conta')};
+$('#sheetx').onclick=()=>$('#sheet').classList.remove('on');
+$('#sheet').onclick=e=>{if(e.target.id==='sheet')$('#sheet').classList.remove('on')};
+$('#back').onclick=closeReader;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#sheet').classList.contains('on'))$('#sheet').classList.remove('on');else if(cur)closeReader()}});
+const setZ=d=>{z=Math.min(1.6,Math.max(.85,+(z+d).toFixed(2)));store.set('z',z);$('#reader').style.setProperty('--z',z)};
+$('#zm').onclick=()=>setZ(-.1);$('#zp').onclick=()=>setZ(.1);
+$('#pul').onclick=()=>{const on=$('#reader').classList.toggle('pulpit');$('#pul').classList.toggle('on',on);toast(on?'Modo púlpito ligado':'Modo púlpito desligado')};
+$('#fav').onclick=()=>{if(!cur)return;favs=favs.includes(cur)?favs.filter(n=>n!==cur):[...favs,cur];store.set('favs',favs);$('#favico').classList.toggle('fav',favs.includes(cur));toast(favs.includes(cur)?'Guardado nos favoritos':'Removido dos favoritos')};
+$('#rbody').addEventListener('copy',e=>{e.preventDefault();toast('Conteúdo protegido')});
+$('#rbody').addEventListener('contextmenu',e=>e.preventDefault());
+// login por código
+const msg=t=>$('#c-msg').textContent=t;
+$('#f-email').onsubmit=async e=>{e.preventDefault();const em=$('#email').value.trim().toLowerCase();if(!em)return;
+  if(DEMO){pendente=em;$('#f-email').hidden=true;$('#f-codigo').hidden=false;msg('Modo demonstração: digite qualquer código.');return}
+  msg('Enviando…');const {error}=await sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:true}});
+  if(error){msg('Não foi possível enviar agora: '+error.message);return}
+  pendente=em;$('#f-email').hidden=true;$('#f-codigo').hidden=false;msg('Enviamos um código para '+em+'. Confira também a caixa de spam.');$('#codigo').focus()};
+$('#b-senha').onclick=()=>{const on=$('#f-senha').hidden;$('#f-senha').hidden=!on;$('#f-email').hidden=on;$('#f-codigo').hidden=true;$('#b-senha').textContent=on?'Entrar com código por e-mail':'Entrar com senha';msg('')};
+$('#f-senha').onsubmit=async e=>{e.preventDefault();if(DEMO){email=$('#em2').value;sub=true;await carregar();return}
+  msg('Conferindo…');const {error}=await sb.auth.signInWithPassword({email:$('#em2').value.trim().toLowerCase(),password:$('#pw').value});
+  if(error){msg('E-mail ou senha incorretos.');return}$('#pw').value='';msg('');await carregar();toast(sub?'Bem-vindo! Acervo liberado.':'Entrou, mas sem assinatura ativa.')};
+$('#b-voltar').onclick=()=>{$('#f-codigo').hidden=true;$('#f-email').hidden=false;msg('')};
+$('#f-codigo').onsubmit=async e=>{e.preventDefault();const tk=$('#codigo').value.trim();if(!tk||!pendente)return;
+  if(DEMO){email=pendente;sub=true;store.set('demo_email',email);msg('');await carregar();toast('Bem-vindo!');return}
+  msg('Conferindo…');const {error}=await sb.auth.verifyOtp({email:pendente,token:tk,type:'email'});
+  if(error){msg('Código inválido ou vencido. Tente de novo.');return}
+  msg('');$('#codigo').value='';$('#f-codigo').hidden=true;$('#f-email').hidden=false;await carregar();toast(sub?'Bem-vindo! Acervo liberado.':'Entrou, mas sem assinatura ativa.')};
+$('#b-sair').onclick=async()=>{if(!DEMO)await sb.auth.signOut();else store.set('demo_email','');email='';sub=false;FULL={};await carregar();toast('Você saiu')};
+async function carregar(){
+  try{
+    if(DEMO){
+      const j=await (await fetch('esbocos-demo.json')).json();
+      const hoje=new Date(Date.now()-3*3600e3).toISOString().slice(0,10);
+      D=j.filter(x=>x.lib<=hoje||x.gratuito);email=store.get('demo_email','')||'';sub=!!email;
+    }else{
+      const s=(await sb.auth.getSession()).data.session;email=s?.user?.email||'';
+      sub=false;if(email){const r=await sb.rpc('sou_assinante');sub=!!r.data}
+      const {data,error}=await sb.rpc('catalogo');if(error)throw error;D=data||[];
+    }
+    D=D.map(x=>({...x,_s:norm([x.titulo,x.texto,x.livro,x.tema].join(' '))}));
+    const rec=D.filter(x=>!x.gratuito).sort((a,b)=>(b.lib||'').localeCompare(a.lib||'')||(b.vol-a.vol));
+    WEEK=rec.length?rec[0].id:null;
+    renderAll();route();
+  }catch(err){$('#list').innerHTML='<li class="empty">Não foi possível carregar o acervo. Verifique sua conexão e tente de novo.</li>'}
+}
+const route=()=>{const m=location.hash.match(/^#esboco-(\d+)$/);if(m&&D.length)openReader(+m[1])};
+window.addEventListener('hashchange',route);
+let seen=false;try{seen=sessionStorage.getItem('splash')==='1';sessionStorage.setItem('splash','1')}catch(e){}
+if(seen)$('#splash').style.display='none';
+carregar().finally(()=>setTimeout(()=>$('#splash').classList.add('out'),seen?0:1300));
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
