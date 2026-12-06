@@ -312,7 +312,13 @@ nav.tabs button{font-size:11px}
 /* ----- capa do Início ----- */
 .hero .pill.ok{background:var(--goldg)!important;color:#1a1205;border-color:transparent}
 .hero{position:relative;height:300px;margin:0 0 4px;overflow:hidden}
-.hero-bg{position:absolute;inset:0;background:url(autor-palco.jpg) center 10%/cover}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0b0a09 url(capa.jpg) center/cover}
+.hero-fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.hero-fx .brilho{position:absolute;top:-30%;left:0;width:38%;height:160%;background:linear-gradient(90deg,rgba(240,213,142,0),rgba(240,213,142,.30),rgba(240,213,142,0));mix-blend-mode:screen;animation:brilho 7s ease-in-out infinite}
+.hero-fx .po{position:absolute;width:4px;height:4px;border-radius:50%;background:#f0d58e;box-shadow:0 0 8px 2px rgba(240,213,142,.75);opacity:0;animation:sobe 6s linear infinite}
+@keyframes brilho{0%{transform:translateX(-160%) rotate(14deg)}55%,100%{transform:translateX(330%) rotate(14deg)}}
+@keyframes sobe{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-170px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.hero-fx{display:none}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,9,.15) 0%,rgba(11,10,9,.35) 45%,var(--bg) 97%)}
 .hero .pill{position:absolute;top:calc(16px + env(safe-area-inset-top));right:16px;z-index:2;background:rgba(11,10,9,.55);backdrop-filter:blur(6px)}
 .hero-txt{position:absolute;left:20px;right:20px;bottom:14px;z-index:2}
@@ -384,7 +390,8 @@ nav.tabs button{font-size:11px}
 <div class="app">
   <section id="v-home">
     <header class="hero">
-      <div class="hero-bg" role="img" aria-label="Pr. Max Douglas pregando"></div>
+      <video class="hero-bg" src="capa.mp4" poster="capa.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+      <div class="hero-fx" aria-hidden="true"><i class="brilho"></i><i class="po" style="left:12%;top:240px"></i><i class="po" style="left:28%;top:200px;animation-delay:1.2s"></i><i class="po" style="left:44%;top:260px;animation-delay:2.6s"></i><i class="po" style="left:61%;top:220px;animation-delay:.6s"></i><i class="po" style="left:76%;top:250px;animation-delay:3.4s"></i><i class="po" style="left:88%;top:190px;animation-delay:1.9s"></i><i class="po" style="left:20%;top:160px;animation-delay:4.2s"></i><i class="po" style="left:52%;top:180px;animation-delay:3s"></i><i class="po" style="left:70%;top:150px;animation-delay:5s"></i><i class="po" style="left:36%;top:270px;animation-delay:4.6s"></i></div>
       <button class="pill" id="sub-pill">Entrar</button>
       <div class="hero-txt"><h1 class="gt">Construindo &amp; Compartilhando</h1><div class="sc">Esboços com Mensagens</div><small>Pr. Max Douglas</small></div>
     </header>
