@@ -160,7 +160,8 @@ body.tocando .app{padding-bottom:220px}
 .form textarea{min-height:80px;resize:vertical}
 .adm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0;font-size:14px}
 .adm small{display:block;color:var(--soft);font-size:12px}
-.adm button{background:none;border:1px solid #5a2a22;color:#e08a7a;border-radius:10px;min-height:38px;padding:0 10px;font-size:13px}
+.adm .bt{display:flex;gap:6px}.adm button{background:none;border:1px solid #5a2a22;color:#e08a7a;border-radius:10px;min-height:38px;padding:0 10px;font-size:13px}
+.adm button.ed{border-color:var(--gold2);color:var(--gold)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -210,8 +211,9 @@ body.tocando .app{padding-bottom:220px}
       <label for="a-texto">Texto bíblico (opcional)</label><input id="a-texto" maxlength="80" placeholder="Ex.: Romanos 5.1-5">
       <label for="a-desc">Descrição curta (opcional)</label><textarea id="a-desc" maxlength="400"></textarea>
       <label for="a-data">Publicar em</label><input id="a-data" type="date" required>
-      <label for="a-arq">Arquivo de áudio (m4a ou mp3, até 50 MB)</label><input id="a-arq" type="file" accept="audio/*,.m4a,.mp3" required>
+      <label for="a-arq" id="a-arq-l">Arquivo de áudio (m4a ou mp3, até 50 MB)</label><input id="a-arq" type="file" accept="audio/*,.m4a,.mp3" required>
       <button class="cta" type="submit" id="a-enviar">Publicar áudio</button>
+      <button class="ghost" type="button" id="a-cancel" hidden>Cancelar edição</button>
       <p class="note" id="a-msg" role="status"></p>
     </form>
     <div class="sec" style="padding:22px 0 6px"><h3>Áudios publicados</h3></div>
@@ -519,11 +521,47 @@ $('#pl-x').onclick=()=>{au.pause();$('#player').hidden=true;document.body.classL
 // ================= PAINEL DO AUTOR =================
 function renderPainel(){
   if(!$('#a-data').value)$('#a-data').value=new Date(Date.now()-3*3600e3).toISOString().slice(0,10);
-  $('#a-adm').innerHTML=A.length?A.map(a=>`<div class="adm"><div>${esc(a.titulo)}<small>${a.tipo==='podcast'?'Palavras que Sustentam':a.gratuito?'Mensagem grátis':'Mensagem'} · ${dataBR(a.publicado_em)}${a.duracao_seg?' · '+durTxt(a.duracao_seg):''}</small></div><button data-del="${a.id}">Apagar</button></div>`).join(''):'<p class="note">Nenhum áudio publicado ainda.</p>';
+  $('#a-adm').innerHTML=A.length?A.map(a=>`<div class="adm"><div>${esc(a.titulo)}<small>${a.tipo==='podcast'?'Palavras que Sustentam':a.gratuito?'Mensagem grátis':'Mensagem'} · ${dataBR(a.publicado_em)}${a.duracao_seg?' · '+durTxt(a.duracao_seg):''}</small></div><span class="bt"><button class="ed" data-ed="${a.id}">Editar</button><button data-del="${a.id}">Apagar</button></span></div>`).join(''):'<p class="note">Nenhum áudio publicado ainda.</p>';
 }
 const slug=t=>norm(t).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'audio';
 const duracaoArq=f=>new Promise(r=>{const x=new Audio();x.preload='metadata';x.onloadedmetadata=()=>{r(isFinite(x.duration)?Math.round(x.duration):null);URL.revokeObjectURL(x.src)};x.onerror=()=>r(null);x.src=URL.createObjectURL(f)});
-$('#f-audio').onsubmit=async e=>{e.preventDefault();if(!autor)return;
+let editId=null;
+function modoEdicao(a){
+  editId=a?a.id:null;
+  $('#a-tipo').value=a?(a.tipo==='podcast'?'podcast':a.gratuito?'gratis':'mensagem'):'podcast';
+  $('#a-titulo').value=a?a.titulo:'';$('#a-texto').value=a?(a.texto_base||''):'';$('#a-desc').value=a?(a.descricao||''):'';
+  $('#a-data').value=a?a.publicado_em:new Date(Date.now()-3*3600e3).toISOString().slice(0,10);
+  $('#a-arq').value='';$('#a-arq').required=!a;
+  $('#a-arq-l').textContent=a?'Trocar o áudio (opcional — deixe vazio para manter o mesmo)':'Arquivo de áudio (m4a ou mp3, até 50 MB)';
+  $('#a-enviar').textContent=a?'Salvar alterações':'Publicar áudio';$('#a-cancel').hidden=!a;$('#a-msg').textContent=a?'Editando: '+a.titulo:'';
+  if(a)$('#f-audio').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('#a-cancel').onclick=()=>modoEdicao(null);
+async function salvarEdicao(){
+  const a=A.find(x=>x.id===editId);const m=t=>$('#a-msg').textContent=t;if(!a){modoEdicao(null);return}
+  const tv=$('#a-tipo').value,gratuito=tv==='gratis',tipo=gratuito?'mensagem':tv,novoB=(tipo==='podcast'||gratuito)?'podcast':'mensagens',velhoB=bkt(a);
+  const f=$('#a-arq').files[0];
+  const upd={tipo,gratuito,titulo:$('#a-titulo').value.trim(),texto_base:$('#a-texto').value.trim()||null,descricao:$('#a-desc').value.trim()||null,publicado_em:$('#a-data').value};
+  $('#a-enviar').disabled=true;let apagarVelho=null;
+  try{
+    if(f){
+      if(f.size>50*1024*1024)throw new Error('O arquivo passa de 50 MB. Me mande que eu compacto.');
+      m('Enviando o novo áudio… não feche o app.');
+      const ext=(f.name.split('.').pop()||'m4a').toLowerCase(),path=`${new Date().getFullYear()}/${Date.now()}-${slug(upd.titulo)}.${ext}`;
+      const up=await sb.storage.from(novoB).upload(path,f,{contentType:f.type||(ext==='mp3'?'audio/mpeg':'audio/mp4')});if(up.error)throw up.error;
+      upd.arquivo=path;upd.duracao_seg=await duracaoArq(f);apagarVelho=[velhoB,a.arquivo];
+    }else if(novoB!==velhoB){
+      m('Mudando o áudio de lugar… não feche o app.');
+      const dl=await sb.storage.from(velhoB).download(a.arquivo);if(dl.error)throw dl.error;
+      const up=await sb.storage.from(novoB).upload(a.arquivo,dl.data,{contentType:dl.data.type||'audio/mp4',upsert:true});if(up.error)throw up.error;
+      apagarVelho=[velhoB,a.arquivo];
+    }
+    const r=await sb.from('audios').update(upd).eq('id',a.id);if(r.error)throw r.error;
+    if(apagarVelho)await sb.storage.from(apagarVelho[0]).remove([apagarVelho[1]]);
+    $('#a-enviar').disabled=false;modoEdicao(null);toast('Alterações salvas');m('Alterações salvas!');await carregarAudios();renderPainel();
+  }catch(err){$('#a-enviar').disabled=false;m('Erro: '+(err.message||err))}
+}
+$('#f-audio').onsubmit=async e=>{e.preventDefault();if(!autor)return;if(editId){await salvarEdicao();return}
   const f=$('#a-arq').files[0];const m=t=>$('#a-msg').textContent=t;
   if(!f){m('Escolha o arquivo de áudio.');return}
   if(f.size>50*1024*1024){m('O arquivo passa de 50 MB. Me mande que eu compacto.');return}
@@ -539,11 +577,12 @@ $('#f-audio').onsubmit=async e=>{e.preventDefault();if(!autor)return;
   if(ins.error){await sb.storage.from(bucket).remove([path]);m('Erro ao salvar: '+ins.error.message);$('#a-enviar').disabled=false;return}
   $('#f-audio').reset();$('#a-data').value='';$('#a-enviar').disabled=false;m('Publicado com sucesso!');toast('Áudio publicado');await carregarAudios();renderPainel();
 };
-$('#a-adm').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;
+$('#a-adm').addEventListener('click',async e=>{const ed=e.target.closest('[data-ed]');if(ed){modoEdicao(A.find(x=>x.id===+ed.dataset.ed));return}
+  const b=e.target.closest('[data-del]');if(!b)return;
   const a=A.find(x=>x.id===+b.dataset.del);if(!a||!confirm('Apagar "'+a.titulo+'"? Isso não pode ser desfeito.'))return;
   const r=await sb.from('audios').delete().eq('id',a.id);if(r.error){toast('Erro ao apagar');return}
   await sb.storage.from(bkt(a)).remove([a.arquivo]);toast('Áudio apagado');await carregarAudios();renderPainel()});
-$('#b-painel').onclick=()=>show('painel');$('#p-voltar').onclick=()=>show('conta');
+$('#b-painel').onclick=()=>show('painel');$('#p-voltar').onclick=()=>{modoEdicao(null);show('conta')};
 const route=()=>{const m=location.hash.match(/^#esboco-(\d+)$/);if(m&&D.length)openReader(+m[1])};
 window.addEventListener('hashchange',route);
 let seen=false;try{seen=sessionStorage.getItem('splash')==='1';sessionStorage.setItem('splash','1')}catch(e){}
