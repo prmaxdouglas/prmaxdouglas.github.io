@@ -1288,6 +1288,30 @@ $('#g-res').addEventListener('click',e=>{
   const g=e.target.closest('[data-gb]');if(g){const [i,c,v]=g.dataset.gb.split('|').map(Number);abrirCap(i,c,v||null);return}
   if(e.target.closest('[data-gbq]')){bEstado={m:'livros',aba:'ler'};show('biblia');$('#b-q').value=$('#g-q2').value;$('#b-form').requestSubmit();return}
   if(e.target.closest('[data-gacv]')){$('#q').value=$('#g-q2').value;tema='';show('inicio');renderThemes();renderList()}});
+
+// ===== lembrete diário do plano =====
+async function inscricaoPush(){const reg=await navigator.serviceWorker.ready;let s=await reg.pushManager.getSubscription();
+  if(!s){const perm=await Notification.requestPermission();if(perm!=='granted')throw new Error('perm');s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(C.VAPID_PUBLIC)});
+    const j=s.toJSON();const r=await sb.rpc('inscrever_push',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth});if(r.error)throw r.error}
+  return s}
+async function salvarLembrete(hora){const P_=store.get('plano',null);if(!P_)return;
+  const s=await inscricaoPush();const r=await sb.rpc('plano_lembrete',{p_endpoint:s.endpoint,p_ini:P_.ini,p_hora:hora});
+  if(r.error)throw r.error;if(r.data===false){const j=s.toJSON();await sb.rpc('inscrever_push',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth});await sb.rpc('plano_lembrete',{p_endpoint:s.endpoint,p_ini:P_.ini,p_hora:hora})}
+  store.set('plano_hora',hora)}
+function abrirLembrete(){
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent),inst=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+  if(ios&&!inst){alert('No iPhone, o lembrete só funciona com o app instalado: toque em Compartilhar › "Adicionar à Tela de Início" e abra o app pelo ícone.');return}
+  if(!pushOK()){toast('Este navegador não permite lembretes');return}
+  if(typeof Notification!=='undefined'&&Notification.permission==='denied'){alert('Os avisos estão bloqueados nas configurações do celular para este app. Libere as notificações e tente de novo.');return}
+  const h0=store.get('plano_hora',6);const el=document.createElement('div');el.className='sheet on';el.id='lsheet';
+  el.innerHTML=`<div><h2 style="margin:0 0 6px">Lembrete diário</h2><p style="color:var(--soft);margin:0 0 14px">Todo dia, no horário escolhido, você recebe um aviso com a leitura do dia.</p>
+  <label style="display:block;margin-bottom:14px">Horário<select id="l-h" style="display:block;width:100%;min-height:48px;margin-top:6px;border-radius:12px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:16px;padding:0 10px">${Array.from({length:19},(_,k)=>k+5).map(h=>`<option value="${h}"${h===h0?' selected':''}>${h}h00</option>`).join('')}</select></label>
+  <button class="cta" id="l-ok" style="width:100%;margin:0 0 8px">Salvar lembrete</button>${store.get('plano_hora',null)!==null?'<button class="ghost" id="l-off" style="width:100%;margin:0 0 8px">Desligar lembrete</button>':''}<button class="ghost" id="l-x" style="width:100%;margin:0">Cancelar</button></div>`;
+  document.body.appendChild(el);const fim=()=>el.remove();
+  el.onclick=e=>{if(e.target===el)fim()};$('#l-x').onclick=fim;
+  $('#l-ok').onclick=async()=>{const h=+$('#l-h').value;$('#l-ok').disabled=true;try{await salvarLembrete(h);toast(`Lembrete ativado às ${h}h`);fim();renderBiblia()}catch(e){$('#l-ok').disabled=false;toast(e&&e.message==='perm'?'Permissão de aviso não concedida':'Não foi possível ativar agora. Tente de novo.')}};
+  const off=$('#l-off');if(off)off.onclick=async()=>{try{const reg=await navigator.serviceWorker.ready;const s=await reg.pushManager.getSubscription();if(s)await sb.rpc('plano_lembrete',{p_endpoint:s.endpoint,p_ini:null,p_hora:null})}catch(e){}try{localStorage.removeItem('plano_hora')}catch(e){}toast('Lembrete desligado');fim();renderBiblia()};
+}
 // ===== plano de leitura: Bíblia em 1 ano =====
 function hojeISO(){return new Date(Date.now()-3*3600e3).toISOString().slice(0,10)}
 function planoDias(L){const caps=[];for(const b of L)for(let c=1;c<=b.c;c++)caps.push([b,c]);const T=caps.length,out=[];
@@ -1299,7 +1323,7 @@ function planoHTML(L){const P_=store.get('plano',null);
   const feitos=P_.feitos||[];let alvo=dia;if(feitos.includes(dia)){const prox=D_.findIndex((_,k)=>!feitos.includes(k+1));if(prox>=0)alvo=prox+1}
   const pct=Math.round(feitos.length/365*100);const d=D_[alvo-1];
   return `<div class="plano"><small>Bíblia em 1 ano · ${alvo===dia?'Leitura de hoje':'Próxima leitura'} · dia ${alvo}</small><h4>${esc(d.txt)}</h4><div class="bar"><i style="width:${pct}%"></i></div><p style="margin:0 0 10px;color:var(--soft);font-size:13px">${feitos.length} de 365 dias lidos (${pct}%)${feitos.length<dia-1?` · você está ${dia-1-feitos.length} dia(s) atrás, sem problema!`:''}</p>
-  <div class="r"><button class="go" data-pl="ler" data-d="${alvo}">Ler agora</button><button data-pl="ok" data-d="${alvo}">✓ Marcar lido</button><button data-pl="ver">Ver plano</button></div></div>`}
+  <div class="r"><button class="go" data-pl="ler" data-d="${alvo}">Ler agora</button><button data-pl="ok" data-d="${alvo}">✓ Marcar lido</button><button data-pl="ver">Ver plano</button></div><button class="gbtn" data-pl="lemb" style="margin:10px 0 0;text-align:center">${store.get('plano_hora',null)!==null?'🔔 Lembrete diário às '+store.get('plano_hora')+'h · alterar':'🔔 Ativar lembrete diário'}</button></div>`}
 // ===== destaques, tamanho da letra e continuar leitura =====
 const CORES={ouro:'#d4b062',verde:'#6eb478',azul:'#6496dc',rosa:'#dc78a0'};
 let MARCAS=store.get('marcas',{}),bSel=[];
@@ -1351,8 +1375,9 @@ async function renderBiblia(){fecharMbar();
 function abrirCap(i,c,v){bEstado={m:'cap',i,c,v,aba:'ler'};show('biblia')}
 $('#v-biblia').addEventListener('click',async e=>{
   const pl=e.target.closest('[data-pl]');if(pl){const L=await livros();const a=pl.dataset.pl;let P_=store.get('plano',null);
-    if(a==='ini'||a==='zerar'){if(a==='zerar'&&!confirm('Recomeçar o plano a partir de hoje? O progresso marcado será apagado.'))return;store.set('plano',{ini:hojeISO(),feitos:[]});toast('Plano iniciado. Boa leitura!');bEstado={m:'livros',aba:'ler'};renderBiblia();return}
+    if(a==='ini'||a==='zerar'){if(a==='zerar'&&!confirm('Recomeçar o plano a partir de hoje? O progresso marcado será apagado.'))return;store.set('plano',{ini:hojeISO(),feitos:[]});if(store.get('plano_hora',null)!==null)salvarLembrete(store.get('plano_hora')).catch(()=>{});toast('Plano iniciado. Boa leitura!');bEstado={m:'livros',aba:'ler'};renderBiblia();return}
     if(a==='ver'){bEstado={m:'plano',aba:'ler'};renderBiblia();return}
+    if(a==='lemb'){abrirLembrete();return}
     const d=+pl.dataset.d;if(a==='ler'){const x=planoDias(L)[d-1].ini;abrirCap(x[0].i,x[1],null);return}
     if(a==='ok'){P_.feitos=[...new Set([...(P_.feitos||[]),d])];store.set('plano',P_);toast('Dia '+d+' lido. Glória a Deus!');renderBiblia();return}}
   const pt=e.target.closest('[data-pt]');if(pt){const P_=store.get('plano',{feitos:[]});const d=+pt.dataset.pt;P_.feitos=(P_.feitos||[]).includes(d)?P_.feitos.filter(x=>x!==d):[...(P_.feitos||[]),d];store.set('plano',P_);pt.classList.toggle('ok');pt.lastElementChild.textContent=P_.feitos.includes(d)?'✓':'';return}
@@ -1500,7 +1525,7 @@ function boasVindas(){
   const r=()=>{el.innerHTML=`<div class="sl">${BV[i][0]==='FOTO'?FOTO_HTML:'<div class="ic">'+BV[i][0]+'</div>'}<h2 class="gt">${BV[i][1]}</h2><p>${BV[i][2]}</p>${BV[i][0]==='FOTO'?'<button class="lk" id="bv-a">Conhecer o autor</button>':''}</div><div class="dots">${BV.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div><div class="row"><button class="ghost" id="bv-p">${i?'Voltar':'Pular'}</button><button class="cta" id="bv-n" style="margin:0">${i<BV.length-1?'Próximo':'Começar'}</button></div>`;
     const ba=$('#bv-a');if(ba)ba.onclick=()=>{fim();show('autor')};$('#bv-p').onclick=()=>{if(i)i--,r();else fim()};$('#bv-n').onclick=()=>{if(i<BV.length-1)i++,r();else fim()}};r();
 }
-const route=()=>{const m=location.hash.match(/^#esboco-(\d+)$/);if(m&&D.length)openReader(+m[1]);const n=location.hash.match(/^#(pregador|artigo)-(\d+)$/);if(n&&P.length)n[1]==='pregador'?abrirPregador(+n[2]):abrirArtigo(+n[2])};
+const route=()=>{if(location.hash==='#plano'){history.replaceState(null,'',location.pathname);bEstado={m:'livros',aba:'ler'};show('biblia');return}const m=location.hash.match(/^#esboco-(\d+)$/);if(m&&D.length)openReader(+m[1]);const n=location.hash.match(/^#(pregador|artigo)-(\d+)$/);if(n&&P.length)n[1]==='pregador'?abrirPregador(+n[2]):abrirArtigo(+n[2])};
 window.addEventListener('hashchange',route);
 let seen=false;try{seen=sessionStorage.getItem('splash')==='1';sessionStorage.setItem('splash','1')}catch(e){}
 if(seen)$('#splash').style.display='none';
