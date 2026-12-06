@@ -263,6 +263,12 @@ a.ref{color:var(--gold);text-decoration:underline;text-decoration-color:rgba(212
 /* ----- Estudos ----- */
 .ecat{font:600 12px Inter,sans-serif;letter-spacing:.12em;color:var(--gold);margin:18px 0 4px;text-transform:uppercase}
 nav.tabs button{font-size:10.5px}
+
+.notas{margin-top:26px;border:1px solid #3a3226;border-radius:16px;padding:14px;background:#14110e}
+.notas h4{font:700 15px Cinzel,serif;color:var(--gold);margin:0 0 4px}
+.notas p{font:13px Inter,sans-serif;color:var(--soft);margin:0 0 8px}
+.notas textarea{width:100%;min-height:140px;font:16px/1.55 Literata,serif;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0f0d0b;color:var(--ink);resize:vertical;box-sizing:border-box;user-select:text;-webkit-user-select:text}
+.notas small{display:block;font:12px Inter,sans-serif;color:var(--soft);margin-top:6px;min-height:16px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -625,14 +631,16 @@ async function openReader(id){
   $('#rbody').innerHTML=`${(f.leitura||[]).map(blk).join('')}
   ${(f.intro||[]).length?'<h3>Introdução</h3>'+f.intro.map(blk).join(''):''}${(f.corpo||[]).map(blk).join('')}
   ${(f.conclusao||[]).length?'<h3>Conclusão</h3>'+f.conclusao.map(blk).join(''):''}
-  <div class="wm">© Max Douglas · Construindo &amp; Compartilhando – Esboços com Mensagens. Uso pessoal${email?' de '+esc(email):''}; é proibida a reprodução. Citações bíblicas: ACF.</div>`;
+  <div class="wm">© Max Douglas · Construindo &amp; Compartilhando – Esboços com Mensagens. Uso pessoal${email?' de '+esc(email):''}; é proibida a reprodução. Citações bíblicas: ACF.</div>
+  <div class="notas" id="notas">${email&&!DEMO?`<h4>Minhas anotações</h4><p>Suas ideias, ilustrações e aplicações para esta mensagem. Só você vê. Salva sozinho.</p><textarea id="nota-txt" placeholder="Escreva aqui…"></textarea><small id="nota-st"></small>`:`<h4>Minhas anotações</h4><p>Entre na sua conta para escrever anotações neste esboço com mensagem.</p>`}</div>`;
+  carregarNota(id);
   apelidos().then(()=>linkarRefs($('#rbody'))).catch(()=>{});
   $('#reader').style.setProperty('--z',z);
   $('#favico').classList.toggle('fav',favs.includes(id));
   $('#reader').classList.add('on');$('#reader').scrollTop=0;document.body.style.overflow='hidden';
   if(location.hash!=='#esboco-'+id)history.replaceState(null,'','#esboco-'+id);
 }
-function closeReader(){$('#reader').classList.remove('on');document.body.style.overflow='';cur=null;history.replaceState(null,'',location.pathname+location.search);renderList();renderFavs()}
+function closeReader(){if(notaTimer&&$('#nota-txt')){clearTimeout(notaTimer);salvarNota(notaId,$('#nota-txt').value)}$('#reader').classList.remove('on');document.body.style.overflow='';cur=null;history.replaceState(null,'',location.pathname+location.search);renderList();renderFavs()}
 document.addEventListener('click',e=>{
   const ai=e.target.closest('[data-a]');if(ai){tocar(+ai.dataset.a);return}
   const se=e.target.closest('[data-s]');if(se){abrirSerie(+se.dataset.s);return}
@@ -654,7 +662,7 @@ const setZ=d=>{z=Math.min(1.6,Math.max(.85,+(z+d).toFixed(2)));store.set('z',z);
 $('#zm').onclick=()=>setZ(-.1);$('#zp').onclick=()=>setZ(.1);
 $('#pul').onclick=()=>{const on=$('#reader').classList.toggle('pulpit');$('#pul').classList.toggle('on',on);toast(on?'Modo púlpito ligado':'Modo púlpito desligado')};
 $('#fav').onclick=()=>{if(!cur)return;favs=favs.includes(cur)?favs.filter(n=>n!==cur):[...favs,cur];store.set('favs',favs);$('#favico').classList.toggle('fav',favs.includes(cur));toast(favs.includes(cur)?'Guardado nos favoritos':'Removido dos favoritos')};
-$('#rbody').addEventListener('copy',e=>{e.preventDefault();toast('Conteúdo protegido')});
+$('#rbody').addEventListener('copy',e=>{if(e.target.closest&&e.target.closest('textarea'))return;e.preventDefault();toast('Conteúdo protegido')});
 $('#rbody').addEventListener('contextmenu',e=>e.preventDefault());
 // login por código
 const msg=t=>$('#c-msg').textContent=t;
@@ -929,7 +937,7 @@ const vHoje=()=>{const L=V.filter(v=>v.ativo);return L.length?L[diaN()%L.length]
 async function carregarExtras(){
   if(DEMO||!sb){renderExtras();return}
   const [a,b,c]=await Promise.all([sb.from('versiculos').select('*').order('ordem').order('id'),sb.from('series').select('*').order('ordem').order('id'),sb.rpc('series_info')]);
-  V=a.error?[]:(a.data||[]);SR=b.error?[]:(b.data||[]);SI=c.error?[]:(c.data||[]);
+  V=a.error?[]:(a.data||[]);SR=b.error?[]:(b.data||[]);SI=c.error||!Array.isArray(c.data)?[]:c.data;
   if(autor){const r=await sb.rpc('catalogo_autor');CAT=r.error?[]:(r.data||[])}
   renderExtras();if(!$('#v-painel').hidden)renderPainelEx();
 }
@@ -1166,6 +1174,20 @@ $('#v-painel').addEventListener('click',async e=>{
   const td=e.target.closest('[data-tdel]');if(td){const x=ES.find(y=>y.id===+td.dataset.tdel);if(!x||!confirm('Apagar o estudo "'+x.titulo+'"? Isso não pode ser desfeito.'))return;const r=await sb.from('estudos').delete().eq('id',x.id);if(r.error){toast('Erro ao apagar');return}apagarImg(x.imagem);toast('Estudo apagado');await carregarEstudos()}
 });
 apelidos().catch(()=>{});
+
+// ================= MINHAS ANOTAÇÕES =================
+let notaTimer=null,notaId=null;
+async function carregarNota(id){
+  const t=$('#nota-txt');if(!t)return;notaId=id;t.value='';$('#nota-st').textContent='Carregando…';
+  const {data}=await sb.from('anotacoes').select('texto,atualizado').eq('esboco_id',id).maybeSingle();
+  if(notaId!==id)return;t.value=data?data.texto:'';$('#nota-st').textContent=data&&data.texto?'Salvo em '+new Date(data.atualizado).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'';
+  t.oninput=()=>{$('#nota-st').textContent='Salvando…';clearTimeout(notaTimer);notaTimer=setTimeout(()=>salvarNota(id,t.value),900)};
+  t.onblur=()=>{if(notaTimer){clearTimeout(notaTimer);notaTimer=null;salvarNota(id,t.value)}};
+}
+async function salvarNota(id,texto){
+  notaTimer=null;const r=await sb.from('anotacoes').upsert({email:email.toLowerCase(),esboco_id:id,texto,atualizado:new Date().toISOString()},{onConflict:'email,esboco_id'});
+  if($('#nota-st')&&notaId===id)$('#nota-st').textContent=r.error?'Não foi possível salvar. Verifique a internet.':'Salvo ✓';
+}
 const route=()=>{const m=location.hash.match(/^#esboco-(\d+)$/);if(m&&D.length)openReader(+m[1]);const n=location.hash.match(/^#(pregador|artigo)-(\d+)$/);if(n&&P.length)n[1]==='pregador'?abrirPregador(+n[2]):abrirArtigo(+n[2])};
 window.addEventListener('hashchange',route);
 let seen=false;try{seen=sessionStorage.getItem('splash')==='1';sessionStorage.setItem('splash','1')}catch(e){}
