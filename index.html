@@ -858,7 +858,7 @@ const diaN=()=>Math.floor((Date.now()-3*3600e3)/864e5);
 const vHoje=()=>{const L=V.filter(v=>v.ativo);return L.length?L[diaN()%L.length]:null};
 async function carregarExtras(){
   if(DEMO||!sb){renderExtras();return}
-  const [a,b,c]=await Promise.all([sb.from('versiculos').select('*').order('ordem').order('id'),sb.from('series').select('*').order('ordem').order('id'),sb.from('series_itens').select('*').order('ordem')]);
+  const [a,b,c]=await Promise.all([sb.from('versiculos').select('*').order('ordem').order('id'),sb.from('series').select('*').order('ordem').order('id'),sb.rpc('series_info')]);
   V=a.error?[]:(a.data||[]);SR=b.error?[]:(b.data||[]);SI=c.error?[]:(c.data||[]);
   if(autor){const r=await sb.rpc('catalogo_autor');CAT=r.error?[]:(r.data||[])}
   renderExtras();if(!$('#v-painel').hidden)renderPainelEx();
@@ -878,7 +878,7 @@ function abrirSerie(id){
   $('#sdet').innerHTML=`<span class="sc" style="font:26px/1 'Great Vibes';color:var(--gold)">série</span><h2 class="gt" style="font:700 23px/1.2 Cinzel,serif;margin:4px 0 8px">${esc(s.titulo)}</h2>${s.descricao?`<p class="lead">${esc(s.descricao)}</p>`:''}
   <p class="note" style="margin:0 0 6px">${it.length} semanas · pregue uma mensagem por semana, na ordem.</p>
   ${it.map((i,k)=>{const x=D.find(e=>e.id===i.esboco_id);
-    if(!x)return`<div class="sitem off"><span class="w">${k+1}</span><span><b>Em breve</b><span class="m">Esta mensagem será liberada nas próximas semanas.</span></span></div>`;
+    if(!x)return`<div class="sitem off"><span class="w">${k+1}</span><span><b>${esc(i.titulo||'Em breve')}</b><span class="m">${i.texto?esc(i.texto)+' · ':''}${i.lib?'Libera em '+dataBR(i.lib):'Em breve'}</span></span></div>`;
     const lk=!open_(x);return`<button class="sitem" data-n="${x.id}"><span class="w">${k+1}</span><span><b>${esc(x.titulo)}</b><span class="m">${esc(x.texto||'')} · ${esc(x.tema)}${lk?' · 🔒 assinantes':''}</span></span></button>`}).join('')}`;
   show('serie');
 }
