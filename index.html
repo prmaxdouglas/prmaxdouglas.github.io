@@ -308,6 +308,18 @@ nav.tabs button{font-size:11px}
 .cont small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
 .cont b{display:block;font:600 15px/1.3 Literata,serif;color:var(--ink)}
 
+
+/* ----- capa do Início ----- */
+.hero .pill.ok{background:var(--goldg)!important;color:#1a1205;border-color:transparent}
+.hero{position:relative;height:300px;margin:0 0 4px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url(autor-palco.jpg) center 10%/cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,9,.15) 0%,rgba(11,10,9,.35) 45%,var(--bg) 97%)}
+.hero .pill{position:absolute;top:calc(16px + env(safe-area-inset-top));right:16px;z-index:2;background:rgba(11,10,9,.55);backdrop-filter:blur(6px)}
+.hero-txt{position:absolute;left:20px;right:20px;bottom:14px;z-index:2}
+.hero-txt h1{font:700 26px/1.15 Cinzel,serif;margin:0}
+.hero-txt .sc{font:400 19px/1.25 Literata,serif;color:var(--ink);margin-top:4px}
+.hero-txt small{display:block;font:500 11px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin-top:4px}
+@media(min-width:700px){.hero{height:360px;border-radius:0 0 22px 22px}}
 /* ----- Autor ----- */
 .foto{position:relative;width:96px;height:96px;border-radius:50%;border:2px solid var(--gold);background:radial-gradient(circle at 35% 30%,#3a2d14,#14110b);display:grid;place-items:center;overflow:hidden;flex:none}
 .foto span{font:700 32px Cinzel,serif;color:var(--gold)}
@@ -371,9 +383,10 @@ nav.tabs button{font-size:11px}
 <div class="splash" id="splash" aria-hidden="true"><div><h1 class="gt">CONSTRUINDO &amp;<br>COMPARTILHANDO</h1><span class="sc">Esboços com Mensagens</span><small>Pr. Max Douglas</small></div></div>
 <div class="app">
   <section id="v-home">
-    <header class="top">
-      <div class="brand"><h1 class="gt">Construindo &amp; Compartilhando</h1><div class="sc">Esboços com Mensagens</div><small>Pr. Max Douglas</small></div>
+    <header class="hero">
+      <div class="hero-bg" role="img" aria-label="Pr. Max Douglas pregando"></div>
       <button class="pill" id="sub-pill">Entrar</button>
+      <div class="hero-txt"><h1 class="gt">Construindo &amp; Compartilhando</h1><div class="sc">Esboços com Mensagens</div><small>Pr. Max Douglas</small></div>
     </header>
     <p class="hello" id="hello"></p>
     <form class="gsearch" id="g-form" role="search"><input id="g-q" type="search" placeholder="Buscar em todo o app" aria-label="Buscar em todo o app"><button type="submit">Buscar</button></form>
