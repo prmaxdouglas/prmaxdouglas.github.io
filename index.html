@@ -917,7 +917,9 @@ $('#shr').onclick=()=>{const x=D.find(e=>e.id===cur);if(!x)return;compartilharCa
 const b64u=s=>{const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...b].map(c=>c.charCodeAt(0)))};
 const pushOK=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&!!C.VAPID_PUBLIC&&!DEMO;
 async function estadoNotif(){
-  const box=$('#notif');if(!pushOK()){box.hidden=!email?true:false;if(!box.hidden){$('#notif-txt').textContent=/iPhone|iPad/.test(navigator.userAgent)?'No iPhone, os avisos funcionam com o app instalado: toque em Compartilhar › “Adicionar à Tela de Início” e abra o app pelo ícone.':'Este navegador não permite avisos.';$('#b-notif').hidden=true}return}
+  const box=$('#notif');const ios=/iPhone|iPad|iPod/.test(navigator.userAgent),inst=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+  if(ios&&!inst){box.hidden=!email;$('#notif-txt').innerHTML='No iPhone, os avisos só funcionam com o app instalado: toque em <b>Compartilhar</b> (o quadrado com a seta, embaixo) › <b>Adicionar à Tela de Início</b>. Depois abra o app pelo ícone C&amp;C e ative aqui.';$('#b-notif').hidden=true;return}
+  if(!pushOK()){box.hidden=!email?true:false;if(!box.hidden){$('#notif-txt').textContent=/iPhone|iPad/.test(navigator.userAgent)?'No iPhone, os avisos funcionam com o app instalado: toque em Compartilhar › “Adicionar à Tela de Início” e abra o app pelo ícone.':'Este navegador não permite avisos.';$('#b-notif').hidden=true}return}
   box.hidden=false;$('#b-notif').hidden=false;
   const reg=await navigator.serviceWorker.ready;const s=await reg.pushManager.getSubscription();
   if(Notification.permission==='denied'){$('#notif-txt').textContent='Os avisos estão bloqueados nas configurações do celular para este app.';$('#b-notif').hidden=true;return}
