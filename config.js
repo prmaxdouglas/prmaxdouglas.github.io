@@ -7,5 +7,7 @@ window.APP_CONFIG = {
   CHECKOUT_URL: "",
   // true = versão das lojas (Google Play / App Store): sem botão de compra
   MODO_LOJA: false,
-  SUPORTE_EMAIL: "kmpdcmax@gmail.com"
+  SUPORTE_EMAIL: "kmpdcmax@gmail.com",
+  // Chave pública das notificações (pode ficar pública)
+  VAPID_PUBLIC: "BIxNXm-kZPtBgLpYRx0E1ZpuE284OO1NJt9G1xYy-icg0voACUwo8DLcSQ8OMYnuAgDphQ3QYdn2IYYxIJhNDWM"
 };
