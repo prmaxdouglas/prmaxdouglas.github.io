@@ -326,6 +326,10 @@ nav.tabs button{font-size:11px}
 .hero-txt .sc{font:400 19px/1.25 Literata,serif;color:var(--ink);margin-top:4px}
 .hero-txt small{display:block;font:500 11px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin-top:4px}
 @media(min-width:700px){.hero{height:360px;border-radius:0 0 22px 22px}}
+.planos-venda{display:grid;gap:10px;margin:14px 0 10px}
+.plano-btn{display:block;text-align:center;text-decoration:none;padding:12px 14px;border-radius:14px;min-height:52px;box-sizing:border-box}
+.plano-btn b{display:block;font-size:16px}.plano-btn small{display:block;font-size:12.5px;margin-top:3px;opacity:.85;font-weight:500}
+a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
 /* ----- Autor ----- */
 .foto{position:relative;width:96px;height:96px;border-radius:50%;border:2px solid var(--gold);background:radial-gradient(circle at 35% 30%,#3a2d14,#14110b);display:grid;place-items:center;overflow:hidden;flex:none}
 .foto span{font:700 32px Cinzel,serif;color:var(--gold)}
@@ -685,11 +689,9 @@ nav.tabs button{font-size:11px}
       <button class="cta" id="b-painel" hidden style="margin-top:6px">Painel do Autor</button>
       <button class="ghost" id="b-sair">Sair</button>
     </div>
-    <div id="c-assinar" hidden>
-      <p class="note oferta-txt" style="margin:14px 0 0;color:var(--gold)"></p>
-      <a class="cta" id="a-assinar" href="#" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:14px">Assinar agora</a>
-    </div>
+    <div id="c-assinar" class="planos-venda" hidden></div>
     <p class="note" id="c-suporte"></p>
+    <p class="note"><a href="instalar.html" style="color:var(--gold)">Como instalar o app no celular</a></p>
     <p class="note"><a href="privacidade.html" style="color:var(--soft)">Política de privacidade</a></p>
   </section>
 </div>
@@ -721,7 +723,7 @@ nav.tabs button{font-size:11px}
 <div class="sheet" id="sheet"><div>
   <h2 class="gt" style="font:700 22px/1.2 Cinzel,serif;margin:0 0 8px">Este esboço com mensagem é para assinantes</h2>
   <p style="color:var(--soft);margin:0 0 18px" id="sheettxt"></p>
-  <div id="sheetvenda" hidden><p class="note oferta-txt" style="margin:0 0 12px;color:var(--gold)"></p><a class="cta" id="sheetbuy" href="#" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin:0 0 10px">Assinar agora</a></div>
+  <div id="sheetvenda" class="planos-venda" hidden></div>
   <button class="cta" id="sheetgo">Entrar</button>
   <button class="ghost" id="sheetx">Agora não</button>
 </div></div>
@@ -795,8 +797,8 @@ function renderConta(){
       :`Conectado como <b>${esc(email)}</b>, mas não encontramos uma assinatura ativa para este e-mail. Confira se é o mesmo e-mail usado na compra.`;
   }
   $('#b-painel').hidden=!autor;
-  const podeVender=!C.MODO_LOJA&&C.CHECKOUT_URL;
-  $('#c-assinar').hidden=!(podeVender&&!sub);if(podeVender)$('#a-assinar').href=C.CHECKOUT_URL;$('#sheetvenda').hidden=!(podeVender&&!sub);$('#sheetgo').className=(podeVender&&!sub)?'ghost':'cta';if(podeVender)$('#sheetbuy').href=C.CHECKOUT_URL;document.querySelectorAll('.oferta-txt').forEach(e=>{e.textContent=C.OFERTA_TEXTO||'';e.hidden=!C.OFERTA_TEXTO});
+  const podeVender=!C.MODO_LOJA&&(C.CHECKOUT_URL||(C.PLANOS||[]).length);
+  $('#c-assinar').hidden=!(podeVender&&!sub);$('#sheetvenda').hidden=!(podeVender&&!sub);$('#sheetgo').className=(podeVender&&!sub)?'ghost':'cta';document.querySelectorAll('.planos-venda').forEach(e=>e.innerHTML=planosHTML());
   $('#c-suporte').innerHTML=C.SUPORTE_EMAIL?`Dúvidas: <span style="user-select:all">${esc(C.SUPORTE_EMAIL)}</span>`:'';
 }
 function renderFavs(){const L=D.filter(x=>favs.includes(x.id));$('#favlist').innerHTML=L.length?L.map(row).join(''):'<li class="empty">Toque no marcador dentro de um esboço com mensagem para guardá-lo aqui.</li>'}
@@ -1142,6 +1144,8 @@ function renderExtras(){
   $('#sers-wrap').hidden=!L.length;
   $('#sers').innerHTML=L.map(s=>{const n=SI.filter(i=>i.serie_id===s.id).length;return`<button class="ser" data-s="${s.id}"><b>${esc(s.titulo)}</b><span>${n} ${n===1?'mensagem':'semanas de mensagens'}</span></button>`}).join('');
 }
+function planosHTML(){const P=(C.PLANOS&&C.PLANOS.length)?C.PLANOS:(C.CHECKOUT_URL?[{nome:'Assinar agora',detalhe:C.OFERTA_TEXTO||'',url:C.CHECKOUT_URL}]:[]);
+  return P.map((p,i)=>`<a class="${i?'ghost':'cta'} plano-btn" href="${esc(p.url)}" target="_blank" rel="noopener"><b>${esc(p.nome)}</b>${p.detalhe?`<small>${esc(p.detalhe)}</small>`:''}</a>`).join('')+(P.length?'<p class="note" style="margin:4px 0 0">Quem assina no lançamento mantém o valor nas renovações.</p>':'')}
 function pedeAssinatura(t,txt){$('#sheet h2').textContent=t;$('#sheettxt').textContent=txt+(email?'':' Se já é assinante, entre com o e-mail da compra.');$('#sheetgo').textContent=email?'Ver minha conta':'Entrar';$('#sheet').classList.add('on')}
 const livreAssin=()=>sub||autor;
 function abrirSerie(id){
@@ -1494,7 +1498,7 @@ async function carregarAgenda(){if(DEMO||!sb||!email){AG=[];renderAgenda();retur
 function renderAgenda(){
   const L=$('#ag-list');if(!L)return;
   if(!email){L.innerHTML='<p class="empty">Entre na sua conta para usar a agenda de pregações.</p>';$('#ag-novo').hidden=true;return}
-  if(!livreAssin()){L.innerHTML='<p class="empty">A agenda de pregações é um recurso para assinantes.</p>'+(!C.MODO_LOJA&&C.CHECKOUT_URL?`<p class="note" style="color:var(--gold)">${esc(C.OFERTA_TEXTO||'')}</p><a class="cta" href="${esc(C.CHECKOUT_URL)}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Assinar agora</a>`:'');$('#ag-novo').hidden=true;return}
+  if(!livreAssin()){L.innerHTML='<p class="empty">A agenda de pregações é um recurso para assinantes.</p>'+(!C.MODO_LOJA?planosHTML():'');$('#ag-novo').hidden=true;return}
   $('#ag-novo').hidden=false;const h=hojeBR();
   const prox=AG.filter(a=>a.data>=h&&!a.pregado),pass=AG.filter(a=>a.data<h||a.pregado).reverse();
   const item=a=>{const [y,m,d]=a.data.split('-');const x=a.esboco_id?D.find(e=>e.id===a.esboco_id):null;

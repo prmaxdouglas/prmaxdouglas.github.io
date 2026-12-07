@@ -7,6 +7,11 @@ window.APP_CONFIG = {
   CHECKOUT_URL: "https://pay.hotmart.com/C108788801X?off=rofn954s&checkoutMode=6",
   // Texto da oferta mostrado junto ao botão de assinar (troque quando a promoção acabar)
   OFERTA_TEXTO: "Preço de lançamento até 10/02: R$ 77,77 por ano, em até 10x de R$ 7,78 sem juros. Quem assina agora mantém esse valor nas renovações.",
+  // Planos mostrados para quem ainda não é assinante (o primeiro é o destaque)
+  PLANOS: [
+    { nome: "Anual · preço de lançamento", detalhe: "R$ 77,77 por ano, em até 10x de R$ 7,78 sem juros (até 10/02)", url: "https://pay.hotmart.com/C108788801X?off=rofn954s&checkoutMode=6" },
+    { nome: "Vitalício", detalhe: "Pagamento único: acesso para sempre", url: "https://pay.hotmart.com/C108788801X?off=w3y7dqtl&checkoutMode=6" }
+  ],
   // true = versão das lojas (Google Play / App Store): sem botão de compra
   MODO_LOJA: false,
   SUPORTE_EMAIL: "kmpdcmax@gmail.com",
