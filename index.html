@@ -762,7 +762,7 @@ const open_=x=>!!x&&(x.gratuito||sub);
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)};
 const lockIco='<svg class="ico lk" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 const favIco='<svg class="ico fav" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
-const row=x=>`<li><button class="item" data-n="${x.id}"><span class="num">${x.n}</span><span><b>${esc(x.titulo)}${x.id===WEEK?'<span class="new">Novo</span>':''}${x.gratuito&&!sub?'<span class="new" style="background:none;border:1px solid var(--gold2);color:var(--gold)">Grátis</span>':''}</b><span class="m">Vol. ${x.vol} · ${esc(x.texto||'Texto a critério')} · ${esc(x.tema)}</span></span>${!open_(x)?lockIco:favs.includes(x.id)?favIco:''}</button></li>`;
+const row=x=>`<li><button class="item" data-n="${x.id}"><span class="num">${x.n}</span><span><b>${esc(x.titulo)}${x.id===WEEK?'<span class="new">Novo</span>':''}${x.gratuito&&!sub?'<span class="new" style="background:none;border:1px solid var(--gold2);color:var(--gold)">Grátis</span>':''}${autor&&!x.gratuito&&x.lib>new Date(Date.now()-3*3600e3).toISOString().slice(0,10)?`<span class="new" style="background:none;border:1px dashed var(--soft);color:var(--soft)">Prévia · libera ${dataBR(x.lib)}</span>`:''}</b><span class="m">Vol. ${x.vol} · ${esc(x.texto||'Texto a critério')} · ${esc(x.tema)}</span></span>${!open_(x)?lockIco:favs.includes(x.id)?favIco:''}</button></li>`;
 function renderList(){
   const q=norm($('#q').value.trim());
   let L=D.filter(x=>!tema||x.tema===tema);
@@ -883,10 +883,13 @@ async function carregar(){
       const s=(await sb.auth.getSession()).data.session;email=s?.user?.email||'';
       sub=false;autor=false;if(email){const r=await sb.rpc('sou_assinante');sub=!!r.data;const ra=await sb.rpc('sou_autor');autor=!!ra.data}
       carregarAudios();carregarPregadores();carregarExtras();carregarEstudos();carregarAgenda();
-      const {data,error}=await sb.rpc('catalogo');if(error)throw error;D=data||[];
+      let r=autor?await sb.rpc('catalogo_previa'):null;
+      if(!r||r.error||!(r.data||[]).length)r=await sb.rpc('catalogo');
+      if(r.error)throw r.error;D=r.data||[];
     }
     D=D.map(x=>({...x,_s:norm([x.titulo,x.texto,x.livro,x.tema].join(' '))}));
-    const rec=D.filter(x=>!x.gratuito).sort((a,b)=>(b.lib||'').localeCompare(a.lib||'')||(b.vol-a.vol));
+    const hj=new Date(Date.now()-3*3600e3).toISOString().slice(0,10);
+    const rec=D.filter(x=>!x.gratuito&&(x.lib||'')<=hj).sort((a,b)=>(b.lib||'').localeCompare(a.lib||'')||(b.vol-a.vol));
     WEEK=rec.length?rec[0].id:null;
     renderAll();route();
   }catch(err){$('#list').innerHTML='<li class="empty">Não foi possível carregar o acervo. Verifique sua conexão e tente de novo.</li>'}
