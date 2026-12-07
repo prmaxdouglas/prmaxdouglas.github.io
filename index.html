@@ -909,7 +909,7 @@ function renderAudios(){
   document.querySelectorAll('[data-seg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.seg===seg));
   $('#ahero').innerHTML=seg==='podcast'
     ?'<span class="sc">programa quinzenal</span><h3 class="gt">Palavras que Sustentam</h3><p>Com o Pr. Max Douglas. Livre para todos: ouça e compartilhe.</p>'
-    :'<span class="sc">pregações</span><h3 class="gt">Mensagens</h3><p>Mensagens do Pr. Max Douglas, gravadas ao vivo.'+(sub||autor?'':' Exclusivo para assinantes.')+'</p>';
+    :'<span class="sc">pregações</span><h3 class="gt">Mensagens</h3><p>Mensagens do Pr. Max Douglas, gravadas ao vivo. Livres para todos.</p>';
   $('#alist').innerHTML=L.length?L.map(a=>{
     const lk=!abertoA(a),pos=store.get(posK(a.id),0),pc=a.duracao_seg?Math.min(100,pos/a.duracao_seg*100):0;
     const fut=a.publicado_em>new Date(Date.now()-3*3600e3).toISOString().slice(0,10);
@@ -919,9 +919,12 @@ function renderAudios(){
 document.querySelectorAll('[data-seg]').forEach(b=>b.onclick=()=>{seg=b.dataset.seg;renderAudios()});
 const au=$('#au');let atual=null,vel=store.get('vel',1);
 async function urlDo(a){
-  if(livre(a))return sb.storage.from('podcast').getPublicUrl(a.arquivo).data.publicUrl;
+  const pub=()=>sb.storage.from('podcast').getPublicUrl(a.arquivo).data.publicUrl;
+  if(a.tipo==='podcast')return pub();
+  // mensagens: ficam na pasta "mensagens"; as antigas marcadas como grátis podem estar na pasta "podcast"
   const {data,error}=await sb.storage.from('mensagens').createSignedUrl(a.arquivo,6*3600);
-  return error?null:data.signedUrl;
+  if(!error&&data)return data.signedUrl;
+  return a.gratuito?pub():null;
 }
 async function tocar(id){
   const a=A.find(x=>x.id===id);if(!a)return;
