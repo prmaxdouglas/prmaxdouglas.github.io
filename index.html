@@ -1142,8 +1142,11 @@ function renderExtras(){
   $('#sers-wrap').hidden=!L.length;
   $('#sers').innerHTML=L.map(s=>{const n=SI.filter(i=>i.serie_id===s.id).length;return`<button class="ser" data-s="${s.id}"><b>${esc(s.titulo)}</b><span>${n} ${n===1?'mensagem':'semanas de mensagens'}</span></button>`}).join('');
 }
+function pedeAssinatura(t,txt){$('#sheet h2').textContent=t;$('#sheettxt').textContent=txt+(email?'':' Se já é assinante, entre com o e-mail da compra.');$('#sheetgo').textContent=email?'Ver minha conta':'Entrar';$('#sheet').classList.add('on')}
+const livreAssin=()=>sub||autor;
 function abrirSerie(id){
   const s=SR.find(x=>x.id===id);if(!s)return;
+  if(!livreAssin()){pedeAssinatura('As séries são para assinantes',`"${s.titulo}" e as outras séries para pregar fazem parte do conteúdo para assinantes.`);return}
   const it=SI.filter(i=>i.serie_id===id).sort((a,b)=>a.ordem-b.ordem);
   $('#sdet').innerHTML=`<span class="sc" style="font:26px/1 'Great Vibes';color:var(--gold)">série</span><h2 class="gt" style="font:700 23px/1.2 Cinzel,serif;margin:4px 0 8px">${esc(s.titulo)}</h2>${s.descricao?`<p class="lead">${esc(s.descricao)}</p>`:''}
   <p class="note" style="margin:0 0 6px">${it.length} semanas · pregue uma mensagem por semana, na ordem.</p>
@@ -1491,6 +1494,7 @@ async function carregarAgenda(){if(DEMO||!sb||!email){AG=[];renderAgenda();retur
 function renderAgenda(){
   const L=$('#ag-list');if(!L)return;
   if(!email){L.innerHTML='<p class="empty">Entre na sua conta para usar a agenda de pregações.</p>';$('#ag-novo').hidden=true;return}
+  if(!livreAssin()){L.innerHTML='<p class="empty">A agenda de pregações é um recurso para assinantes.</p>'+(!C.MODO_LOJA&&C.CHECKOUT_URL?`<p class="note" style="color:var(--gold)">${esc(C.OFERTA_TEXTO||'')}</p><a class="cta" href="${esc(C.CHECKOUT_URL)}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">Assinar agora</a>`:'');$('#ag-novo').hidden=true;return}
   $('#ag-novo').hidden=false;const h=hojeBR();
   const prox=AG.filter(a=>a.data>=h&&!a.pregado),pass=AG.filter(a=>a.data<h||a.pregado).reverse();
   const item=a=>{const [y,m,d]=a.data.split('-');const x=a.esboco_id?D.find(e=>e.id===a.esboco_id):null;
@@ -1527,7 +1531,7 @@ $('#ag-list').addEventListener('click',async e=>{
   const ok=e.target.closest('[data-agok]');if(ok){const a=AG.find(x=>x.id===+ok.dataset.agok);await sb.from('agenda').update({pregado:!a.pregado}).eq('id',a.id);await carregarAgenda();return}
   const ed=e.target.closest('[data-aged]');if(ed){abrirFormAg(AG.find(x=>x.id===+ed.dataset.aged));return}
   const dl=e.target.closest('[data-agdel]');if(dl){const a=AG.find(x=>x.id===+dl.dataset.agdel);if(!confirm('Apagar "'+a.titulo+'" da agenda?'))return;await sb.from('agenda').delete().eq('id',a.id);await carregarAgenda()}});
-$('#agd').onclick=()=>{if(!email||DEMO){toast('Entre na sua conta para usar a agenda');return}const id=cur;closeReader();mostrarAgenda();abrirFormAg(null,id)};
+$('#agd').onclick=()=>{if(!email||DEMO){toast('Entre na sua conta para usar a agenda');return}if(!livreAssin()){pedeAssinatura('A agenda é para assinantes','Organize onde e quando vai pregar cada mensagem com a agenda de pregações, um recurso para assinantes.');return}const id=cur;closeReader();mostrarAgenda();abrirFormAg(null,id)};
 
 // ================= INÍCIO e BOAS-VINDAS =================
 function renderHome(){
