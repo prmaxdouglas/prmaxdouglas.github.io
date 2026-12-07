@@ -4,7 +4,9 @@ window.APP_CONFIG = {
   SUPABASE_URL: "https://tfbensjghcqcveputsju.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_aLAnTpMw1okBJcRYb3Q7dQ_QQ9V_6A5",
   // Link do checkout da Hotmart (aparece só no site, nunca no app das lojas)
-  CHECKOUT_URL: "",
+  CHECKOUT_URL: "https://pay.hotmart.com/C108788801X?off=rofn954s&checkoutMode=6",
+  // Texto da oferta mostrado junto ao botão de assinar (troque quando a promoção acabar)
+  OFERTA_TEXTO: "Preço de lançamento: R$ 77,77 por ano, em até 10x de R$ 7,78 sem juros. Quem assina agora mantém esse valor nas renovações.",
   // true = versão das lojas (Google Play / App Store): sem botão de compra
   MODO_LOJA: false,
   SUPORTE_EMAIL: "kmpdcmax@gmail.com",

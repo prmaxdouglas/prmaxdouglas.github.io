@@ -686,6 +686,7 @@ nav.tabs button{font-size:11px}
       <button class="ghost" id="b-sair">Sair</button>
     </div>
     <div id="c-assinar" hidden>
+      <p class="note oferta-txt" style="margin:14px 0 0;color:var(--gold)"></p>
       <a class="cta" id="a-assinar" href="#" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:14px">Assinar agora</a>
     </div>
     <p class="note" id="c-suporte"></p>
@@ -720,6 +721,7 @@ nav.tabs button{font-size:11px}
 <div class="sheet" id="sheet"><div>
   <h2 class="gt" style="font:700 22px/1.2 Cinzel,serif;margin:0 0 8px">Este esboço com mensagem é para assinantes</h2>
   <p style="color:var(--soft);margin:0 0 18px" id="sheettxt"></p>
+  <div id="sheetvenda" hidden><p class="note oferta-txt" style="margin:0 0 12px;color:var(--gold)"></p><a class="cta" id="sheetbuy" href="#" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin:0 0 10px">Assinar agora</a></div>
   <button class="cta" id="sheetgo">Entrar</button>
   <button class="ghost" id="sheetx">Agora não</button>
 </div></div>
@@ -794,7 +796,7 @@ function renderConta(){
   }
   $('#b-painel').hidden=!autor;
   const podeVender=!C.MODO_LOJA&&C.CHECKOUT_URL;
-  $('#c-assinar').hidden=!(podeVender&&!sub);if(podeVender)$('#a-assinar').href=C.CHECKOUT_URL;
+  $('#c-assinar').hidden=!(podeVender&&!sub);if(podeVender)$('#a-assinar').href=C.CHECKOUT_URL;$('#sheetvenda').hidden=!(podeVender&&!sub);$('#sheetgo').className=(podeVender&&!sub)?'ghost':'cta';if(podeVender)$('#sheetbuy').href=C.CHECKOUT_URL;document.querySelectorAll('.oferta-txt').forEach(e=>{e.textContent=C.OFERTA_TEXTO||'';e.hidden=!C.OFERTA_TEXTO});
   $('#c-suporte').innerHTML=C.SUPORTE_EMAIL?`Dúvidas: <span style="user-select:all">${esc(C.SUPORTE_EMAIL)}</span>`:'';
 }
 function renderFavs(){const L=D.filter(x=>favs.includes(x.id));$('#favlist').innerHTML=L.length?L.map(row).join(''):'<li class="empty">Toque no marcador dentro de um esboço com mensagem para guardá-lo aqui.</li>'}
