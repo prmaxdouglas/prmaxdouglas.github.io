@@ -362,7 +362,7 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
 .plist button{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin:0 0 8px;color:var(--ink)}.plist b{display:block;font:600 15.5px/1.3 Literata,serif;color:var(--gold)}.plist span{display:block;font-size:13px;color:var(--soft);margin-top:3px}
 .fly-prev{background:#000;border:1px solid var(--gold2);border-radius:14px;padding:10px;margin:0 0 12px;display:flex;justify-content:center}.fly-prev canvas{width:100%;max-width:340px;height:auto;border-radius:6px;display:block}
 .fy-row,.fy-mod{display:grid;gap:6px;margin:0 0 10px}.fy-row{grid-template-columns:1fr 1fr}.fy-mod{grid-template-columns:repeat(4,1fr)}.fy-cor{display:flex;gap:10px;justify-content:center;margin:0 0 12px}.fy-cor button{width:38px;height:38px;border-radius:50%;border:2px solid var(--line)}.fy-cor button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px var(--gold)}
-.fy-row button,.fy-mod button{min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--soft);font-size:13.5px}.fy-row button[aria-pressed=true],.fy-mod button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#1a160e}
+.fy-row button,.fy-mod button{min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--soft);font-size:13.5px}.fy-mod button{font-size:12.5px;white-space:nowrap;padding:0 2px}.fy-row button[aria-pressed=true],.fy-mod button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#1a160e}
 .fy-form label{display:block;font-size:13px;color:var(--soft);margin:0 0 10px}.fy-form input{display:block;width:100%;min-height:46px;margin-top:5px;border-radius:12px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:16px;padding:0 12px}.fy-form input[type=file]{padding:10px 12px}
 .fy-promo{background:#1a160e;border:1px solid var(--gold2);border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:13.5px;line-height:1.45;color:var(--ink)}.fy-promo b{color:var(--gold)}
 .fy-ag{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:6px;margin:0 0 8px}.fy-ag input{min-height:42px;border-radius:10px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:14px;padding:0 8px;width:100%;min-width:0}
@@ -417,9 +417,9 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
     <div class="sec"><h3>Acesso rápido</h3></div>
     <div class="atalhos">
       <button class="atalho" data-go="inicio"><svg viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/></svg><b>Esboços com Mensagens</b><span>Por tema e texto bíblico</span></button>
-      <button class="atalho" data-go="biblia"><svg viewBox="0 0 24 24"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M4 18a2 2 0 0 1 2-2h12M11 7v6M8.5 9.5h5"/></svg><b>Bíblia e Flyers</b><span>Leitura, planos e artes</span></button>
+      <button class="atalho" data-go="biblia"><svg viewBox="0 0 24 24"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M4 18a2 2 0 0 1 2-2h12M11 7v6M8.5 9.5h5"/></svg><b>Bíblia e Favoritos</b><span>Bíblia, planos e favoritos</span></button>
       <button class="atalho" data-go="pregadores"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.7-3.6 3.3-5.5 6.5-5.5s5.8 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg><b>Pregadores</b><span>Vidas e ministérios</span></button>
-      <button class="atalho" data-go="favoritos"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><b>Minha área</b><span>Favoritos e agenda</span></button>
+      <button class="atalho" data-ag="1"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 7H3.5M5 12H3.5M5 17H3.5M9 3v18M12 8h4M12 12h4"/></svg><b>Agenda e Flyers</b><span>Agenda e cartaz</span></button>
     </div>
     <div id="sers-wrap" hidden><div class="sec"><h3>Séries para pregar</h3></div><div class="sers" id="sers"></div></div>
     <div style="height:18px"></div>
@@ -495,8 +495,8 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
 
   <section id="v-biblia" class="page" hidden>
     <h2 class="gt">Bíblia</h2>
-    <div class="seg bseg" role="group" aria-label="Escolher Bíblia ou flyers">
-      <button data-bs="ler" aria-pressed="true">Ler a Bíblia</button><button data-bs="fly" aria-pressed="false">Flyers para divulgar</button>
+    <div class="seg bseg" role="group" aria-label="Bíblia ou favoritos">
+      <button data-bs="ler" aria-pressed="true">Ler a Bíblia</button><button data-bs="fav" aria-pressed="false">Favoritos</button>
     </div>
     <div id="b-ler">
       <form class="bsearch" id="b-form"><input id="b-q" type="search" placeholder="Palavra ou Jo 3.16" aria-label="Buscar na Bíblia"><button type="submit">Buscar</button></form>
@@ -504,29 +504,9 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
       <p class="cred">Texto bíblico: Bíblia Livre (BLIVRE), Copyright © 2018 Diego Santos, Mario Sérgio e Marco Teles. Licença Creative Commons Atribuição 4.0 Brasil. Os esboços com mensagens citam a ACF.</p>
     </div>
     <div id="b-est" hidden><div id="e-list"></div></div>
-    <div id="b-fly" hidden>
-      <p class="note" style="margin:0 0 12px">Monte a arte do seu culto, da sua agenda da semana ou da programação da sua igreja: escolha o modelo, coloque a sua foto, preencha os dados e baixe a imagem pronta para o WhatsApp e o Instagram. O modelo Culto é livre para todos.</p>
-      <div class="fly-prev"><canvas id="fy-c" width="1080" height="1350" aria-label="Prévia do flyer"></canvas></div>
-      <div class="fy-row" role="group" aria-label="Formato"><button data-fyf="feed" aria-pressed="true">Feed (4:5)</button><button data-fyf="story" aria-pressed="false">Story / Status (9:16)</button></div>
-      <div class="fy-mod" role="group" aria-label="Modelo"><button data-fym="culto">Culto</button><button data-fym="destaque">Destaque</button><button data-fym="agenda">Agenda</button><button data-fym="arco">Arco</button><button data-fym="convite">Convite</button><button data-fym="classico">Clássico</button><button data-fym="luz">Luz</button><button data-fym="ouro">Faixas</button></div>
-      <div class="fy-cor" role="group" aria-label="Cores"><button data-fyc="ouro" aria-label="Preto e dourado" title="Preto e dourado" style="background:linear-gradient(135deg,#050403 55%,#d4b062 55%)"></button><button data-fyc="azul" aria-label="Azul royal" title="Azul royal" style="background:linear-gradient(135deg,#061230 55%,#e2be6e 55%)"></button><button data-fyc="vinho" aria-label="Vinho" title="Vinho" style="background:linear-gradient(135deg,#1c0409 55%,#deb870 55%)"></button><button data-fyc="verde" aria-label="Verde" title="Verde" style="background:linear-gradient(135deg,#03130d 55%,#3fd99a 55%)"></button><button data-fyc="roxo" aria-label="Roxo" title="Roxo" style="background:linear-gradient(135deg,#11081f 55%,#c9a2f5 55%)"></button><button data-fyc="marfim" aria-label="Marfim" title="Marfim" style="background:linear-gradient(135deg,#f4eee2 55%,#b08a3e 55%)"></button></div>
-      <p id="fy-promo" class="fy-promo" hidden>✨ Você pode ver todos os modelos à vontade, e o modelo <b>Culto</b> é livre para baixar. <b>Assinantes</b> baixam todos e ainda recebem novos modelos, ainda mais fantásticos, ao longo do ano.</p>
-      <form class="fy-form" id="fy-form" autocomplete="off">
-        <label id="fy-fotol" hidden>Foto do pregador(a)<input id="fy-foto" type="file" accept="image/*"><small style="display:block;margin-top:4px;color:var(--soft)">Dica: foto de frente, com fundo escuro ou liso, fica mais bonita.</small></label>
-        <div id="fy-ev">
-        <label>Tipo de evento<input id="fy-tipo" list="fy-tipos" maxlength="40" placeholder="Ex.: Culto de Domingo"><datalist id="fy-tipos"><option>Culto de Domingo</option><option>Culto de Celebração</option><option>Culto de Santa Ceia</option><option>Culto da Família</option><option>Culto de Missões</option><option>Conferência</option><option>Congresso</option><option>Vigília</option><option>Noite de Louvor</option><option>Culto de Jovens</option><option>Encontro de Mulheres</option><option>Escola Bíblica</option><option>Aniversário da Igreja</option></datalist></label>
-        <label>Tema da mensagem<input id="fy-tema" maxlength="70" placeholder="Ex.: O Deus que restaura"></label>
-        <label>Texto bíblico (opcional)<input id="fy-ref" maxlength="40" placeholder="Ex.: Joel 2.25"></label>
-        <div class="fy-2"><label>Data<input id="fy-data" type="date"></label><label>Hora<input id="fy-hora" type="time"></label></div>
-        <label>Igreja / local<input id="fy-local" maxlength="60" placeholder="Ex.: Igreja Batista Central"></label>
-        <label>Endereço ou cidade (opcional)<input id="fy-end" maxlength="70" placeholder="Ex.: Rua das Flores, 120 · Campinas"></label>
-        </div>
-        <div id="fy-ag" hidden><p class="note" style="margin:0 0 8px">Agenda da semana: até 6 compromissos. Deixe em branco os que não usar.</p><div class="fy-ag"><input id="fy-a0d" type="date" aria-label="Data 1"><input id="fy-a0l" maxlength="40" placeholder="Igreja / local" aria-label="Local 1"><input id="fy-a0c" maxlength="40" placeholder="Cidade - UF" aria-label="Cidade 1"></div><div class="fy-ag"><input id="fy-a1d" type="date" aria-label="Data 2"><input id="fy-a1l" maxlength="40" placeholder="Igreja / local" aria-label="Local 2"><input id="fy-a1c" maxlength="40" placeholder="Cidade - UF" aria-label="Cidade 2"></div><div class="fy-ag"><input id="fy-a2d" type="date" aria-label="Data 3"><input id="fy-a2l" maxlength="40" placeholder="Igreja / local" aria-label="Local 3"><input id="fy-a2c" maxlength="40" placeholder="Cidade - UF" aria-label="Cidade 3"></div><div class="fy-ag"><input id="fy-a3d" type="date" aria-label="Data 4"><input id="fy-a3l" maxlength="40" placeholder="Igreja / local" aria-label="Local 4"><input id="fy-a3c" maxlength="40" placeholder="Cidade - UF" aria-label="Cidade 4"></div><div class="fy-ag"><input id="fy-a4d" type="date" aria-label="Data 5"><input id="fy-a4l" maxlength="40" placeholder="Igreja / local" aria-label="Local 5"><input id="fy-a4c" maxlength="40" placeholder="Cidade - UF" aria-label="Cidade 5"></div><div class="fy-ag"><input id="fy-a5d" type="date" aria-label="Data 6"><input id="fy-a5l" maxlength="40" placeholder="Igreja / local" aria-label="Local 6"><input id="fy-a5c" maxlength="40" placeholder="Cidade - UF" aria-label="Cidade 6"></div></div>
-        <label>Pregador(a)<input id="fy-preg" maxlength="50" placeholder="Ex.: Pr. João Silva"></label>
-        <label>Contato ou @ (opcional)<input id="fy-cont" maxlength="40" placeholder="Ex.: @igrejacentral"></label>
-      </form>
-      <div class="fy-acts"><button class="cta" id="fy-baixar">Baixar imagem</button><button class="ghost" id="fy-share">Compartilhar</button></div>
-      <p class="note" style="text-align:center;margin-top:8px">A imagem é gerada no seu celular. Os dados não são enviados para ninguém.</p>
+    <div id="b-fav" hidden>
+      <p class="lead">Os esboços com mensagens que você marcou para pregar ou estudar.</p>
+      <ul class="list" id="favlist" style="padding:0"></ul>
     </div>
   </section>
   <section id="v-estudo" class="page" hidden>
@@ -658,15 +638,11 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
   </section>
 
   <section id="v-favoritos" class="page" hidden>
-    <h2 class="gt">Minha área</h2>
-    <div class="seg" role="group" aria-label="Favoritos ou agenda">
-      <button data-fa="fav" aria-pressed="true">Favoritos</button><button data-fa="ag" aria-pressed="false">Minha agenda</button>
+    <h2 class="gt">Agenda e Flyers</h2>
+    <div class="seg" role="group" aria-label="Agenda ou flyers">
+      <button data-fa="ag" aria-pressed="true">Minha agenda</button><button data-fa="fly" aria-pressed="false">Flyers para divulgar</button>
     </div>
-    <div id="fa-fav">
-      <p class="lead">Os esboços com mensagens que você marcou para pregar ou estudar.</p>
-      <ul class="list" id="favlist" style="padding:0"></ul>
-    </div>
-    <div id="fa-ag" hidden>
+    <div id="fa-ag">
       <p class="lead">Planeje onde e quando vai pregar cada mensagem.</p>
       <button class="cta" id="ag-novo" style="margin:0 0 6px">+ Nova pregação</button>
       <form id="f-ag" class="form" hidden>
@@ -683,6 +659,30 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
         <p class="note" id="ag-msg" role="status"></p>
       </form>
       <div id="ag-list"></div>
+    </div>
+    <div id="b-fly" hidden>
+      <p class="note" style="margin:0 0 12px">Monte a arte do seu culto, da sua agenda da semana ou da programação da sua igreja: escolha o modelo, coloque a sua foto, preencha os dados e baixe a imagem pronta para o WhatsApp e o Instagram. O modelo Culto é livre para todos.</p>
+      <div class="fly-prev"><canvas id="fy-c" width="1080" height="1350" aria-label="Prévia do flyer"></canvas></div>
+      <div class="fy-row" role="group" aria-label="Formato"><button data-fyf="feed" aria-pressed="true">Feed (4:5)</button><button data-fyf="story" aria-pressed="false">Story / Status (9:16)</button></div>
+      <div class="fy-mod" role="group" aria-label="Modelo"><button data-fym="culto">Culto</button><button data-fym="destaque">Destaque</button><button data-fym="agenda">Agenda</button><button data-fym="arco">Arco</button><button data-fym="convite">Convite</button><button data-fym="classico">Clássico</button><button data-fym="luz">Luz</button><button data-fym="ouro">Faixas</button></div>
+      <div class="fy-cor" role="group" aria-label="Cores"><button data-fyc="ouro" aria-label="Preto e dourado" title="Preto e dourado" style="background:linear-gradient(135deg,#050403 55%,#d4b062 55%)"></button><button data-fyc="azul" aria-label="Azul royal" title="Azul royal" style="background:linear-gradient(135deg,#061230 55%,#e2be6e 55%)"></button><button data-fyc="vinho" aria-label="Vinho" title="Vinho" style="background:linear-gradient(135deg,#1c0409 55%,#deb870 55%)"></button><button data-fyc="verde" aria-label="Verde" title="Verde" style="background:linear-gradient(135deg,#03130d 55%,#3fd99a 55%)"></button><button data-fyc="roxo" aria-label="Roxo" title="Roxo" style="background:linear-gradient(135deg,#11081f 55%,#c9a2f5 55%)"></button><button data-fyc="marfim" aria-label="Marfim" title="Marfim" style="background:linear-gradient(135deg,#f4eee2 55%,#b08a3e 55%)"></button></div>
+      <p id="fy-promo" class="fy-promo" hidden>✨ Você pode ver todos os modelos à vontade, e o modelo <b>Culto</b> é livre para baixar. <b>Assinantes</b> baixam todos e ainda recebem novos modelos, ainda mais fantásticos, ao longo do ano.</p>
+      <form class="fy-form" id="fy-form" autocomplete="off">
+        <label id="fy-fotol" hidden>Foto do pregador(a)<input id="fy-foto" type="file" accept="image/*"><small style="display:block;margin-top:4px;color:var(--soft)">Dica: foto de frente, com fundo escuro ou liso, fica mais bonita.</small></label>
+        <div id="fy-ev">
+        <label>Tipo de evento<input id="fy-tipo" list="fy-tipos" maxlength="40" placeholder="Ex.: Culto de Domingo"><datalist id="fy-tipos"><option>Culto de Domingo</option><option>Culto de Celebração</option><option>Culto de Santa Ceia</option><option>Culto da Família</option><option>Culto de Missões</option><option>Conferência</option><option>Congresso</option><option>Vigília</option><option>Noite de Louvor</option><option>Culto de Jovens</option><option>Encontro de Mulheres</option><option>Escola Bíblica</option><option>Aniversário da Igreja</option></datalist></label>
+        <label>Tema da mensagem<input id="fy-tema" maxlength="70" placeholder="Ex.: O Deus que restaura"></label>
+        <label>Texto bíblico (opcional)<input id="fy-ref" maxlength="40" placeholder="Ex.: Joel 2.25"></label>
+        <div class="fy-2"><label>Data<input id="fy-data" type="date"></label><label>Hora<input id="fy-hora" type="time"></label></div>
+        <label>Igreja / local<input id="fy-local" maxlength="60" placeholder="Ex.: Igreja Batista Central"></label>
+        <label>Endereço ou cidade (opcional)<input id="fy-end" maxlength="70" placeholder="Ex.: Rua das Flores, 120 · Campinas"></label>
+        </div>
+        <div id="fy-ag" hidden><p class="note" style="margin:0 0 8px">Agenda da semana: até 6 compromissos. Deixe em branco os que não usar.</p><div class="fy-ag"><input id="fy-a0d" type="date" aria-label="Data 1"><input id="fy-a0l" maxlength="40" placeholder="Igreja / local" aria-label="Local 1"><input id="fy-a0c" maxlength="40" placeholder="Cidade - UF" aria-label="Cidade 1"></div><div class="fy-ag"><input id="fy-a1d" type="date" aria-label="Data 2"><input id="fy-a1l" maxlength="40" placeholder="Igreja / local" aria-label="Local 2"><input id="fy-a1c" maxlength="40" placeholder="Cidade - UF" aria-label="Cidade 2"></div><div class="fy-ag"><input id="fy-a2d" type="date" aria-label="Data 3"><input id="fy-a2l" maxlength="40" placeholder="Igreja / local" aria-label="Local 3"><input id="fy-a2c" maxlength="40" placeholder="Cidade - UF" aria-label="Cidade 3"></div><div class="fy-ag"><input id="fy-a3d" type="date" aria-label="Data 4"><input id="fy-a3l" maxlength="40" placeholder="Igreja / local" aria-label="Local 4"><input id="fy-a3c" maxlength="40" placeholder="Cidade - UF" aria-label="Cidade 4"></div><div class="fy-ag"><input id="fy-a4d" type="date" aria-label="Data 5"><input id="fy-a4l" maxlength="40" placeholder="Igreja / local" aria-label="Local 5"><input id="fy-a4c" maxlength="40" placeholder="Cidade - UF" aria-label="Cidade 5"></div><div class="fy-ag"><input id="fy-a5d" type="date" aria-label="Data 6"><input id="fy-a5l" maxlength="40" placeholder="Igreja / local" aria-label="Local 6"><input id="fy-a5c" maxlength="40" placeholder="Cidade - UF" aria-label="Cidade 6"></div></div>
+        <label>Pregador(a)<input id="fy-preg" maxlength="50" placeholder="Ex.: Pr. João Silva"></label>
+        <label>Contato ou @ (opcional)<input id="fy-cont" maxlength="40" placeholder="Ex.: @igrejacentral"></label>
+      </form>
+      <div class="fy-acts"><button class="cta" id="fy-baixar">Baixar imagem</button><button class="ghost" id="fy-share">Compartilhar</button></div>
+      <p class="note" style="text-align:center;margin-top:8px">A imagem é gerada no seu celular. Os dados não são enviados para ninguém.</p>
     </div>
   </section>
 
@@ -1435,8 +1435,8 @@ function letraB(d){let z=store.get('bz',1);z=Math.min(1.8,Math.max(.8,+(z+d).toF
 // leitor
 async function renderBiblia(){fecharMbar();
   document.querySelectorAll('[data-bs]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bs===(bEstado.aba||'ler')));
-  const ab=bEstado.aba==='fly'?'fly':'ler';$('#b-ler').hidden=ab!=='ler';$('#b-fly').hidden=ab!=='fly';$('#b-est').hidden=true;
-  if(ab==='fly'){flyIni();return}
+  const ab=bEstado.aba==='fav'?'fav':'ler';$('#b-ler').hidden=ab!=='ler';$('#b-fav').hidden=ab!=='fav';$('#b-est').hidden=true;
+  if(ab==='fav'){renderFavs();return}
   const L=await livros();const M=$('#b-main');
   if(bEstado.m==='livros'){
     const g=t=>L.filter(b=>b.t===t).map(b=>`<button data-bl="${b.i}">${esc(b.n)}<small>${b.c} cap.</small></button>`).join('');
@@ -1515,7 +1515,7 @@ function flyIni(){if(!FY.ok){FY.ok=true;const d=store.get('fly2',{});for(const k
     Promise.all(["700 60px Cinzel","500 40px Cinzel","60px 'Great Vibes'","italic 400 36px Literata","500 28px Inter","600 28px Inter","700 28px Inter"].map(x=>document.fonts.load(x).catch(()=>0))).then(flyDraw)}
   flyBtns();flyDraw()}
 function flyBtns(){const ls=livreAssin();document.querySelectorAll('[data-fyf]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fyf===FY.f));document.querySelectorAll('[data-fyc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fyc===FY.c));
-  document.querySelectorAll('[data-fym]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.fym===FY.m);b.textContent=(b.dataset.fym!==FY_LIVRE&&!ls?'🔒 ':'')+FY_NOMES[b.dataset.fym]+(b.dataset.fym===FY_LIVRE&&!ls?' · livre':'')});
+  document.querySelectorAll('[data-fym]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.fym===FY.m);b.textContent=(b.dataset.fym!==FY_LIVRE&&!ls?'🔒 ':'')+FY_NOMES[b.dataset.fym]});
   $('#fy-fotol').hidden=!FY_FOTO.includes(FY.m);$('#fy-promo').hidden=ls;$('#fy-ev').hidden=FY.m==='agenda';$('#fy-ag').hidden=FY.m!=='agenda'}
 function flyVals(){const v={};for(const k of FY_K)v[k]=$('#fy-'+k).value.trim();v.ag=[];for(let k=0;k<6;k++)v.ag.push({d:$('#fy-a'+k+'d').value,l:$('#fy-a'+k+'l').value.trim(),c:$('#fy-a'+k+'c').value.trim()});return v}
 // sem nada preenchido, o modelo mostra um exemplo do Pr. Max na Família MISP
@@ -1720,8 +1720,8 @@ function abrirFormAg(a,esbocoId){
   $('#f-ag').hidden=false;$('#ag-novo').hidden=true;$('#f-ag').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function fecharFormAg(){$('#f-ag').hidden=true;$('#ag-novo').hidden=false;agEdit=null;agEsboco=null}
-function mostrarAgenda(){show('favoritos');document.querySelectorAll('[data-fa]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fa==='ag'));$('#fa-fav').hidden=true;$('#fa-ag').hidden=false;renderAgenda()}
-document.querySelectorAll('[data-fa]').forEach(b=>b.onclick=()=>{const ag=b.dataset.fa==='ag';document.querySelectorAll('[data-fa]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#fa-fav').hidden=ag;$('#fa-ag').hidden=!ag;if(ag)carregarAgenda()});
+function mostrarAgenda(){show('favoritos');document.querySelectorAll('[data-fa]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fa==='ag'));$('#b-fly').hidden=true;$('#fa-ag').hidden=false;renderAgenda()}
+document.querySelectorAll('[data-fa]').forEach(b=>b.onclick=()=>{const ag=b.dataset.fa==='ag';document.querySelectorAll('[data-fa]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#b-fly').hidden=ag;$('#fa-ag').hidden=!ag;if(ag)carregarAgenda();else flyIni()});
 $('#ag-novo').onclick=()=>abrirFormAg(null);$('#ag-cancel').onclick=fecharFormAg;
 $('#ag-busca').addEventListener('input',()=>{const q=norm($('#ag-busca').value);const L=q.length<2?[]:D.filter(x=>norm(x.titulo+' '+(x.texto||'')+' '+x.tema).includes(q)).slice(0,20);
   $('#ag-pick').innerHTML=L.map(x=>`<button type="button" data-agp="${x.id}">${esc(x.titulo)}<br><small>${esc(x.texto||'')} · ${esc(x.tema)}</small></button>`).join('');$('#ag-pick').hidden=!L.length});
@@ -1746,7 +1746,7 @@ function renderHome(){
   const ua=store.get('ultimo_audio',null),a=ua&&A.find(x=>x.id===ua),pos=a?store.get(posK(a.id),0):0;
   if(a&&pos>5){$('#cont').hidden=false;$('#cont').innerHTML=`<span class="pb">${playIco}</span><span><small>Continuar ouvindo</small><b>${esc(a.titulo)}</b><span class="m" style="font-size:12px;color:var(--soft)">parou em ${fmt(pos)}</span></span>`;$('#cont').onclick=()=>tocar(a.id)}else $('#cont').hidden=true;
 }
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)show(g.dataset.go)});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)show(g.dataset.go);if(e.target.closest('[data-ag]'))mostrarAgenda()});
 const BV=[
  ['<svg viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/></svg>','Bem-vindo!','Aqui você encontra os esboços com mensagens do Pr. Max Douglas, organizados por tema e por texto bíblico, com novos toda segunda e quinta.'],
  ['FOTO','Quem é o Pr. Max Douglas','Pastor na Família MISP e pregador do Evangelho há mais de 25 anos. Escritor, professor de homilética e pós-graduado em Comunicação, Retórica e Homilética, já ministrou em diversos estados do Brasil e em outros países.'],
