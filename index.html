@@ -359,7 +359,7 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
 .plano{background:linear-gradient(160deg,var(--card2),#0f0e0c);border:1px solid var(--gold2);border-radius:16px;padding:14px;margin:0 0 12px}
 .plano small{display:block;color:var(--gold);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
 .plano h4{font:600 17px/1.35 Literata,serif;margin:6px 0 4px;color:var(--ink)}
-.bonus{background:linear-gradient(160deg,var(--card2),#0f0e0c);border:1px solid var(--gold2);border-radius:16px;padding:16px;margin:14px 0}.bonus small{display:block;color:var(--gold);font-size:11px;letter-spacing:.12em;text-transform:uppercase}.bonus h3{font:700 19px/1.25 Cinzel,serif;margin:6px 0 4px;color:var(--ink)}.bonus>p{color:var(--soft);font-size:13.5px;margin:0 0 12px}.bonus .livros{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.bonus .livro{background:none;border:0;padding:0;text-align:left;color:var(--ink)}.bonus .livro .cv{position:relative;border-radius:8px;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.6);aspect-ratio:2/3;background:#111 center/cover}.bonus .livro .cv i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);font-size:30px;font-style:normal}.bonus .livro b{display:block;font:600 13.5px/1.3 Literata,serif;margin-top:8px}.bonus .livro span{display:block;font-size:12px;color:var(--gold);margin-top:2px}
+.bonus{background:linear-gradient(160deg,var(--card2),#0f0e0c);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:14px 0 8px}.bonus small{display:block;color:var(--gold);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}.bonus .livros{display:flex;flex-direction:column;gap:8px}.bonus .livro{display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;text-align:left;color:var(--ink);width:100%}.bonus .livro .cv{flex:0 0 auto;position:relative;width:42px;height:62px;border-radius:4px;overflow:hidden;box-shadow:0 3px 8px rgba(0,0,0,.5);background:#111 center/cover}.bonus .livro .cv i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.5);font-size:15px;font-style:normal}.bonus .livro b{display:block;font:600 14px/1.3 Literata,serif}.bonus .livro span{display:block;font-size:12px;color:var(--soft);margin-top:2px}
 .doacao{background:linear-gradient(160deg,var(--card2),#0f0e0c);border:1px solid var(--gold2);border-radius:16px;padding:16px;margin:18px 0 10px;text-align:center}.doacao small{display:block;color:var(--gold);font-size:11px;letter-spacing:.12em;text-transform:uppercase}.doacao h3{font:700 20px/1.25 Cinzel,serif;margin:6px 0 6px;color:var(--ink)}.doacao p{color:var(--soft);font-size:14px;line-height:1.5;margin:0 0 12px}.doacao .qr{background:#fff;border-radius:12px;padding:12px;width:200px;margin:0 auto 10px}.doacao .qr img{display:block;width:100%;height:auto}.doacao .fav{font-size:13px;color:var(--soft);margin:0 0 10px}.doacao .fav b{color:var(--ink)}.doacao button{width:100%;margin:0 0 8px}
 .plist button{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin:0 0 8px;color:var(--ink)}.plist b{display:block;font:600 15.5px/1.3 Literata,serif;color:var(--gold)}.plist span{display:block;font-size:13px;color:var(--soft);margin-top:3px}
 .fly-prev{background:#000;border:1px solid var(--gold2);border-radius:14px;padding:10px;margin:0 0 12px;display:flex;justify-content:center}.fly-prev canvas{width:100%;max-width:340px;height:auto;border-radius:6px;display:block}
@@ -416,7 +416,6 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
     <button class="week" id="week" hidden></button>
     <button class="cont" id="cont" hidden></button>
     <button class="autorc" data-go="autor"><div class="foto"><span>MD</span><img src="autor.jpg" alt="Pr. Max Douglas" onerror="this.remove()"></div><span><small>Conheça o autor</small><b>Pr. Max Douglas</b><em>Pastor, escritor e pregador há mais de 25 anos</em></span></button>
-    <div class="bonus" data-bonus hidden></div>
     <div class="sec"><h3>Acesso rápido</h3></div>
     <div class="atalhos">
       <button class="atalho" data-go="inicio"><svg viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/></svg><b>Esboços com Mensagens</b><span>Por tema e texto bíblico</span></button>
@@ -426,6 +425,7 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
     </div>
     <div id="sers-wrap" hidden><div class="sec"><h3>Séries para pregar</h3></div><div class="sers" id="sers"></div></div>
     <div style="height:18px"></div>
+      <div class="bonus" data-bonus hidden></div>
   </section>
 
   <section id="v-inicio" hidden>
@@ -1502,7 +1502,7 @@ $('#b-form').onsubmit=async e=>{e.preventDefault();const q=$('#b-q').value.trim(
   renderBiblia()};
 // ================= BÔNUS: LIVROS PARA ASSINANTES =================
 function renderBonus(){const B=C.BONUS||[];const lv=livreAssin();document.querySelectorAll('[data-bonus]').forEach(el=>{el.hidden=!B.length;if(!B.length)return;
-  el.innerHTML=`<small>🎁 Bônus para assinantes</small><h3>Livros do Pr. Max Douglas</h3><p>${lv?'Presente para você: toque na capa para ler.':'Assinantes recebem estes livros completos de presente.'}</p><div class="livros">${B.map((b,k)=>`<button class="livro" data-livro="${k}"><div class="cv" style="background-image:url('${esc(b.capa)}')">${lv?'':'<i>🔒</i>'}</div><b>${esc(b.titulo)}</b><span>${lv?'Ler agora':'Exclusivo para assinantes'}</span></button>`).join('')}</div>`})}
+  el.innerHTML=`<small>🎁 Bônus para assinantes · livros do Pr. Max</small><div class="livros">${B.map((b,k)=>`<button class="livro" data-livro="${k}"><div class="cv" style="background-image:url('${esc(b.capa)}')"></div><div><b>${esc(b.titulo)}</b><span>${lv?'Toque para ler':'🔒 Exclusivo para assinantes'}</span></div></button>`).join('')}</div>`})}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-livro]');if(!b)return;const L=(C.BONUS||[])[+b.dataset.livro];if(!L)return;
   if(!livreAssin()){pedeAssinatura('Bônus para assinantes',`"${L.titulo}" é um presente do Pr. Max Douglas para quem assina o app.`);return}
   if(!sb){toast('Disponível no app conectado');return}
