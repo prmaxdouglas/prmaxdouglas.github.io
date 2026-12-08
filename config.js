@@ -17,9 +17,9 @@ window.APP_CONFIG = {
   // Doações (PIX da igreja). Aparece na página do autor e na Conta; some no app das lojas (MODO_LOJA).
   // Para tirar, apague a chave. Quando mudar a finalidade (ex.: construção), troque só o texto.
   DOACAO: {
-    rotulo: "Apoie a obra",
-    titulo: "Seja parte desta obra",
-    texto: "Sua oferta ajuda no aluguel da Igreja Família MISP e no apoio às famílias atendidas pelo Ministério Sustentando o Próximo. Deus abençoe a sua generosidade!",
+    rotulo: "Nos ajude",
+    titulo: "Semeie na Família MISP",
+    texto: "Sua oferta voluntária nos ajuda a manter o ALUGUEL da igreja e na assistência às famílias atendidas pelo Ministério Sustentando o Próximo. O Senhor lhe faça viver o que diz Fp 4.19.",
     favorecido: "Igreja Família Ministério Sustentando o Próximo",
     tipo: "CNPJ",
     chave: "61.969.613/0001-26",
