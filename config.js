@@ -14,6 +14,18 @@ window.APP_CONFIG = {
   ],
   // true = versão das lojas (Google Play / App Store): sem botão de compra
   MODO_LOJA: false,
+  // Doações (PIX da igreja). Aparece na página do autor e na Conta; some no app das lojas (MODO_LOJA).
+  // Para tirar, apague a chave. Quando mudar a finalidade (ex.: construção), troque só o texto.
+  DOACAO: {
+    rotulo: "Apoie a obra",
+    titulo: "Seja parte desta obra",
+    texto: "Sua oferta ajuda no aluguel da Igreja Família MISP e no apoio às famílias atendidas pelo Ministério Sustentando o Próximo. Deus abençoe a sua generosidade!",
+    favorecido: "Igreja Família Ministério Sustentando o Próximo",
+    tipo: "CNPJ",
+    chave: "61.969.613/0001-26",
+    copiaecola: "00020126360014br.gov.bcb.pix0114619696130001265204000053039865802BR5925IGREJA FAMILIA MINISTERIO6008CAMPINAS6226052271vQkz7uZBdcoGJJKCcCTC63043D48",
+    qr: "doacao-qr.png"
+  },
   SUPORTE_EMAIL: "kmpdcmax@gmail.com",
   // Chave pública das notificações (pode ficar pública)
   VAPID_PUBLIC: "BIxNXm-kZPtBgLpYRx0E1ZpuE284OO1NJt9G1xYy-icg0voACUwo8DLcSQ8OMYnuAgDphQ3QYdn2IYYxIJhNDWM"

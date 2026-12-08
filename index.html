@@ -359,6 +359,7 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
 .plano{background:linear-gradient(160deg,var(--card2),#0f0e0c);border:1px solid var(--gold2);border-radius:16px;padding:14px;margin:0 0 12px}
 .plano small{display:block;color:var(--gold);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
 .plano h4{font:600 17px/1.35 Literata,serif;margin:6px 0 4px;color:var(--ink)}
+.doacao{background:linear-gradient(160deg,var(--card2),#0f0e0c);border:1px solid var(--gold2);border-radius:16px;padding:16px;margin:18px 0 10px;text-align:center}.doacao small{display:block;color:var(--gold);font-size:11px;letter-spacing:.12em;text-transform:uppercase}.doacao h3{font:700 20px/1.25 Cinzel,serif;margin:6px 0 6px;color:var(--ink)}.doacao p{color:var(--soft);font-size:14px;line-height:1.5;margin:0 0 12px}.doacao .qr{background:#fff;border-radius:12px;padding:12px;width:200px;margin:0 auto 10px}.doacao .qr img{display:block;width:100%;height:auto}.doacao .fav{font-size:13px;color:var(--soft);margin:0 0 10px}.doacao .fav b{color:var(--ink)}.doacao button{width:100%;margin:0 0 8px}
 .plist button{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin:0 0 8px;color:var(--ink)}.plist b{display:block;font:600 15.5px/1.3 Literata,serif;color:var(--gold)}.plist span{display:block;font-size:13px;color:var(--soft);margin-top:3px}
 .fly-prev{background:#000;border:1px solid var(--gold2);border-radius:14px;padding:10px;margin:0 0 12px;display:flex;justify-content:center}.fly-prev canvas{width:100%;max-width:340px;height:auto;border-radius:6px;display:block}
 .fy-row,.fy-mod{display:grid;gap:6px;margin:0 0 10px}.fy-row{grid-template-columns:1fr 1fr}.fy-mod{grid-template-columns:repeat(4,1fr)}.fy-cor{display:flex;gap:10px;justify-content:center;margin:0 0 12px}.fy-cor button{width:38px;height:38px;border-radius:50%;border:2px solid var(--line)}.fy-cor button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px var(--gold)}
@@ -466,6 +467,7 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
       <a href="https://www.instagram.com/pastormaxoficial/" target="_blank" rel="noopener">Instagram @pastormaxoficial<span>›</span></a>
       <a href="https://www.facebook.com/share/1JgmQJhoZk/" target="_blank" rel="noopener">Facebook: Ministério Sustentando o Próximo<span>›</span></a>
       <a href="https://www.youtube.com/@prmaxdouglas_gloriaDeus" target="_blank" rel="noopener">YouTube: @prmaxdouglas_gloriaDeus<span>›</span></a></div></div>
+    <div class="doacao" data-doacao hidden></div>
   </section>
 
   <section id="v-busca" class="page" hidden>
@@ -724,6 +726,7 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
     </div>
     <div id="c-assinar" class="planos-venda" hidden></div>
     <p class="note" id="c-suporte"></p>
+    <div class="doacao" data-doacao hidden></div>
     <p class="note"><a href="instalar.html" style="color:var(--gold)">Como instalar o app no celular</a></p>
     <p class="note"><a href="privacidade.html" style="color:var(--soft)">Política de privacidade</a></p>
   </section>
@@ -1494,6 +1497,11 @@ $('#b-form').onsubmit=async e=>{e.preventDefault();const q=$('#b-q').value.trim(
   const marca=t=>{const i=norm(t).indexOf(nq);return i<0?esc(t):esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length))};
   bEstado={m:'busca',aba:'ler',html:`<button class="vback" data-bm="livros">← Livros</button><p class="note">${res.length>=150?'Mostrando os 150 primeiros resultados':res.length+' resultado(s)'} para “${esc(q)}”</p>`+res.map(r=>`<button class="bres" data-br="${r.b.i}|${r.c}|${r.v}"><b>${esc(r.b.n)} ${r.c}.${r.v}</b>${marca(r.t)}</button>`).join('')};
   renderBiblia()};
+// ================= DOAÇÕES (PIX da igreja; some nas versões das lojas) =================
+function renderDoacao(){const D_=C.DOACAO;const ok=D_&&D_.chave&&!C.MODO_LOJA;document.querySelectorAll('[data-doacao]').forEach(el=>{el.hidden=!ok;if(!ok)return;
+  el.innerHTML=`<small>${esc(D_.rotulo||'Apoie a obra')}</small><h3>${esc(D_.titulo||'Seja parte desta obra')}</h3><p>${esc(D_.texto||'')}</p>${D_.qr?`<div class="qr"><img src="${esc(D_.qr)}" alt="QR Code PIX para doação" loading="lazy"></div>`:''}<p class="fav">Favorecido: <b>${esc(D_.favorecido||'')}</b><br>Chave PIX (${esc(D_.tipo||'CNPJ')}): <b>${esc(D_.chave)}</b></p>${D_.copiaecola?'<button class="cta" data-dpix="cc">Copiar PIX copia e cola</button>':''}<button class="ghost" data-dpix="ch">Copiar chave PIX</button>`})}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-dpix]');if(!b)return;const D_=C.DOACAO;const t=b.dataset.dpix==='cc'?D_.copiaecola:D_.chave.replace(/\D/g,'');try{await navigator.clipboard.writeText(t);toast(b.dataset.dpix==='cc'?'Código PIX copiado. Cole no app do seu banco.':'Chave PIX copiada')}catch(x){prompt('Copie o código:',t)}});
+renderDoacao();
 // ================= FLYERS PARA DIVULGAR =================
 // Modelos: culto (livre, com exemplo do Pr. Max), destaque e agenda (com foto), clássico, luz e dourado (só texto)
 const FY_PAL={ouro:{n:'Preto e dourado',bg:'#050403',card:'#151210',ink:'#f3ecdf',soft:'#bdb3a0',mute:'#7a705e',ov:'5,4,3',a:'212,176,98',a1:'#f6e1a3',a2:'#d4b062',a3:'#a37a2c',onA:'#120d05',tx:1},
