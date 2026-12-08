@@ -359,6 +359,12 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
 .plano{background:linear-gradient(160deg,var(--card2),#0f0e0c);border:1px solid var(--gold2);border-radius:16px;padding:14px;margin:0 0 12px}
 .plano small{display:block;color:var(--gold);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
 .plano h4{font:600 17px/1.35 Literata,serif;margin:6px 0 4px;color:var(--ink)}
+.plist button{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin:0 0 8px;color:var(--ink)}.plist b{display:block;font:600 15.5px/1.3 Literata,serif;color:var(--gold)}.plist span{display:block;font-size:13px;color:var(--soft);margin-top:3px}
+.fly-prev{background:#000;border:1px solid var(--gold2);border-radius:14px;padding:10px;margin:0 0 12px;display:flex;justify-content:center}.fly-prev canvas{width:100%;max-width:340px;height:auto;border-radius:6px;display:block}
+.fy-row,.fy-mod{display:grid;gap:6px;margin:0 0 10px}.fy-row{grid-template-columns:1fr 1fr}.fy-mod{grid-template-columns:repeat(4,1fr)}
+.fy-row button,.fy-mod button{min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--soft);font-size:13.5px}.fy-row button[aria-pressed=true],.fy-mod button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#1a160e}
+.fy-form label{display:block;font-size:13px;color:var(--soft);margin:0 0 10px}.fy-form input{display:block;width:100%;min-height:46px;margin-top:5px;border-radius:12px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:16px;padding:0 12px}.fy-form input[type=file]{padding:10px 12px}
+.fy-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fy-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.fy-acts button{width:100%;margin:0}
 .plano .bar{height:6px;background:#2a251c;border-radius:4px;overflow:hidden;margin:10px 0}.plano .bar i{display:block;height:100%;background:var(--goldg)}
 .plano .r{display:flex;gap:8px;flex-wrap:wrap}.plano .r button{flex:1;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px}
 .plano .r button.go{background:var(--goldg);color:#1a1205;border:0;font-weight:600}
@@ -409,7 +415,7 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
     <div class="sec"><h3>Acesso rápido</h3></div>
     <div class="atalhos">
       <button class="atalho" data-go="inicio"><svg viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/></svg><b>Esboços com Mensagens</b><span>Por tema e texto bíblico</span></button>
-      <button class="atalho" data-go="biblia"><svg viewBox="0 0 24 24"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M4 18a2 2 0 0 1 2-2h12M11 7v6M8.5 9.5h5"/></svg><b>Bíblia e Estudos</b><span>Leitura, busca e estudos</span></button>
+      <button class="atalho" data-go="biblia"><svg viewBox="0 0 24 24"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M4 18a2 2 0 0 1 2-2h12M11 7v6M8.5 9.5h5"/></svg><b>Bíblia e Flyers</b><span>Leitura, planos e artes</span></button>
       <button class="atalho" data-go="pregadores"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.7-3.6 3.3-5.5 6.5-5.5s5.8 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg><b>Pregadores</b><span>Vidas e ministérios</span></button>
       <button class="atalho" data-go="favoritos"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><b>Minha área</b><span>Favoritos e agenda</span></button>
     </div>
@@ -487,18 +493,37 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
 
   <section id="v-biblia" class="page" hidden>
     <h2 class="gt">Bíblia</h2>
-    <div class="seg bseg" role="group" aria-label="Escolher Bíblia ou estudos">
-      <button data-bs="ler" aria-pressed="true">Ler a Bíblia</button><button data-bs="est" aria-pressed="false">Estudos Bíblicos</button>
+    <div class="seg bseg" role="group" aria-label="Escolher Bíblia ou flyers">
+      <button data-bs="ler" aria-pressed="true">Ler a Bíblia</button><button data-bs="fly" aria-pressed="false">Flyers para divulgar</button>
     </div>
     <div id="b-ler">
       <form class="bsearch" id="b-form"><input id="b-q" type="search" placeholder="Palavra ou Jo 3.16" aria-label="Buscar na Bíblia"><button type="submit">Buscar</button></form>
       <div id="b-main"></div>
       <p class="cred">Texto bíblico: Bíblia Livre (BLIVRE), Copyright © 2018 Diego Santos, Mario Sérgio e Marco Teles. Licença Creative Commons Atribuição 4.0 Brasil. Os esboços com mensagens citam a ACF.</p>
     </div>
-    <div id="b-est" hidden><div id="e-list"><p class="empty">Carregando…</p></div></div>
+    <div id="b-est" hidden><div id="e-list"></div></div>
+    <div id="b-fly" hidden>
+      <p class="note" style="margin:0 0 12px">Monte a arte da sua agenda ou da programação da sua igreja: preencha os dados, escolha o modelo e baixe a imagem pronta para o WhatsApp e o Instagram. O modelo Clássico é livre; os demais são para assinantes.</p>
+      <div class="fly-prev"><canvas id="fy-c" width="1080" height="1350" aria-label="Prévia do flyer"></canvas></div>
+      <div class="fy-row" role="group" aria-label="Formato"><button data-fyf="feed" aria-pressed="true">Feed (4:5)</button><button data-fyf="story" aria-pressed="false">Story / Status (9:16)</button></div>
+      <div class="fy-mod" role="group" aria-label="Modelo"><button data-fym="classico" aria-pressed="true">Clássico</button><button data-fym="luz" aria-pressed="false">Luz</button><button data-fym="ouro" aria-pressed="false">Dourado</button><button data-fym="foto" aria-pressed="false">Com foto</button></div>
+      <form class="fy-form" id="fy-form" autocomplete="off">
+        <label>Tipo de evento<input id="fy-tipo" list="fy-tipos" maxlength="40" placeholder="Ex.: Culto de Celebração"><datalist id="fy-tipos"><option>Culto de Celebração</option><option>Culto de Santa Ceia</option><option>Culto da Família</option><option>Culto de Missões</option><option>Conferência</option><option>Congresso</option><option>Vigília</option><option>Noite de Louvor</option><option>Culto de Jovens</option><option>Encontro de Mulheres</option><option>Escola Bíblica</option><option>Aniversário da Igreja</option></datalist></label>
+        <label>Tema da mensagem<input id="fy-tema" maxlength="70" placeholder="Ex.: O Deus que restaura"></label>
+        <label>Texto bíblico (opcional)<input id="fy-ref" maxlength="40" placeholder="Ex.: Joel 2.25"></label>
+        <label>Pregador(a)<input id="fy-preg" maxlength="50" placeholder="Ex.: Pr. João Silva"></label>
+        <div class="fy-2"><label>Data<input id="fy-data" type="date"></label><label>Hora<input id="fy-hora" type="time"></label></div>
+        <label>Igreja / local<input id="fy-local" maxlength="60" placeholder="Ex.: Igreja Batista Central"></label>
+        <label>Endereço ou cidade (opcional)<input id="fy-end" maxlength="70" placeholder="Ex.: Rua das Flores, 120 · Campinas"></label>
+        <label>Contato ou @ (opcional)<input id="fy-cont" maxlength="40" placeholder="Ex.: @igrejacentral"></label>
+        <label id="fy-fotol" hidden>Foto (pregador ou igreja)<input id="fy-foto" type="file" accept="image/*"></label>
+      </form>
+      <div class="fy-acts"><button class="cta" id="fy-baixar">Baixar imagem</button><button class="ghost" id="fy-share">Compartilhar</button></div>
+      <p class="note" style="text-align:center;margin-top:8px">A imagem é gerada no seu celular. Os dados não são enviados para ninguém.</p>
+    </div>
   </section>
   <section id="v-estudo" class="page" hidden>
-    <button class="vback" id="est-back">← Estudos</button>
+    <button class="vback" id="est-back">← Voltar</button>
     <div id="edet"></div>
   </section>
 
@@ -1331,9 +1356,10 @@ async function inscricaoPush(){const reg=await navigator.serviceWorker.ready;let
   if(!s){const perm=await Notification.requestPermission();if(perm!=='granted')throw new Error('perm');s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(C.VAPID_PUBLIC)});
     const j=s.toJSON();const r=await sb.rpc('inscrever_push',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth});if(r.error)throw r.error}
   return s}
-async function salvarLembrete(hora){const P_=store.get('plano',null);if(!P_)return;
-  const s=await inscricaoPush();const r=await sb.rpc('plano_lembrete',{p_endpoint:s.endpoint,p_ini:P_.ini,p_hora:hora});
-  if(r.error)throw r.error;if(r.data===false){const j=s.toJSON();await sb.rpc('inscrever_push',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth});await sb.rpc('plano_lembrete',{p_endpoint:s.endpoint,p_ini:P_.ini,p_hora:hora})}
+async function salvarLembrete(hora){const P_=planoAtual();if(!P_)return;
+  const s=await inscricaoPush();const arg={p_endpoint:s.endpoint,p_ini:P_.ini,p_hora:hora,p_plano:P_.id};
+  const rpc=async()=>{let r=await sb.rpc('plano_lembrete',arg);if(r.error&&P_.id==='ano'){const {p_plano,...a3}=arg;r=await sb.rpc('plano_lembrete',a3)}return r};
+  let r=await rpc();if(r.error)throw r.error;if(r.data===false){const j=s.toJSON();await sb.rpc('inscrever_push',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth});await rpc()}
   store.set('plano_hora',hora)}
 function abrirLembrete(){
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent),inst=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
@@ -1349,17 +1375,38 @@ function abrirLembrete(){
   $('#l-ok').onclick=async()=>{const h=+$('#l-h').value;$('#l-ok').disabled=true;try{await salvarLembrete(h);toast(`Lembrete ativado às ${h}h`);fim();renderBiblia()}catch(e){$('#l-ok').disabled=false;toast(e&&e.message==='perm'?'Permissão de aviso não concedida':'Não foi possível ativar agora. Tente de novo.')}};
   const off=$('#l-off');if(off)off.onclick=async()=>{try{const reg=await navigator.serviceWorker.ready;const s=await reg.pushManager.getSubscription();if(s)await sb.rpc('plano_lembrete',{p_endpoint:s.endpoint,p_ini:null,p_hora:null})}catch(e){}try{localStorage.removeItem('plano_hora')}catch(e){}toast('Lembrete desligado');fim();renderBiblia()};
 }
-// ===== plano de leitura: Bíblia em 1 ano =====
+// ===== planos de leitura =====
+const PLANOS_L={ano:{n:'Bíblia em 1 ano',d:365,de:1,ate:66,desc:'De Gênesis a Apocalipse, cerca de 3 a 4 capítulos por dia.'},
+  nt90:{n:'Novo Testamento em 90 dias',d:90,de:40,ate:66,desc:'De Mateus a Apocalipse, cerca de 3 capítulos por dia.'},
+  ev30:{n:'Evangelhos em 30 dias',d:30,de:40,ate:43,desc:'A vida de Jesus em Mateus, Marcos, Lucas e João, cerca de 3 capítulos por dia.'},
+  paulo30:{n:'Cartas de Paulo em 30 dias',d:30,de:45,ate:57,desc:'De Romanos a Filemom, cerca de 3 capítulos por dia.'},
+  sp31:{n:'Salmos e Provérbios em 31 dias',d:31,sp:1,desc:'Cerca de 5 salmos e 1 capítulo de Provérbios por dia, em um mês.'},
+  meu:{n:'Meu plano de leitura',d:30,de:1,ate:66,desc:'Monte o seu: escolha os livros e em quantos dias quer ler.'}};
 function hojeISO(){return new Date(Date.now()-3*3600e3).toISOString().slice(0,10)}
-function planoDias(L){const caps=[];for(const b of L)for(let c=1;c<=b.c;c++)caps.push([b,c]);const T=caps.length,out=[];
-  for(let d=0;d<365;d++){const seg=caps.slice(Math.floor(d*T/365),Math.floor((d+1)*T/365));const g=[];for(const [b,c] of seg){const u=g[g.length-1];if(u&&u.b===b)u.f=c;else g.push({b,i:c,f:c})}
+function planoAtual(){const P_=store.get('plano',null);if(P_&&!PLANOS_L[P_.id])P_.id='ano';if(P_&&P_.id==='meu'&&P_.cfg){const M=PLANOS_L.meu;M.de=P_.cfg.de;M.ate=P_.cfg.ate;M.d=P_.cfg.d;M.n=P_.cfg.nome||'Meu plano de leitura'}return P_}
+function planoDias(L,id){const P=PLANOS_L[id]||PLANOS_L.ano,out=[];
+  if(P.sp){const sl=L.find(x=>x.i===19),pv=L.find(x=>x.i===20);for(let d=1;d<=31;d++){const a=Math.floor((d-1)*150/31)+1,b=Math.floor(d*150/31);out.push({ini:[sl,a],txt:`${sl.a} ${a}${b>a?'–'+b:''}; ${pv.a} ${d}`})}return out}
+  const caps=[];for(const b of L)if(b.i>=P.de&&b.i<=P.ate)for(let c=1;c<=b.c;c++)caps.push([b,c]);const T=caps.length;
+  for(let d=0;d<P.d;d++){const seg=caps.slice(Math.floor(d*T/P.d),Math.floor((d+1)*T/P.d));const g=[];for(const [b,c] of seg){const u=g[g.length-1];if(u&&u.b===b)u.f=c;else g.push({b,i:c,f:c})}
     out.push({ini:seg[0],txt:g.map(x=>`${x.b.a} ${x.i}${x.f>x.i?'–'+x.f:''}`).join('; ')})}return out}
-function planoHTML(L){const P_=store.get('plano',null);
-  if(!P_)return `<div class="plano"><small>Plano de leitura</small><h4>Bíblia em 1 ano</h4><p style="margin:0 0 10px;color:var(--soft);font-size:14px">Cerca de 3 a 4 capítulos por dia, de Gênesis a Apocalipse.</p><div class="r"><button class="go" data-pl="ini">Começar o plano</button></div></div>`;
-  const D_=planoDias(L);const dia=Math.min(365,Math.max(1,Math.floor((new Date(hojeISO())-new Date(P_.ini))/864e5)+1));
+function meuPlano(L){const el=document.createElement('div');el.className='sheet on';const op=(sel)=>L.map(b=>`<option value="${b.i}"${b.i===sel?' selected':''}>${esc(b.n)}</option>`).join('');const st='display:block;width:100%;min-height:46px;margin-top:6px;border-radius:12px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:16px;padding:0 10px';
+  el.innerHTML=`<div><h2 style="margin:0 0 6px">Meu plano de leitura</h2><p style="color:var(--soft);margin:0 0 12px">Escolha de qual livro até qual livro e em quantos dias.</p>
+  <label style="display:block;margin-bottom:10px">Do livro<select id="mp-de" style="${st}">${op(40)}</select></label><label style="display:block;margin-bottom:10px">Até o livro<select id="mp-ate" style="${st}">${op(43)}</select></label>
+  <label style="display:block;margin-bottom:6px">Em quantos dias<input id="mp-d" type="number" min="1" max="730" value="30" inputmode="numeric" style="${st}"></label><p id="mp-i" class="note" style="margin:0 0 12px"></p>
+  <button class="cta" id="mp-ok" style="width:100%;margin:0 0 8px">Começar o plano</button><button class="ghost" id="mp-x" style="width:100%;margin:0">Cancelar</button></div>`;
+  document.body.appendChild(el);const fim=()=>el.remove();el.onclick=e=>{if(e.target===el)fim()};el.querySelector('#mp-x').onclick=fim;
+  const calc=()=>{let de=+$('#mp-de').value,ate=+$('#mp-ate').value;if(ate<de)[de,ate]=[ate,de];const d=Math.max(1,Math.min(730,+$('#mp-d').value||30));const T=L.filter(b=>b.i>=de&&b.i<=ate).reduce((s,b)=>s+b.c,0);$('#mp-i').textContent=`${T} capítulos · cerca de ${(T/d).toFixed(1).replace('.',',')} por dia`;return {de,ate,d,T}};
+  el.oninput=calc;calc();
+  el.querySelector('#mp-ok').onclick=()=>{const c=calc();if(c.d>c.T){toast('Escolha no máximo '+c.T+' dias');return}const n1=L.find(b=>b.i===c.de).n,n2=L.find(b=>b.i===c.ate).n;
+    store.set('plano',{id:'meu',cfg:{de:c.de,ate:c.ate,d:c.d,nome:(c.de===c.ate?n1:n1+' a '+n2)+' em '+c.d+' dias'},ini:hojeISO(),feitos:[]});if(store.get('plano_hora',null)!==null)salvarLembrete(store.get('plano_hora')).catch(()=>{});fim();toast('Plano iniciado. Boa leitura!');bEstado={m:'livros',aba:'ler'};renderBiblia()}}
+function planosEscolha(){return `<div class="plano"><small>Planos de leitura</small><h4>Escolha um plano</h4><p style="margin:0 0 10px;color:var(--soft);font-size:14px">Leia um pouco por dia e acompanhe o seu progresso.</p><div class="plist">${Object.entries(PLANOS_L).map(([k,p])=>`<button data-pl="ini" data-id="${k}"><b>${esc(p.n)}</b><span>${esc(p.desc)}</span></button>`).join('')}</div></div>`}
+function planoHTML(L){const P_=planoAtual();
+  if(!P_)return planosEscolha();
+  const P=PLANOS_L[P_.id],N=P.d;const D_=planoDias(L,P_.id);const dia=Math.min(N,Math.max(1,Math.floor((new Date(hojeISO())-new Date(P_.ini))/864e5)+1));
   const feitos=P_.feitos||[];let alvo=dia;if(feitos.includes(dia)){const prox=D_.findIndex((_,k)=>!feitos.includes(k+1));if(prox>=0)alvo=prox+1}
-  const pct=Math.round(feitos.length/365*100);const d=D_[alvo-1];
-  return `<div class="plano"><small>Bíblia em 1 ano · ${alvo===dia?'Leitura de hoje':'Próxima leitura'} · dia ${alvo}</small><h4>${esc(d.txt)}</h4><div class="bar"><i style="width:${pct}%"></i></div><p style="margin:0 0 10px;color:var(--soft);font-size:13px">${feitos.length} de 365 dias lidos (${pct}%)${feitos.length<dia-1?` · você está ${dia-1-feitos.length} dia(s) atrás, sem problema!`:''}</p>
+  const pct=Math.round(feitos.length/N*100);const d=D_[alvo-1];
+  if(feitos.length>=N)return `<div class="plano"><small>${esc(P.n)}</small><h4>Plano concluído! Glória a Deus! 🙌</h4><p style="margin:0 0 10px;color:var(--soft);font-size:14px">Você leu os ${N} dias do plano.</p><div class="r"><button class="go" data-pl="trocar">Escolher outro plano</button><button data-pl="ver">Ver plano</button></div></div>`;
+  return `<div class="plano"><small>${esc(P.n)} · ${alvo===dia?'Leitura de hoje':'Próxima leitura'} · dia ${alvo}</small><h4>${esc(d.txt)}</h4><div class="bar"><i style="width:${pct}%"></i></div><p style="margin:0 0 10px;color:var(--soft);font-size:13px">${feitos.length} de ${N} dias lidos (${pct}%)${feitos.length<dia-1?` · você está ${dia-1-feitos.length} dia(s) atrás, sem problema!`:''}</p>
   <div class="r"><button class="go" data-pl="ler" data-d="${alvo}">Ler agora</button><button data-pl="ok" data-d="${alvo}">✓ Marcar lido</button><button data-pl="ver">Ver plano</button></div><button class="gbtn" data-pl="lemb" style="margin:10px 0 0;text-align:center">${store.get('plano_hora',null)!==null?'🔔 Lembrete diário às '+store.get('plano_hora')+'h · alterar':'🔔 Ativar lembrete diário'}</button></div>`}
 // ===== destaques, tamanho da letra e continuar leitura =====
 const CORES={ouro:'#d4b062',verde:'#6eb478',azul:'#6496dc',rosa:'#dc78a0'};
@@ -1381,8 +1428,8 @@ function letraB(d){let z=store.get('bz',1);z=Math.min(1.8,Math.max(.8,+(z+d).toF
 // leitor
 async function renderBiblia(){fecharMbar();
   document.querySelectorAll('[data-bs]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bs===(bEstado.aba||'ler')));
-  $('#b-ler').hidden=(bEstado.aba||'ler')!=='ler';$('#b-est').hidden=!$('#b-ler').hidden;
-  if(!$('#b-est').hidden){renderEstudos();return}
+  const ab=bEstado.aba==='fly'?'fly':'ler';$('#b-ler').hidden=ab!=='ler';$('#b-fly').hidden=ab!=='fly';$('#b-est').hidden=true;
+  if(ab==='fly'){flyIni();return}
   const L=await livros();const M=$('#b-main');
   if(bEstado.m==='livros'){
     const g=t=>L.filter(b=>b.t===t).map(b=>`<button data-bl="${b.i}">${esc(b.n)}<small>${b.c} cap.</small></button>`).join('');
@@ -1400,8 +1447,8 @@ async function renderBiblia(){fecharMbar();
     store.set('ultimo_cap',{i:b.i,c:bEstado.c});
     if(bEstado.v)setTimeout(()=>{const el=$('#bv'+bEstado.v);if(el)el.scrollIntoView({block:'center'})},60);else window.scrollTo(0,0);
   }else if(bEstado.m==='plano'){
-    const P_=store.get('plano',{feitos:[]}),f=P_.feitos||[];const D_=planoDias(L);const dia=Math.floor((new Date(hojeISO())-new Date(P_.ini))/864e5)+1;
-    M.innerHTML=`<button class="vback" data-bm="livros">← Livros</button><h3 class="gt" style="font:700 22px Cinzel,serif;margin:4px 0 6px">Bíblia em 1 ano</h3><p class="note">Toque num dia para marcar ou desmarcar como lido. Começou em ${P_.ini.split('-').reverse().join('/')}.</p><div class="pdias">${D_.map((d,k)=>`<button data-pt="${k+1}" class="${f.includes(k+1)?'ok':''}${k+1===dia?' hoje':''}"><b>Dia ${k+1}</b><span style="flex:1">${esc(d.txt)}</span><span>${f.includes(k+1)?'✓':''}</span></button>`).join('')}</div><button class="gbtn" data-pl="zerar" style="margin-top:14px">Recomeçar o plano a partir de hoje</button>`;
+    const P_=planoAtual();if(!P_){bEstado={m:'livros',aba:'ler'};renderBiblia();return}const f=P_.feitos||[];const D_=planoDias(L,P_.id);const dia=Math.floor((new Date(hojeISO())-new Date(P_.ini))/864e5)+1;
+    M.innerHTML=`<button class="vback" data-bm="livros">← Livros</button><h3 class="gt" style="font:700 22px Cinzel,serif;margin:4px 0 6px">${esc(PLANOS_L[P_.id].n)}</h3><p class="note">Toque num dia para marcar ou desmarcar como lido. Começou em ${P_.ini.split('-').reverse().join('/')}.</p><div class="pdias">${D_.map((d,k)=>`<button data-pt="${k+1}" class="${f.includes(k+1)?'ok':''}${k+1===dia?' hoje':''}"><b>Dia ${k+1}</b><span style="flex:1">${esc(d.txt)}</span><span>${f.includes(k+1)?'✓':''}</span></button>`).join('')}</div><button class="gbtn" data-pl="zerar" style="margin-top:14px">Recomeçar o plano a partir de hoje</button><button class="gbtn" data-pl="trocar" style="margin-top:8px">Trocar de plano</button>`;
     if(dia>3)setTimeout(()=>{const el=document.querySelector('[data-pt="'+dia+'"]');if(el)el.scrollIntoView({block:'center'})},60);
   }else if(bEstado.m==='marcas'){
     const ks=Object.keys(MARCAS).map(k=>k.split('|').map(Number)).sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]);const out=[];
@@ -1411,12 +1458,14 @@ async function renderBiblia(){fecharMbar();
 }
 function abrirCap(i,c,v){bEstado={m:'cap',i,c,v,aba:'ler'};show('biblia')}
 $('#v-biblia').addEventListener('click',async e=>{
-  const pl=e.target.closest('[data-pl]');if(pl){const L=await livros();const a=pl.dataset.pl;let P_=store.get('plano',null);
-    if(a==='ini'||a==='zerar'){if(a==='zerar'&&!confirm('Recomeçar o plano a partir de hoje? O progresso marcado será apagado.'))return;store.set('plano',{ini:hojeISO(),feitos:[]});if(store.get('plano_hora',null)!==null)salvarLembrete(store.get('plano_hora')).catch(()=>{});toast('Plano iniciado. Boa leitura!');bEstado={m:'livros',aba:'ler'};renderBiblia();return}
+  const pl=e.target.closest('[data-pl]');if(pl){const L=await livros();const a=pl.dataset.pl;let P_=planoAtual();
+    if(a==='trocar'){if(P_&&(P_.feitos||[]).length&&(P_.feitos||[]).length<PLANOS_L[P_.id].d&&!confirm('Trocar de plano? O progresso do plano atual será apagado.'))return;try{localStorage.removeItem('plano')}catch(x){}bEstado={m:'livros',aba:'ler'};renderBiblia();window.scrollTo(0,0);return}
+    if(a==='ini'&&pl.dataset.id==='meu'){meuPlano(L);return}
+    if(a==='ini'||a==='zerar'){if(a==='zerar'&&!confirm('Recomeçar o plano a partir de hoje? O progresso marcado será apagado.'))return;store.set('plano',{id:a==='ini'?(pl.dataset.id||'ano'):(P_&&P_.id||'ano'),cfg:a==='zerar'&&P_?P_.cfg:undefined,ini:hojeISO(),feitos:[]});if(store.get('plano_hora',null)!==null)salvarLembrete(store.get('plano_hora')).catch(()=>{});toast('Plano iniciado. Boa leitura!');bEstado={m:'livros',aba:'ler'};renderBiblia();return}
     if(a==='ver'){bEstado={m:'plano',aba:'ler'};renderBiblia();return}
     if(a==='lemb'){abrirLembrete();return}
-    const d=+pl.dataset.d;if(a==='ler'){const x=planoDias(L)[d-1].ini;abrirCap(x[0].i,x[1],null);return}
-    if(a==='ok'){P_.feitos=[...new Set([...(P_.feitos||[]),d])];store.set('plano',P_);toast('Dia '+d+' lido. Glória a Deus!');renderBiblia();return}}
+    const d=+pl.dataset.d;if(a==='ler'){const x=planoDias(L,P_.id)[d-1].ini;abrirCap(x[0].i,x[1],null);return}
+    if(a==='ok'){P_=planoAtual();P_.feitos=[...new Set([...(P_.feitos||[]),d])];store.set('plano',P_);toast('Dia '+d+' lido. Glória a Deus!');renderBiblia();return}}
   const pt=e.target.closest('[data-pt]');if(pt){const P_=store.get('plano',{feitos:[]});const d=+pt.dataset.pt;P_.feitos=(P_.feitos||[]).includes(d)?P_.feitos.filter(x=>x!==d):[...(P_.feitos||[]),d];store.set('plano',P_);pt.classList.toggle('ok');pt.lastElementChild.textContent=P_.feitos.includes(d)?'✓':'';return}
   const z=e.target.closest('[data-bz]');if(z){letraB(+z.dataset.bz);return}
   const vp=e.target.closest('.btxt p');if(vp&&bEstado.m==='cap'){const v=+vp.id.slice(2);const k=bSel.indexOf(v);if(k<0){bSel.push(v);vp.classList.add('sel')}else{bSel.splice(k,1);vp.classList.remove('sel')}abrirMbar();return}
@@ -1438,8 +1487,59 @@ $('#b-form').onsubmit=async e=>{e.preventDefault();const q=$('#b-q').value.trim(
   const marca=t=>{const i=norm(t).indexOf(nq);return i<0?esc(t):esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length))};
   bEstado={m:'busca',aba:'ler',html:`<button class="vback" data-bm="livros">← Livros</button><p class="note">${res.length>=150?'Mostrando os 150 primeiros resultados':res.length+' resultado(s)'} para “${esc(q)}”</p>`+res.map(r=>`<button class="bres" data-br="${r.b.i}|${r.c}|${r.v}"><b>${esc(r.b.n)} ${r.c}.${r.v}</b>${marca(r.t)}</button>`).join('')};
   renderBiblia()};
+// ================= FLYERS PARA DIVULGAR =================
+const FY={f:'feed',m:'classico',foto:null,tex:null,ok:false};
+function flyIni(){if(!FY.ok){FY.ok=true;const d=store.get('fly',{});for(const k of['tipo','tema','ref','preg','data','hora','local','end','cont'])if(d[k])$('#fy-'+k).value=d[k];if(d.f)FY.f=d.f;if(d.m&&d.m!=='foto')FY.m=d.m;
+    const t=new Image();t.onload=()=>{FY.tex=t;flyDraw()};t.src='textura.jpg';
+    Promise.all(["700 60px Cinzel","500 40px Cinzel","60px 'Great Vibes'","italic 400 36px Literata","500 28px Inter","600 28px Inter"].map(x=>document.fonts.load(x).catch(()=>0))).then(flyDraw)}
+  flyBtns();flyDraw()}
+function flyBtns(){document.querySelectorAll('[data-fym]').forEach(b=>{const n={classico:'Clássico',luz:'Luz',ouro:'Dourado',foto:'Com foto'}[b.dataset.fym];b.textContent=(b.dataset.fym!=='classico'&&!livreAssin()?'🔒 ':'')+n});document.querySelectorAll('[data-fyf]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fyf===FY.f));document.querySelectorAll('[data-fym]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fym===FY.m));$('#fy-fotol').hidden=FY.m!=='foto'}
+function flyVals(){const v={};for(const k of['tipo','tema','ref','preg','data','hora','local','end','cont'])v[k]=$('#fy-'+k).value.trim();return v}
+function flyWrap(x,t,w){const out=[];let l='';for(const p of t.split(/\s+/)){const n=l?l+' '+p:p;if(x.measureText(n).width>w&&l){out.push(l);l=p}else l=n}if(l)out.push(l);return out}
+function flyDraw(){const c=$('#fy-c');if(!c)return;const W=1080,H=FY.f==='story'?1920:1350;if(c.height!==H)c.height=H;const x=c.getContext('2d');const v=flyVals();const G='#d4b062';
+  const gg=(y0,y1)=>{const g=x.createLinearGradient(0,y0,0,y1);g.addColorStop(0,'#f6e1a3');g.addColorStop(.5,'#d4b062');g.addColorStop(1,'#a37a2c');return g};
+  x.fillStyle='#050403';x.fillRect(0,0,W,H);let top=0;
+  const tex=a=>{if(!FY.tex)return;x.save();x.globalAlpha=a;const s=Math.max(W/FY.tex.width,H/FY.tex.height);x.drawImage(FY.tex,(W-FY.tex.width*s)/2,(H-FY.tex.height*s)/2,FY.tex.width*s,FY.tex.height*s);x.restore()};
+  const vin=()=>{const g=x.createRadialGradient(W/2,H*.45,W*.2,W/2,H*.5,H*.75);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.85)');x.fillStyle=g;x.fillRect(0,0,W,H)};
+  const m=FY.m==='foto'&&!FY.foto?'luz':FY.m;
+  if(m==='classico'){tex(.32);vin();x.strokeStyle=G;x.lineWidth=3;x.strokeRect(40,40,W-80,H-80);x.lineWidth=1.2;x.strokeRect(56,56,W-112,H-112)}
+  else if(m==='luz'){tex(.12);const g=x.createRadialGradient(W/2,-80,10,W/2,-80,H*.75);g.addColorStop(0,'rgba(246,225,163,.55)');g.addColorStop(.35,'rgba(212,176,98,.18)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+    x.save();x.globalAlpha=.10;x.fillStyle='#f6e1a3';for(let k=-6;k<=6;k++){x.beginPath();x.moveTo(W/2,-80);x.lineTo(W/2+k*170-40,H);x.lineTo(W/2+k*170+40,H);x.closePath();x.fill()}x.restore();vin()}
+  else if(m==='ouro'){tex(.18);vin();const g0=()=>{const g=x.createLinearGradient(-200,0,200,0);g.addColorStop(0,'#a37a2c');g.addColorStop(.5,'#f6e1a3');g.addColorStop(1,'#a37a2c');return g};
+    for(const [tx,ty,r] of [[W,0,Math.PI/4],[0,H,Math.PI/4+Math.PI]]){x.save();x.translate(tx,ty);x.rotate(r);x.fillStyle=g0();x.fillRect(-150,-10,300,90);x.fillStyle='rgba(212,176,98,.55)';x.fillRect(-220,105,440,6);x.fillRect(-260,130,520,3);x.restore()}}
+  else if(m==='foto'){const im=FY.foto,ph=H*(FY.f==='story'?.55:.52),s=Math.max(W/im.width,ph/im.height);x.drawImage(im,(W-im.width*s)/2,(ph-im.height*s)/2*0.6,im.width*s,im.height*s);
+    const g=x.createLinearGradient(0,ph*.45,0,ph+2);g.addColorStop(0,'rgba(5,4,3,0)');g.addColorStop(1,'rgba(5,4,3,1)');x.fillStyle=g;x.fillRect(0,0,W,ph+2);top=ph*.82}
+  // ---- textos
+  const L=[];const add=(font,fill,txt,max,lh,gap,maxL)=>{if(!txt)return;x.font=font;let ls=flyWrap(x,txt,max);if(maxL&&ls.length>maxL)ls=ls.slice(0,maxL);L.push({font,fill,ls,lh,gap})};
+  x.font="700 100px Cinzel";let ts=FY.f==='story'?112:100;const tema=(v.tema||'Tema da mensagem').toUpperCase();while(ts>54){x.font=`700 ${ts}px Cinzel`;if(flyWrap(x,tema,W-180).length<=3)break;ts-=4}
+  add(`${FY.f==='story'?92:80}px 'Great Vibes'`,G,v.tipo||'Culto de Celebração',W-160,1.15,10);
+  add(`700 ${ts}px Cinzel`,'grad',tema,W-180,1.08,16,3);
+  add("italic 400 36px Literata",'#cfc6b4',v.ref,W-200,1.3,30);
+  L.push({div:1,gap:34});
+  if(v.preg){add("500 26px Inter",'#9c927f','PALAVRA COM',W,1.2,6);add("500 52px Cinzel",'#f3ecdf',v.preg,W-160,1.15,34)}
+  let dt='';if(v.data){const [a,b,d]=v.data.split('-').map(Number);dt=new Date(a,b-1,d).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}
+  const quando=[dt,v.hora?v.hora.replace(':','h'):''].filter(Boolean).join(' · ').toUpperCase();
+  add("600 38px Inter",G,quando||'DATA · HORA',W-140,1.25,18);
+  add("500 44px Cinzel",'#f3ecdf',v.local,W-160,1.15,8);
+  add("400 30px Inter",'#bdb3a0',v.end,W-160,1.25,0);
+  let tot=0;for(const b of L)tot+=(b.div?2:b.ls.length*parseFloat(b.font.match(/(\d+)px/)[1])*b.lh)+b.gap;
+  const cl=m==='classico';const area0=Math.max(top,cl?110:150),area1=H-(v.cont?190:150);let y=area0+Math.max(0,(area1-area0-tot)/2);
+  x.textAlign='center';x.textBaseline='top';
+  for(const b of L){if(b.div){x.strokeStyle=G;x.lineWidth=2;x.beginPath();x.moveTo(W/2-150,y);x.lineTo(W/2-22,y);x.moveTo(W/2+22,y);x.lineTo(W/2+150,y);x.stroke();x.save();x.translate(W/2,y);x.rotate(Math.PI/4);x.fillStyle=G;x.fillRect(-8,-8,16,16);x.restore();y+=2+b.gap;continue}
+    x.font=b.font;const fs=parseFloat(b.font.match(/(\d+)px/)[1]);for(const l of b.ls){x.fillStyle=b.fill==='grad'?gg(y,y+fs):b.fill;x.fillText(l,W/2,y);y+=fs*b.lh}y+=b.gap}
+  if(v.cont){x.font="500 30px Inter";x.fillStyle=G;x.fillText(v.cont,W/2,H-(cl?150:130))}
+  x.font="500 20px Inter";x.fillStyle='rgba(212,176,98,.55)';x.fillText('Feito com o app Construindo & Compartilhando',W/2,H-(cl?100:70));
+  store.set('fly',{...v,f:FY.f,m:FY.m})}
+async function flyBlob(){flyDraw();return await new Promise(r=>$('#fy-c').toBlob(r,'image/jpeg',.93))}
+function flyNome(){const v=flyVals();return 'flyer-'+((v.tema||v.tipo||'evento').toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'evento')+'.jpg'}
+function flyPode(){if(livreAssin()||FY.m==='classico')return true;pedeAssinatura('Modelo para assinantes','O modelo Clássico é livre para todos. Os modelos Luz, Dourado e Com foto são exclusivos para assinantes.');return false}
+$('#b-fly').addEventListener('click',e=>{const f=e.target.closest('[data-fyf]');if(f){FY.f=f.dataset.fyf;flyBtns();flyDraw();return}const m=e.target.closest('[data-fym]');if(m){FY.m=m.dataset.fym;flyBtns();flyDraw();if(FY.m==='foto'&&!FY.foto)toast('Escolha uma foto no fim do formulário')}});
+$('#fy-form').addEventListener('input',()=>flyDraw());$('#fy-form').onsubmit=e=>e.preventDefault();
+$('#fy-foto').onchange=e=>{const fi=e.target.files[0];if(!fi)return;const u=URL.createObjectURL(fi);const im=new Image();im.onload=()=>{FY.foto=im;flyDraw()};im.src=u};
+$('#fy-baixar').onclick=async()=>{if(!flyPode())return;const b=await flyBlob();const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=flyNome();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Imagem salva')};
+$('#fy-share').onclick=async()=>{if(!flyPode())return;const b=await flyBlob();const fi=new File([b],flyNome(),{type:'image/jpeg'});try{if(navigator.canShare&&navigator.canShare({files:[fi]})){await navigator.share({files:[fi]});return}}catch(x){if(x&&x.name==='AbortError')return}$('#fy-baixar').click()};
 // ================= ESTUDOS BÍBLICOS =================
-async function carregarEstudos(){if(DEMO||!sb){ES=[];return}const r=await sb.rpc('lista_estudos');ES=r.error?[]:(r.data||[]);EF={};if(!$('#v-biblia').hidden&&!$('#b-est').hidden)renderEstudos();if(!$('#v-painel').hidden)renderPainelEst()}
+async function carregarEstudos(){if(DEMO||!sb){ES=[];return}const r=await sb.rpc('lista_estudos');ES=r.error?[]:(r.data||[]);EF={};if(!$('#v-painel').hidden)renderPainelEst()}
 const lkEst=e=>!e.gratuito&&!sub&&!autor;
 function renderEstudos(){
   if(!ES.length){$('#e-list').innerHTML='<p class="empty">Em breve, estudos bíblicos do Pr. Max Douglas.</p>';return}
@@ -1456,7 +1556,7 @@ async function abrirEstudo(id){
   <div class="wm">© Max Douglas · Construindo &amp; Compartilhando – Esboços com Mensagens. Uso pessoal; é proibida a reprodução.</div>`;
   await apelidos();linkarRefs($('#e-prose'));show('estudo');window.scrollTo(0,0);
 }
-$('#est-back').onclick=()=>{bEstado.aba='est';show('biblia')};
+$('#est-back').onclick=()=>show('home');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-es]');if(b)abrirEstudo(+b.dataset.es)});
 // painel
 let editEst=null;
