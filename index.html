@@ -602,7 +602,7 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
         <label for="g-tit">Título ministerial</label><input id="g-tit" maxlength="60" placeholder="Ex.: Pastor, Pastora, Missionária, Evangelista">
         <label for="g-igr">Igreja / ministério</label><input id="g-igr" maxlength="100">
         <label for="g-cid">Cidade / estado</label><input id="g-cid" maxlength="60" placeholder="Ex.: Campinas – SP">
-        <label for="g-res">Frase de apresentação (aparece na lista e em destaque na página)</label><input id="g-res" maxlength="160">
+        <label for="g-resu">Frase de apresentação (aparece na lista e em destaque na página)</label><input id="g-resu" maxlength="160">
         <label for="g-ind">Sua palavra sobre o pregador (aparece no final da página dele)</label><textarea id="g-ind" maxlength="6000"></textarea>
         <label for="g-bio">Vida e ministério</label><textarea id="g-bio" style="min-height:180px" maxlength="40000" placeholder="Deixe uma linha em branco entre os parágrafos."></textarea>
         <label for="g-ig">Instagram (opcional)</label><input id="g-ig" maxlength="120" placeholder="@usuario">
@@ -1221,7 +1221,7 @@ function renderPainelPA(){
   if(!$('#r-data').value)$('#r-data').value=hojeBR();
   $('#r-adm').innerHTML=R.length?R.map(a=>`<div class="adm"><div>${esc(a.titulo)}<small>${esc((P.find(g=>g.id===a.pregador_id)||{}).nome||'')} · ${dataBR(a.publicado_em)} · ${a.gratuito?'livre':'assinantes'}</small></div><span class="bt"><button class="ed" data-red="${a.id}">Editar</button><button data-rdel="${a.id}">Apagar</button></span></div>`).join(''):'<p class="note">Nenhum artigo publicado ainda.</p>';
 }
-const G=['nome','tit','igr','cid','res','ind','bio','ig','yt','wa'],GC=['nome','titulo','igreja','cidade','resumo','indicacao','biografia','instagram','youtube','whatsapp'];
+const G=['nome','tit','igr','cid','resu','ind','bio','ig','yt','wa'],GC=['nome','titulo','igreja','cidade','resumo','indicacao','biografia','instagram','youtube','whatsapp'];
 function modoPreg(g){editPreg=g?g.id:null;G.forEach((k,i)=>$('#g-'+k).value=g?(g[GC[i]]||''):'');$('#g-ord').value=g?g.ordem:100;$('#g-pub').checked=g?g.publicado:true;$('#g-foto').value='';$('#g-capa').value='';
   $('#g-enviar').textContent=g?'Salvar alterações':'Salvar pregador';$('#g-cancel').hidden=!g;$('#g-msg').textContent=g?'Editando: '+g.nome+' (deixe as imagens vazias para manter as atuais)':'';if(g)$('#f-preg').scrollIntoView({behavior:'smooth'})}
 $('#g-cancel').onclick=()=>modoPreg(null);
