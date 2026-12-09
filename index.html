@@ -10,7 +10,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Great+Vibes&family=Inter:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@500;700&family=Great+Vibes&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
@@ -366,6 +366,8 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
 .fy-row,.fy-mod{display:grid;gap:6px;margin:0 0 10px}.fy-row{grid-template-columns:1fr 1fr}.fy-mod{grid-template-columns:repeat(4,1fr)}.fy-cor{display:flex;gap:10px;justify-content:center;margin:0 0 12px}.fy-cor button{width:38px;height:38px;border-radius:50%;border:2px solid var(--line)}.fy-cor button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px var(--gold)}
 .fy-row button,.fy-mod button{min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--soft);font-size:13.5px}.fy-mod button{font-size:12.5px;white-space:nowrap;padding:0 2px}.fy-row button[aria-pressed=true],.fy-mod button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#1a160e}
 .fy-form label{display:block;font-size:13px;color:var(--soft);margin:0 0 10px}.fy-form input{display:block;width:100%;min-height:46px;margin-top:5px;border-radius:12px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:16px;padding:0 12px}.fy-form input[type=file]{padding:10px 12px}
+.fy-aj{margin:0 0 12px}.fy-aj p{margin:0 0 6px;font-size:13px;color:var(--soft);text-align:center}.fy-aj div{display:flex;align-items:center;gap:10px}.fy-aj label{font-size:13px;color:var(--soft)}.fy-aj input{flex:1;accent-color:var(--gold)}.fy-aj button{width:auto;margin:0;min-height:40px;padding:0 14px;font-size:13px}.fly-prev canvas.mov{touch-action:none;cursor:grab}
+.fy-sm{display:grid;grid-template-columns:46px 1fr 104px;gap:6px;align-items:center;margin:0 0 6px}.fy-sm b{color:var(--gold);font-size:13px}.fy-sm input{min-height:42px;border-radius:10px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:14px;padding:0 8px;width:100%;min-width:0}
 .fy-promo{background:#1a160e;border:1px solid var(--gold2);border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:13.5px;line-height:1.45;color:var(--ink)}.fy-promo b{color:var(--gold)}
 .fy-ag{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:6px;margin:0 0 8px}.fy-ag input{min-height:42px;border-radius:10px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:14px;padding:0 8px;width:100%;min-width:0}
 .fy-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fy-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.fy-acts button{width:100%;margin:0}
@@ -667,8 +669,9 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
     <div id="b-fly" hidden>
       <p class="note" style="margin:0 0 12px">Monte a arte do seu culto, da sua agenda da semana ou da programação da sua igreja: escolha o modelo, coloque a sua foto, preencha os dados e baixe a imagem pronta para o WhatsApp e o Instagram. O modelo Culto é livre para todos.</p>
       <div class="fly-prev"><canvas id="fy-c" width="1080" height="1350" aria-label="Prévia do flyer"></canvas></div>
+      <div class="fy-aj" id="fy-aj" hidden><p>👆 Arraste a foto na prévia para posicionar</p><div><label for="fy-zoom">Zoom</label><input id="fy-zoom" type="range" min="100" max="250" value="100"><button type="button" class="ghost" id="fy-centro">Centralizar</button></div></div>
       <div class="fy-row" role="group" aria-label="Formato"><button data-fyf="feed" aria-pressed="true">Feed (4:5)</button><button data-fyf="story" aria-pressed="false">Story / Status (9:16)</button></div>
-      <div class="fy-mod" role="group" aria-label="Modelo"><button data-fym="culto">Culto</button><button data-fym="destaque">Destaque</button><button data-fym="agenda">Agenda</button><button data-fym="arco">Arco</button><button data-fym="convite">Convite</button><button data-fym="classico">Clássico</button><button data-fym="luz">Luz</button><button data-fym="ouro">Faixas</button></div>
+      <div class="fy-mod" role="group" aria-label="Modelo"><button data-fym="culto">Culto</button><button data-fym="destaque">Destaque</button><button data-fym="agenda">Agenda</button><button data-fym="palco">Palco</button><button data-fym="impacto">Impacto</button><button data-fym="domingo">Letreiro</button><button data-fym="circulo">Círculo</button><button data-fym="painel">Painel</button><button data-fym="semana">Semana</button><button data-fym="vertical">Vertical</button></div>
       <div class="fy-cor" role="group" aria-label="Cores"><button data-fyc="ouro" aria-label="Preto e dourado" title="Preto e dourado" style="background:linear-gradient(135deg,#050403 55%,#d4b062 55%)"></button><button data-fyc="azul" aria-label="Azul royal" title="Azul royal" style="background:linear-gradient(135deg,#061230 55%,#e2be6e 55%)"></button><button data-fyc="vinho" aria-label="Vinho" title="Vinho" style="background:linear-gradient(135deg,#1c0409 55%,#deb870 55%)"></button><button data-fyc="verde" aria-label="Verde" title="Verde" style="background:linear-gradient(135deg,#03130d 55%,#3fd99a 55%)"></button><button data-fyc="roxo" aria-label="Roxo" title="Roxo" style="background:linear-gradient(135deg,#11081f 55%,#c9a2f5 55%)"></button><button data-fyc="marfim" aria-label="Marfim" title="Marfim" style="background:linear-gradient(135deg,#f4eee2 55%,#b08a3e 55%)"></button></div>
       <p id="fy-promo" class="fy-promo" hidden>✨ Você pode ver todos os modelos à vontade, e o modelo <b>Culto</b> é livre para baixar. <b>Assinantes</b> baixam todos e ainda recebem novos modelos, ainda mais fantásticos, ao longo do ano.</p>
       <form class="fy-form" id="fy-form" autocomplete="off">
@@ -682,6 +685,7 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
         <label>Endereço ou cidade (opcional)<input id="fy-end" maxlength="70" placeholder="Ex.: Rua das Flores, 120 · Campinas"></label>
         </div>
         <div id="fy-ag" hidden><p class="note" style="margin:0 0 8px">Agenda da semana: até 6 compromissos. Deixe em branco os que não usar.</p><div class="fy-ag"><input id="fy-a0d" type="date" aria-label="Data 1"><input id="fy-a0l" maxlength="40" placeholder="Igreja / local" aria-label="Local 1"><input id="fy-a0c" maxlength="40" placeholder="Cidade - UF" aria-label="Cidade 1"></div><div class="fy-ag"><input id="fy-a1d" type="date" aria-label="Data 2"><input id="fy-a1l" maxlength="40" placeholder="Igreja / local" aria-label="Local 2"><input id="fy-a1c" maxlength="40" placeholder="Cidade - UF" aria-label="Cidade 2"></div><div class="fy-ag"><input id="fy-a2d" type="date" aria-label="Data 3"><input id="fy-a2l" maxlength="40" placeholder="Igreja / local" aria-label="Local 3"><input id="fy-a2c" maxlength="40" placeholder="Cidade - UF" aria-label="Cidade 3"></div><div class="fy-ag"><input id="fy-a3d" type="date" aria-label="Data 4"><input id="fy-a3l" maxlength="40" placeholder="Igreja / local" aria-label="Local 4"><input id="fy-a3c" maxlength="40" placeholder="Cidade - UF" aria-label="Cidade 4"></div><div class="fy-ag"><input id="fy-a4d" type="date" aria-label="Data 5"><input id="fy-a4l" maxlength="40" placeholder="Igreja / local" aria-label="Local 5"><input id="fy-a4c" maxlength="40" placeholder="Cidade - UF" aria-label="Cidade 5"></div><div class="fy-ag"><input id="fy-a5d" type="date" aria-label="Data 6"><input id="fy-a5l" maxlength="40" placeholder="Igreja / local" aria-label="Local 6"><input id="fy-a5c" maxlength="40" placeholder="Cidade - UF" aria-label="Cidade 6"></div></div>
+        <div id="fy-sem" hidden><p class="note" style="margin:0 0 8px">Programação da semana: escreva o nome do culto e o horário. Deixe em branco os dias sem culto.</p><label>Igreja (aparece no topo)<input id="fy-sig" maxlength="50" placeholder="Ex.: Igreja Batista Central"></label><div class="fy-sm"><b>SEG</b><input id="fy-s0n" maxlength="34" placeholder="Nome do culto" aria-label="Culto de SEG"><input id="fy-s0h" type="time" aria-label="Horário de SEG"></div><div class="fy-sm"><b>TER</b><input id="fy-s1n" maxlength="34" placeholder="Nome do culto" aria-label="Culto de TER"><input id="fy-s1h" type="time" aria-label="Horário de TER"></div><div class="fy-sm"><b>QUA</b><input id="fy-s2n" maxlength="34" placeholder="Nome do culto" aria-label="Culto de QUA"><input id="fy-s2h" type="time" aria-label="Horário de QUA"></div><div class="fy-sm"><b>QUI</b><input id="fy-s3n" maxlength="34" placeholder="Nome do culto" aria-label="Culto de QUI"><input id="fy-s3h" type="time" aria-label="Horário de QUI"></div><div class="fy-sm"><b>SEX</b><input id="fy-s4n" maxlength="34" placeholder="Nome do culto" aria-label="Culto de SEX"><input id="fy-s4h" type="time" aria-label="Horário de SEX"></div><div class="fy-sm"><b>SÁB</b><input id="fy-s5n" maxlength="34" placeholder="Nome do culto" aria-label="Culto de SÁB"><input id="fy-s5h" type="time" aria-label="Horário de SÁB"></div><div class="fy-sm"><b>DOM</b><input id="fy-s6n" maxlength="34" placeholder="Nome do culto" aria-label="Culto de DOM"><input id="fy-s6h" type="time" aria-label="Horário de DOM"></div></div>
         <label>Pregador(a)<input id="fy-preg" maxlength="50" placeholder="Ex.: Pr. João Silva"></label>
         <label>Contato ou @ (opcional)<input id="fy-cont" maxlength="40" placeholder="Ex.: @igrejacentral"></label>
       </form>
@@ -1517,42 +1521,49 @@ function renderDoacao(){const D_=C.DOACAO;const ok=D_&&D_.chave&&!C.MODO_LOJA;do
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-dpix]');if(!b)return;const D_=C.DOACAO;const t=b.dataset.dpix==='cc'?D_.copiaecola:D_.chave.replace(/\D/g,'');try{await navigator.clipboard.writeText(t);toast(b.dataset.dpix==='cc'?'Código PIX copiado. Cole no app do seu banco.':'Chave PIX copiada')}catch(x){prompt('Copie o código:',t)}});
 renderDoacao();
 // ================= FLYERS PARA DIVULGAR =================
-// Modelos: culto (livre, com exemplo do Pr. Max), destaque e agenda (com foto), clássico, luz e dourado (só texto)
+// 10 modelos: culto (livre), destaque, agenda, palco, impacto, domingo, círculo, painel, semana e vertical. A foto pode ser arrastada e ampliada.
 const FY_PAL={ouro:{n:'Preto e dourado',bg:'#050403',card:'#151210',ink:'#f3ecdf',soft:'#bdb3a0',mute:'#7a705e',ov:'5,4,3',a:'212,176,98',a1:'#f6e1a3',a2:'#d4b062',a3:'#a37a2c',onA:'#120d05',tx:1},
   azul:{n:'Azul royal',bg:'#061230',card:'#0d1d45',ink:'#f2f5fb',soft:'#a9b6d1',mute:'#5d6c94',ov:'6,18,48',a:'226,190,110',a1:'#f8e3ad',a2:'#e2be6e',a3:'#b08a3e',onA:'#061230',tx:.6},
   vinho:{n:'Vinho',bg:'#1c0409',card:'#2c0a12',ink:'#f7ece9',soft:'#d2b4ae',mute:'#8a5f63',ov:'28,4,9',a:'222,184,112',a1:'#f6dfae',a2:'#deb870',a3:'#a9823c',onA:'#1c0409',tx:.6},
   verde:{n:'Verde',bg:'#03130d',card:'#0a2419',ink:'#f1fbf6',soft:'#a7cbbb',mute:'#4f7a68',ov:'3,19,13',a:'63,217,154',a1:'#c4f7de',a2:'#3fd99a',a3:'#1b9e6a',onA:'#03130d',tx:.5},
   roxo:{n:'Roxo',bg:'#11081f',card:'#1e1133',ink:'#f5f0fb',soft:'#bfb0d6',mute:'#6f5f8c',ov:'17,8,31',a:'214,180,255',a1:'#f0e2ff',a2:'#c9a2f5',a3:'#8d62c4',onA:'#11081f',tx:.5},
   marfim:{n:'Marfim',bg:'#f4eee2',card:'#e6dccb',ink:'#1d1710',soft:'#5e5242',mute:'#9a8d77',ov:'244,238,226',a:'176,138,62',a1:'#d9b46a',a2:'#b08a3e',a3:'#7a5c20',onA:'#fffaf0',tx:0}};
-const FY={f:'feed',m:'culto',c:'ouro',foto:null,ex:{},tex:null,ok:false};
-const FY_LIVRE='culto',FY_FOTO=['culto','destaque','agenda','arco','convite'];
-const FY_NOMES={culto:'Culto',destaque:'Destaque',agenda:'Agenda',arco:'Arco',convite:'Convite',classico:'Clássico',luz:'Luz',ouro:'Faixas'};
-const FY_K=['tipo','tema','ref','preg','data','hora','local','end','cont'];
+const FY={f:'feed',m:'culto',c:'ouro',foto:null,ex:{},tex:null,ok:false,pz:1,pdx:0,pdy:0};
+const FY_LIVRE='culto',FY_FOTO=['culto','destaque','agenda','palco','impacto','domingo','circulo','painel','vertical'];
+const FY_DIAS=['SEG','TER','QUA','QUI','SEX','SÁB','DOM'];
+const FY_NOMES={culto:'Culto',destaque:'Destaque',agenda:'Agenda',palco:'Palco',impacto:'Impacto',domingo:'Letreiro',circulo:'Círculo',painel:'Painel',semana:'Semana',vertical:'Vertical'};
+const FY_K=['tipo','tema','ref','preg','data','hora','local','end','cont','sig'];
 function flyDomingo(){const d=new Date(Date.now()-3*3600e3);d.setUTCDate(d.getUTCDate()+((7-d.getUTCDay())%7||7));return d.toISOString().slice(0,10)}
 function flyIni(){if(!FY.ok){FY.ok=true;const d=store.get('fly2',{});for(const k of FY_K)if(d[k])$('#fy-'+k).value=d[k];
     (d.ag||[]).forEach((r,k)=>{if(k<6){$('#fy-a'+k+'d').value=r.d||'';$('#fy-a'+k+'l').value=r.l||'';$('#fy-a'+k+'c').value=r.c||''}});
+    (d.sem||[]).forEach((r,k)=>{if(k<7){$('#fy-s'+k+'n').value=r.n||'';$('#fy-s'+k+'h').value=r.h||''}});
     if(d.f)FY.f=d.f;if(d.m&&FY_NOMES[d.m])FY.m=d.m;if(d.c&&FY_PAL[d.c])FY.c=d.c;
     const ld=(src,k)=>{const i=new Image();i.onload=()=>{FY[k]=i;flyDraw()};i.src=src};ld('textura.jpg','tex');
     const e1=new Image();e1.onload=()=>{FY.ex.palco=e1;flyDraw()};e1.src='autor-palco.jpg';const e2=new Image();e2.onload=()=>{FY.ex.rosto=e2;flyDraw()};e2.src='autor.jpg';
-    Promise.all(["700 60px Cinzel","500 40px Cinzel","60px 'Great Vibes'","italic 400 36px Literata","500 28px Inter","600 28px Inter","700 28px Inter"].map(x=>document.fonts.load(x).catch(()=>0))).then(flyDraw)}
+    Promise.all(["700 60px Cinzel","500 40px Cinzel","60px 'Great Vibes'","italic 400 36px Literata","500 28px Inter","600 28px Inter","700 28px Inter","800 28px Inter","400 60px Anton","700 40px Literata","italic 700 28px Inter"].map(x=>document.fonts.load(x).catch(()=>0))).then(flyDraw)}
   flyBtns();flyDraw()}
 function flyBtns(){const ls=livreAssin();document.querySelectorAll('[data-fyf]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fyf===FY.f));document.querySelectorAll('[data-fyc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fyc===FY.c));
   document.querySelectorAll('[data-fym]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.fym===FY.m);b.textContent=(b.dataset.fym!==FY_LIVRE&&!ls?'🔒 ':'')+FY_NOMES[b.dataset.fym]});
-  $('#fy-fotol').hidden=!FY_FOTO.includes(FY.m);$('#fy-promo').hidden=ls;$('#fy-ev').hidden=FY.m==='agenda';$('#fy-ag').hidden=FY.m!=='agenda'}
-function flyVals(){const v={};for(const k of FY_K)v[k]=$('#fy-'+k).value.trim();v.ag=[];for(let k=0;k<6;k++)v.ag.push({d:$('#fy-a'+k+'d').value,l:$('#fy-a'+k+'l').value.trim(),c:$('#fy-a'+k+'c').value.trim()});return v}
+  $('#fy-fotol').hidden=!FY_FOTO.includes(FY.m);$('#fy-promo').hidden=ls;$('#fy-ev').hidden=FY.m==='agenda'||FY.m==='semana';$('#fy-ag').hidden=FY.m!=='agenda';$('#fy-sem').hidden=FY.m!=='semana';
+  const mov=FY_FOTO.includes(FY.m);$('#fy-aj').hidden=!mov;$('#fy-c').classList.toggle('mov',mov);$('#fy-zoom').value=Math.round(FY.pz*100)}
+function flyVals(){const v={};for(const k of FY_K)v[k]=$('#fy-'+k).value.trim();v.ag=[];for(let k=0;k<6;k++)v.ag.push({d:$('#fy-a'+k+'d').value,l:$('#fy-a'+k+'l').value.trim(),c:$('#fy-a'+k+'c').value.trim()});v.sem=[];for(let k=0;k<7;k++)v.sem.push({n:$('#fy-s'+k+'n').value.trim(),h:$('#fy-s'+k+'h').value});return v}
 // sem nada preenchido, o modelo mostra um exemplo do Pr. Max na Família MISP
-function flyExemplo(v){const vazio=!FY_K.some(k=>k!=='cont'&&v[k])&&!v.ag.some(r=>r.d||r.l);if(!vazio)return v;
+function flyExemplo(v){const vazio=!FY_K.some(k=>k!=='cont'&&v[k])&&!v.ag.some(r=>r.d||r.l)&&!v.sem.some(r=>r.n);if(!vazio)return v;
+  const sem=[['','',],['Estudo Bíblico','20:00'],['Culto de Oração','20:00'],['',''],['Culto de Jovens','20:00'],['Noite de Louvor','19:00'],['Culto da Família','18:00']].map(([n,h])=>({n,h}));
   const dom=flyDomingo();const ag=[0,3,5,6].map((o,k)=>{const d=new Date(dom+'T12:00:00');d.setDate(d.getDate()+o);return {d:d.toISOString().slice(0,10),l:['Família MISP','Igreja Vida Nova','Congresso de Jovens','Família MISP'][k],c:['Campinas - SP','Sumaré - SP','Hortolândia - SP','Campinas - SP'][k]}});
-  return {...v,ex:1,tipo:'Culto de Domingo',tema:'O Deus que restaura',ref:'Joel 2.25',preg:'Pr. Max Douglas',data:dom,hora:'18:00',local:'Família MISP',end:'Campinas - SP',cont:v.cont||'@familiamisp',ag}}
+  return {...v,ex:1,tipo:'Culto de Domingo',tema:'O Deus que restaura',ref:'Joel 2.25',preg:'Pr. Max Douglas',data:dom,hora:'18:00',local:'Família MISP',end:'Campinas - SP',cont:v.cont||'@familiamisp',sig:'Família MISP',ag,sem}}
 function flyWrap(x,t,w){const out=[];let l='';for(const p of t.split(/\s+/)){const n=l?l+' '+p:p;if(x.measureText(n).width>w&&l){out.push(l);l=p}else l=n}if(l)out.push(l);return out}
 function flyDataTxt(iso,op){if(!iso)return '';const [a,b,d]=iso.split('-').map(Number);return new Date(a,b-1,d).toLocaleDateString('pt-BR',op)}
 // desenha a foto cobrindo o retângulo e esmaecendo nas bordas indicadas (t,r,b,l = fração do lado)
+// cobre o retângulo com a foto, respeitando o zoom e o arraste feitos pelo usuário
+function flyCover(c,im,w,h,fx,fy){const s=Math.max(w/im.width,h/im.height)*(FY.pz||1),iw=im.width*s,ih=im.height*s;
+  const ox=(w-iw)*fx+FY.pdx,oy=(h-ih)*fy+FY.pdy,cx=Math.min(0,Math.max(w-iw,ox)),cy=Math.min(0,Math.max(h-ih,oy));FY.pdx+=cx-ox;FY.pdy+=cy-oy;c.drawImage(im,cx,cy,iw,ih)}
 function flyFoto(x,im,X,Y,w,h,fd,fx=.5,fy=.25){if(!im)return;const o=document.createElement('canvas');o.width=w;o.height=h;const c=o.getContext('2d');
-  const s=Math.max(w/im.width,h/im.height);c.drawImage(im,(w-im.width*s)*fx,(h-im.height*s)*fy,im.width*s,im.height*s);c.globalCompositeOperation='destination-in';
+  flyCover(c,im,w,h,fx,fy);c.globalCompositeOperation='destination-in';
   const m=(x0,y0,x1,y1,a)=>{const g=c.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(a,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,1)');c.fillStyle=g;c.fillRect(0,0,w,h)};
   if(fd.t)m(0,0,0,h,fd.t);if(fd.l)m(0,0,w,0,fd.l);if(fd.r)m(w,0,0,0,fd.r);if(fd.b)m(0,h,0,0,fd.b);x.drawImage(o,X,Y)}
 function flyDraw(){const c=$('#fy-c');if(!c)return;const W=1080,H=FY.f==='story'?1920:1350,st=FY.f==='story';if(c.height!==H)c.height=H;const x=c.getContext('2d');
-  const v0=flyVals(),v=flyExemplo(v0);const P=FY_PAL[FY.c]||FY_PAL.ouro,G=P.a2,m=FY.m;const foto=FY.foto||(v.ex?(m==='destaque'||m==='arco'?FY.ex.rosto:FY.ex.palco):null);
+  const v0=flyVals(),v=flyExemplo(v0);const P=FY_PAL[FY.c]||FY_PAL.ouro,G=P.a2,m=FY.m;const foto=FY.foto||(v.ex?(m==='destaque'?FY.ex.rosto:FY.ex.palco):null);
   const gg=(y0,y1)=>{const g=x.createLinearGradient(0,y0,0,y1);g.addColorStop(0,P.a1);g.addColorStop(.5,P.a2);g.addColorStop(1,P.a3);return g};
   const fs=f=>parseFloat(f.match(/(\d+)px/)[1]);
   x.fillStyle=P.bg;x.fillRect(0,0,W,H);x.textBaseline='top';
@@ -1562,10 +1573,20 @@ function flyDraw(){const c=$('#fy-c');if(!c)return;const W=1080,H=FY.f==='story'
   const fit=(t,font,maxW,max,min)=>{let z=max;while(z>min){x.font=font.replace('#',z);if(x.measureText(t).width<=maxW)break;z-=2}return z};
   const quando=()=>{const dt=flyDataTxt(v.data,{weekday:'long',day:'numeric',month:'long'});return [dt,v.hora?v.hora.replace(':','h'):''].filter(Boolean).join(' · ').toUpperCase()};
   const tipoPartes=()=>{const t=v.tipo||'Culto de Domingo';const k=t.toLowerCase().lastIndexOf(' de ');return k>0?[t.slice(0,k+3),t.slice(k+4)]:['',t]};
-  const marca=y=>{x.save();if(P.tx){x.shadowColor='rgba(0,0,0,.9)';x.shadowBlur=8}x.font="500 20px Inter";x.textAlign='center';x.fillStyle=`rgba(${P.a},.7)`;x.fillText('Feito com o app Construindo & Compartilhando',W/2,y);x.restore()};
+  const marca=(y,cor)=>{x.save();if(P.tx&&!cor){x.shadowColor='rgba(0,0,0,.9)';x.shadowBlur=8}x.font="500 20px Inter";x.textAlign='center';x.fillStyle=cor?rgba(cor,.7):`rgba(${P.a},.7)`;x.fillText('Feito com o app Construindo & Compartilhando',W/2,y);x.restore()};
   // ícones simples
   const icone=(tipo,X,Y,r)=>{x.save();x.strokeStyle=G;x.lineWidth=3;x.beginPath();x.arc(X,Y,r,0,7);x.stroke();x.lineWidth=3;x.beginPath();
     if(tipo==='hora'){x.moveTo(X,Y-r*.55);x.lineTo(X,Y);x.lineTo(X+r*.4,Y+r*.25)}else if(tipo==='data'){x.rect(X-r*.5,Y-r*.4,r,r*.85);x.moveTo(X-r*.5,Y-r*.1);x.lineTo(X+r*.5,Y-r*.1)}else{x.arc(X,Y-r*.15,r*.28,0,7);x.moveTo(X,Y+r*.55);x.lineTo(X,Y+r*.15)}x.stroke();x.restore()};
+  const rgba=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`};
+  const hr=()=>v.hora?v.hora.replace(':','H').replace(/H00$/,'H'):'';
+  // texto espaçado (letra por letra); devolve a largura
+  const sp=(t,X,Y,font,fill,al='left',k=.15)=>{x.font=font;const z=fs(font),gap=z*k,ch=[...t];let w=0;for(const c of ch)w+=x.measureText(c).width+gap;w-=gap;let x0=al==='center'?X-w/2:al==='right'?X-w:X;x.textAlign='left';x.fillStyle=fill==='grad'?gg(Y,Y+z):fill;for(const c of ch){x.fillText(c,x0,Y);x0+=x.measureText(c).width+gap}return w};
+  // texto em volta de um círculo
+  const ring=(t,cx,cy,r,font,fill,rep)=>{x.save();x.font=font;const C=2*Math.PI*r;if(rep){let u=t;while(x.measureText(u+t).width<C*.95)u+=t;t=u}const ch=[...t];const ws=ch.map(c=>x.measureText(c).width);const gap=(C-ws.reduce((a,b)=>a+b,0))/ch.length;
+    x.translate(cx,cy);x.fillStyle=fill;x.textAlign='center';x.textBaseline='middle';let a=0;ch.forEach((c,i)=>{x.save();x.rotate(a+(ws[i]/2)/r);x.translate(0,-r);x.fillText(c,0,0);x.restore();a+=(ws[i]+gap)/r});x.restore();x.textBaseline='top'};
+  const cruz=(cx,cy,s)=>{x.fillStyle=G;x.fillRect(cx-s*.13,cy-s,s*.26,s*2);x.fillRect(cx-s*.62,cy-s*.5,s*1.24,s*.26)};
+  const estrela=(cx,cy,r)=>{x.save();x.fillStyle=G;x.translate(cx,cy);x.beginPath();for(let i=0;i<16;i++){const a=i*Math.PI/8,rr=i%2?r*.38:r;x.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}x.closePath();x.fill();x.restore()};
+  const dots=(X,Y,w,h,dir)=>{x.save();x.fillStyle=`rgba(${P.a},.32)`;for(let yy=0;yy<h;yy+=18)for(let xx=0;xx<w;xx+=18){const fx=dir>0?1-xx/w:xx/w,f=fx*(yy/h);const r=7*f;if(r>.6){x.beginPath();x.arc(X+xx,Y+yy,r,0,7);x.fill()}}x.restore()};
 
   if(m==='culto'){
     tex(.2);flyFoto(x,foto,Math.round(W*.32),Math.round(H*(st?.36:.30)),Math.round(W*.68),Math.round(H*(st?.64:.70)),{t:.35,l:.45},.5,.15);
@@ -1587,7 +1608,7 @@ function flyDraw(){const c=$('#fy-c');if(!c)return;const W=1080,H=FY.f==='story'
   else if(m==='destaque'){
     tex(.22);vin();const R=st?250:205,cx=W/2,cy=st?360:265;
     const g=x.createRadialGradient(cx,cy,R*.6,cx,cy,R*1.9);g.addColorStop(0,`rgba(${P.a},.28)`);g.addColorStop(1,`rgba(${P.a},0)`);x.fillStyle=g;x.fillRect(0,0,W,cy+R*2);
-    if(foto){x.save();x.beginPath();x.arc(cx,cy,R,0,7);x.clip();const s=Math.max(2*R/foto.width,2*R/foto.height);x.drawImage(foto,cx-foto.width*s/2,cy-R-(foto.height*s-2*R)*.15,foto.width*s,foto.height*s);x.restore()}
+    if(foto){x.save();x.beginPath();x.arc(cx,cy,R,0,7);x.clip();x.translate(cx-R,cy-R);flyCover(x,foto,2*R,2*R,.5,.15);x.restore()}
     else{x.fillStyle=P.card;x.beginPath();x.arc(cx,cy,R,0,7);x.fill();txt('sua foto',cx,cy-20,"500 34px Inter",P.mute,'center')}
     x.strokeStyle=G;x.lineWidth=7;x.beginPath();x.arc(cx,cy,R+6,0,7);x.stroke();x.lineWidth=2;x.beginPath();x.arc(cx,cy,R+22,0,7);x.stroke();
     let y=cy+R+44;if(v.preg){const t=v.preg.toUpperCase();x.font="600 30px Inter";const w=x.measureText(t).width+56;x.fillStyle=G;x.beginPath();x.roundRect(cx-w/2,y,w,52,26);x.fill();txt(t,cx,y+11,"600 30px Inter",P.onA,'center');y+=96}
@@ -1610,51 +1631,137 @@ function flyDraw(){const c=$('#fy-c');if(!c)return;const W=1080,H=FY.f==='story'
     if(v.preg){const z=fit(v.preg,"#px 'Great Vibes'",W*.5,st?110:92,44);x.save();x.shadowColor='rgba(0,0,0,.9)';x.shadowBlur=18;x.font=`${z}px 'Great Vibes'`;const ls=flyWrap(x,v.preg,W*.5).slice(0,2);ls.forEach((l,k)=>txt(l,70,H-(st?260:210)-(ls.length-1-k)*z,`${z}px 'Great Vibes'`,G));x.restore()}
     if(v.cont)txt(v.cont,74,H-(st?130:96),"500 28px Inter",G);marca(H-(st?70:44));
   }
-  else if(m==='arco'){
-    tex(.2);const aw=st?620:560,ah=st?820:640,ax=(W-aw)/2,ay=st?110:70;
-    const g=x.createRadialGradient(W/2,ay+ah/2,aw*.3,W/2,ay+ah/2,aw);g.addColorStop(0,`rgba(${P.a},.22)`);g.addColorStop(1,`rgba(${P.a},0)`);x.fillStyle=g;x.fillRect(0,0,W,ay+ah+120);
-    const arco=(p)=>{x.beginPath();x.moveTo(ax-p,ay+ah+p);x.lineTo(ax-p,ay+aw/2);x.arc(W/2,ay+aw/2,aw/2+p,Math.PI,0);x.lineTo(ax+aw+p,ay+ah+p);x.closePath()};
-    x.save();arco(0);x.clip();if(foto){const s2=Math.max(aw/foto.width,ah/foto.height);x.drawImage(foto,W/2-foto.width*s2/2,ay-(foto.height*s2-ah)*.15,foto.width*s2,foto.height*s2)}else{x.fillStyle=P.card;x.fillRect(ax,ay,aw,ah);txt('sua foto',W/2,ay+ah/2,"500 34px Inter",P.mute,'center')}
-    const gb=x.createLinearGradient(0,ay+ah*.6,0,ay+ah);gb.addColorStop(0,`rgba(${P.ov},0)`);gb.addColorStop(1,`rgba(${P.ov},.95)`);x.fillStyle=gb;x.fillRect(ax,ay,aw,ah);x.restore();
-    x.strokeStyle=G;x.lineWidth=5;arco(14);x.stroke();
-    let y=ay+ah+(st?50:34);if(v.preg){const z=fit(v.preg,"#px 'Great Vibes'",W-160,st?92:76,44);txt(v.preg,W/2,y,`${z}px 'Great Vibes'`,G,'center');y+=z*1.05}else y+=10;const [pre,big]=tipoPartes();const t=((pre?pre+' ':'')+big).toUpperCase();const z=fit(t,"700 #px Cinzel",W-140,st?96:78,44);txt(t,W/2,y,`700 ${z}px Cinzel`,'grad','center');y+=z*1.15;
-    if(v.tema){x.font="italic 400 36px Literata";for(const l of flyWrap(x,'“'+v.tema+'”',W-200).slice(0,2)){txt(l,W/2,y,"italic 400 36px Literata",P.ink,'center');y+=46}}
-    if(v.ref){txt(v.ref,W/2,y+2,"600 26px Inter",G,'center');y+=40}
-    y=st?Math.max(y+40,H-330):Math.min(y+24,H-190);const q=quando()||'DATA · HORA';x.font="700 32px Inter";const qw=Math.min(W-120,x.measureText(q).width+70);x.fillStyle=G;x.beginPath();x.roundRect(W/2-qw/2,y,qw,58,29);x.fill();txt(q,W/2,y+13,"700 32px Inter",P.onA,'center');
-    txt([(v.local||''),v.end].filter(Boolean).join(' · '),W/2,y+80,"500 28px Inter",P.soft,'center');if(v.cont)txt(v.cont,W/2,y+122,"500 26px Inter",G,'center');marca(H-(st?60:34));
+  else if(m==='palco'){
+    // palavra gigante atrás da foto, luz de palco, pílula e data em destaque
+    {const g=x.createRadialGradient(W/2,-60,20,W/2,0,H*.8);g.addColorStop(0,`rgba(${P.a},.45)`);g.addColorStop(.45,`rgba(${P.a},.12)`);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H)}tex(.15);
+    dots(0,H*.45,W*.42,H*.4,1);dots(W*.58,H*.5,W*.42,H*.4,-1);
+    const [pre,big]=tipoPartes();const BIG=big.toUpperCase();const yw=st?250:150;
+    let z=fit(BIG,"400 #px Anton",W*1.02,st?470:400,120);x.save();x.globalAlpha=.92;txt(BIG,W/2,yw,`400 ${z}px Anton`,'grad','center');x.restore();
+    flyFoto(x,foto,Math.round(W*.1),st?200:90,Math.round(W*.8),Math.round(H*(st?.5:.56)),{l:.22,r:.22,b:.32,t:.08},.5,.12);
+    if(v.cont){x.font="500 26px Inter";const w=x.measureText(v.cont).width+44;x.strokeStyle=G;x.lineWidth=2;x.beginPath();x.roundRect(56,56,w,48,24);x.stroke();txt(v.cont,56+w/2,66,"500 26px Inter",P.ink,'center')}
+    let y=Math.round(H*(st?.58:.62));
+    {const a=(pre||'Culto de').toUpperCase().trim()+' ',b=BIG;x.font="400 40px Inter";const wa=x.measureText(a).width;x.font="700 40px Inter";const wb=x.measureText(b).width;const w=Math.min(W-120,wa+wb+80);
+      x.fillStyle=rgba(P.bg,.55);x.strokeStyle=rgba(P.ink,.85);x.lineWidth=3;x.beginPath();x.roundRect(W/2-w/2,y,w,78,39);x.fill();x.stroke();txt(a,W/2-(wa+wb)/2,y+18,"400 40px Inter",P.ink);txt(b,W/2-(wa+wb)/2+wa,y+18,"700 40px Inter",P.ink)}
+    y+=st?140:116;
+    const dd=v.data?v.data.slice(8,10)+'/'+v.data.slice(5,7):'';const dz=st?120:104;
+    x.font=`400 ${dz}px Anton`;const wd=dd?x.measureText(dd).width:0;const l1=[flyDataTxt(v.data,{weekday:'long'}),hr()].filter(Boolean).join(' · ').toUpperCase(),l2=(v.local||'').toUpperCase(),l3=v.end||'';
+    x.font="700 34px Inter";const wt=Math.max(x.measureText(l1).width,x.measureText(l2).width,l3?x.measureText(l3).width*.82:0);const tot=Math.min(W-120,wd+(wd?40:0)+wt);let x0=W/2-tot/2;
+    if(dd){txt(dd,x0,y,`400 ${dz}px Anton`,'grad');x0+=wd+40}
+    txt(l1,x0,y+(st?6:2),`700 ${fit(l1,"700 #px Inter",W-x0-60,34,22)}px Inter`,P.ink);txt(l2,x0,y+(st?48:42),`600 ${fit(l2,"600 #px Inter",W-x0-60,32,20)}px Inter`,G);if(l3)txt(l3,x0,y+(st?88:80),`400 ${fit(l3,"400 #px Inter",W-x0-60,28,18)}px Inter`,P.soft);
+    y+=dz+(st?60:36);if(v.preg){const pz=fit(v.preg,"#px 'Great Vibes'",W-160,st?100:84,44);txt(v.preg,W/2,y,`${pz}px 'Great Vibes'`,G,'center')}
+    marca(H-(st?70:40));
   }
-  else if(m==='convite'){
-    const fh=Math.round(H*(st?.58:.56));flyFoto(x,foto,0,0,W,fh,{b:.45},.5,.18);if(!foto){x.fillStyle=P.card;x.fillRect(0,0,W,fh*.8);txt('sua foto',W/2,fh*.38,"500 34px Inter",P.mute,'center')}
-    tex(.12);const by=fh-(st?120:110);x.save();x.translate(0,by);x.rotate(-0.06);const gb=x.createLinearGradient(0,0,W,0);gb.addColorStop(0,P.a3);gb.addColorStop(.5,P.a1);gb.addColorStop(1,P.a3);x.fillStyle=gb;x.fillRect(-40,0,W+80,st?150:130);
-    const [pre,big]=tipoPartes();const t=((pre?pre+' ':'')+big).toUpperCase();const z=fit(t,"700 #px Cinzel",W-120,st?92:80,40);x.font=`700 ${z}px Cinzel`;x.textAlign='center';x.fillStyle=P.onA;x.fillText(t,W/2,((st?150:130)-z)/2+4);x.restore();
-    let y=by+(st?200:175);if(v.preg){txt(v.preg,W/2,y,`${fit(v.preg,"#px 'Great Vibes'",W-160,st?100:86,46)}px 'Great Vibes'`,G,'center');y+=st?120:100}
-    if(v.tema){x.font="700 40px Inter";for(const l of flyWrap(x,v.tema.toUpperCase(),W-180).slice(0,2)){txt(l,W/2,y,"700 40px Inter",P.ink,'center');y+=50}}
-    if(v.ref){txt(v.ref,W/2,y+4,"italic 400 32px Literata",P.soft,'center');y+=50}
-    const yb=H-(st?260:190);txt(quando()||'DATA · HORA',W/2,yb,"700 34px Inter",G,'center');txt([(v.local||''),v.end].filter(Boolean).join(' · '),W/2,yb+50,"500 28px Inter",P.ink,'center');if(v.cont)txt(v.cont,W/2,yb+94,"500 26px Inter",P.soft,'center');marca(H-(st?60:36));
+  else if(m==='impacto'){
+    // tipografia forte, fumaça e uma chama de luz na lateral, selo circular com o tema
+    x.fillStyle=P.bg;x.fillRect(0,0,W,H);tex(.2);
+    for(const [cx,cy,r,a] of [[W*.7,H*.2,W*.5,.07],[W*.3,H*.55,W*.6,.05],[W*.85,H*.75,W*.45,.06]]){const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,rgba(P.ink,a));g.addColorStop(1,rgba(P.ink,0));x.fillStyle=g;x.fillRect(0,0,W,H)}
+    x.save();x.translate(0,H*.5);x.scale(1,2.6);const gf=x.createRadialGradient(-W*.05,0,0,-W*.05,0,W*.55);gf.addColorStop(0,`rgba(${P.a},.95)`);gf.addColorStop(.35,`rgba(${P.a},.55)`);gf.addColorStop(1,`rgba(${P.a},0)`);x.fillStyle=gf;x.fillRect(-W,-H,W*2,H*2);x.restore();
+    if(foto&&FY.foto){x.save();x.globalAlpha=.28;flyFoto(x,foto,0,0,W,H,{t:.2,b:.4,l:.2,r:.2},.5,.2);x.restore()}
+    const [pre,big]=tipoPartes();const BIG=big.toUpperCase();let y=st?190:80;
+    const d1=[flyDataTxt(v.data,{day:'numeric',month:'long'}),hr()].filter(Boolean).join(' · ').toUpperCase()||'DATA · HORA';
+    {const w=sp(d1,0,-999,"500 32px Inter",P.ink,'left',.14)+80;x.strokeStyle=rgba(P.ink,.85);x.lineWidth=3;x.beginPath();x.roundRect(W/2-w/2,y,w,76,38);x.stroke();sp(d1,W/2,y+21,"500 32px Inter",P.ink,'center',.14)}
+    const ls=BIG.length>7?[BIG.slice(0,Math.ceil(BIG.length/2)),BIG.slice(Math.ceil(BIG.length/2))]:[BIG];let zz=st?360:300;for(const l of ls)zz=Math.min(zz,fit(l,"400 #px Anton",W-170,st?360:300,110));
+    {const bh=(st?84:70)+zz*ls.length+(v.preg?(st?110:80)+40:0),top=y+76,bot=H-(st?270:190);y=top+Math.max(20,(bot-top-bh)/2)}
+    sp((pre||'Culto de').toUpperCase().trim(),W/2,y,"700 46px Inter",G,'center',.16);y+=st?84:70;
+    for(const l of ls){txt(l,W/2,y,`400 ${zz}px Anton`,P.ink,'center');y+=zz*1.0}
+    {x.font=`400 ${zz}px Anton`;const wl=x.measureText(ls[ls.length-1]).width;const r=st?100:88,cx=Math.min(W-r-50,W/2+wl/2-10),cy=y-zz*.12;x.fillStyle=rgba(P.bg,.55);x.beginPath();x.arc(cx,cy,r+30,0,7);x.fill();x.save();x.translate(cx,cy);x.rotate(-.35);ring(((v.tema||'Palavra de Deus').toUpperCase()+' • ').repeat(1),0,0,r,"700 22px Inter",G);x.restore();cruz(cx,cy,34)}
+    y+=st?110:80;if(v.preg){sp(('com '+v.preg).toUpperCase(),W/2,y,"600 30px Inter",P.soft,'center',.14);y+=60}
+    const yb=H-(st?250:170);sp((v.local||'').toUpperCase(),W/2,yb,"600 32px Inter",P.ink,'center',.14);if(v.end)sp(v.end.toUpperCase(),W/2,yb+48,"500 26px Inter",P.soft,'center',.12);
+    marca(H-(st?70:40));
   }
-  else{ // modelos só de texto: clássico, luz, dourado
-    if(m==='classico'){tex(.32);vin();x.strokeStyle=G;x.lineWidth=3;x.strokeRect(40,40,W-80,H-80);x.lineWidth=1.2;x.strokeRect(56,56,W-112,H-112)}
-    else if(m==='luz'){tex(.12);const g=x.createRadialGradient(W/2,-80,10,W/2,-80,H*.75);g.addColorStop(0,`rgba(${P.a},.55)`);g.addColorStop(.35,`rgba(${P.a},.18)`);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
-      x.save();x.globalAlpha=.10;x.fillStyle=P.a1;for(let k=-6;k<=6;k++){x.beginPath();x.moveTo(W/2,-80);x.lineTo(W/2+k*170-40,H);x.lineTo(W/2+k*170+40,H);x.closePath();x.fill()}x.restore();vin()}
-    else{tex(.18);vin();const g0=()=>{const g=x.createLinearGradient(-200,0,200,0);g.addColorStop(0,P.a3);g.addColorStop(.5,P.a1);g.addColorStop(1,P.a3);return g};
-      for(const [tx,ty,r] of [[W,0,Math.PI/4],[0,H,Math.PI/4+Math.PI]]){x.save();x.translate(tx,ty);x.rotate(r);x.fillStyle=g0();x.fillRect(-150,-10,300,90);x.fillStyle=`rgba(${P.a},.55)`;x.fillRect(-220,105,440,6);x.fillRect(-260,130,520,3);x.restore()}}
-    const L=[];const add=(font,fill,t,max,lh,gap,maxL)=>{if(!t)return;x.font=font;let ls=flyWrap(x,t,max);if(maxL&&ls.length>maxL)ls=ls.slice(0,maxL);L.push({font,fill,ls,lh,gap})};
-    let ts=st?112:100;const tema=(v.tema||'Tema da mensagem').toUpperCase();while(ts>54){x.font=`700 ${ts}px Cinzel`;if(flyWrap(x,tema,W-180).length<=3)break;ts-=4}
-    add(`${st?92:80}px 'Great Vibes'`,G,v.tipo||'Culto de Celebração',W-160,1.15,10);add(`700 ${ts}px Cinzel`,'grad',tema,W-180,1.08,16,3);add("italic 400 36px Literata",P.soft,v.ref,W-200,1.3,30);L.push({div:1,gap:34});
-    if(v.preg){add("500 26px Inter",P.mute,'PALAVRA COM',W,1.2,6);add("500 52px Cinzel",P.ink,v.preg,W-160,1.15,34)}
-    add("600 38px Inter",G,quando()||'DATA · HORA',W-140,1.25,18);add("500 44px Cinzel",P.ink,v.local,W-160,1.15,8);add("400 30px Inter",P.soft,v.end,W-160,1.25,0);
-    let tot=0;for(const b of L)tot+=(b.div?2:b.ls.length*fs(b.font)*b.lh)+b.gap;const cl=m==='classico';const a0=cl?110:150,a1=H-(v.cont?190:150);let y=a0+Math.max(0,(a1-a0-tot)/2);x.textAlign='center';
-    for(const b of L){if(b.div){x.strokeStyle=G;x.lineWidth=2;x.beginPath();x.moveTo(W/2-150,y);x.lineTo(W/2-22,y);x.moveTo(W/2+22,y);x.lineTo(W/2+150,y);x.stroke();x.save();x.translate(W/2,y);x.rotate(Math.PI/4);x.fillStyle=G;x.fillRect(-8,-8,16,16);x.restore();y+=2+b.gap;continue}
-      for(const l of b.ls){txt(l,W/2,y,b.font,b.fill,'center');y+=fs(b.font)*b.lh}y+=b.gap}
-    if(v.cont)txt(v.cont,W/2,H-(cl?150:130),"500 30px Inter",G,'center');marca(H-(cl?100:70));
+  else if(m==='domingo'){
+    // letras gigantes empilhadas sobre foto escurecida, com arcos finos nos cantos
+    flyFoto(x,foto,0,Math.round(H*.18),W,Math.round(H*.82),{t:.45},.5,.3);x.fillStyle=`rgba(${P.ov},.62)`;x.fillRect(0,0,W,H);tex(.12);
+    x.save();x.globalAlpha=.55;x.strokeStyle=G;x.lineWidth=1.6;for(let r=140;r<520;r+=22){x.beginPath();x.arc(W+30,-30,r,0,7);x.stroke()}for(let r=120;r<420;r+=22){x.beginPath();x.arc(-40,H+40,r,0,7);x.stroke()}x.restore();
+    const [pre,big]=tipoPartes();const BIG=big.toUpperCase();let y=st?190:90;sp((pre||'Culto de').toUpperCase().trim(),88,y,"700 44px Inter",G,'left',.14);y+=st?80:66;
+    const n=BIG.length,k=n>=7?3:n>=4?2:1,parts=[];let s0=0;for(let i=0;i<k;i++){const len=Math.round((n-s0)/(k-i));parts.push(BIG.slice(s0,s0+len));s0+=len}
+    const maxZ=st?(k>2?330:400):(k>2?250:320);
+    parts.forEach((p,i)=>{const z=fit(p,"400 #px Anton",W-180,maxZ,90);x.font=`400 ${z}px Anton`;x.textAlign='left';
+      if(i===1&&k>1){x.lineWidth=5;x.strokeStyle=gg(y,y+z);x.strokeText(p,88,y)}else{x.fillStyle=gg(y,y+z);x.fillText(p,88,y)}y+=z*.98});
+    y+=st?60:34;if(v.preg){txt(v.preg,88,y,`${fit(v.preg,"#px 'Great Vibes'",W-180,st?96:78,40)}px 'Great Vibes'`,P.ink);y+=st?110:88}
+    {const q=[flyDataTxt(v.data,{weekday:'long',day:'numeric',month:'numeric'}),hr()?'ÀS '+hr():''].filter(Boolean).join(' · ').toUpperCase()||'DATA · HORA';const w=Math.min(W-160,sp(q,0,-999,"600 32px Inter",P.ink,'left',.12)+70);const yb=Math.max(y,H-(st?420:300));
+      x.strokeStyle=G;x.lineWidth=3;x.strokeRect(W/2-w/2,yb,w,74);sp(q,W/2,yb+21,"600 32px Inter",P.ink,'center',.12);
+      sp((v.local||'').toUpperCase(),W/2,yb+112,"600 28px Inter",P.ink,'center',.14);if(v.end)sp(v.end.toUpperCase(),W/2,yb+154,"500 24px Inter",P.soft,'center',.12)}
+    marca(H-(st?70:36));
+  }
+  else if(m==='circulo'){
+    // pregador ao centro com texto circular, nome à direita e faixa de cor embaixo
+    tex(.14);{const g=x.createRadialGradient(W/2,H*.38,40,W/2,H*.4,W*.75);g.addColorStop(0,`rgba(${P.a},.25)`);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H)}
+    const [pre,big]=tipoPartes();const cy=st?760:560,R=st?400:350;
+    x.save();x.globalAlpha=.6;ring(((pre||'Culto de')+' '+big).toUpperCase()+' • ',W/2,cy,R,"600 26px Inter",G,true);x.restore();
+    flyFoto(x,foto,Math.round(W*.12),st?300:150,Math.round(W*.76),Math.round(H*(st?.55:.6)),{l:.28,r:.28,b:.35,t:.12},.5,.12);
+    sp((v.local||'').toUpperCase(),W/2,st?130:56,"600 26px Inter",P.ink,'center',.2);
+    if(v.preg){const yp=st?560:330;txt('Com',W-80,yp,"italic 400 34px Literata",P.ink,'right');x.font="600 40px Inter";flyWrap(x,v.preg,W*.3).slice(0,2).forEach((l,i)=>{x.save();x.shadowColor='rgba(0,0,0,.8)';x.shadowBlur=12;txt(l,W-80,yp+44+i*46,"600 40px Inter",P.ink,'right');x.restore()})}
+    const bt=Math.round(H*(st?.74:.72));{const g=x.createLinearGradient(0,bt-260,0,bt);g.addColorStop(0,`rgba(${P.ov},0)`);g.addColorStop(1,`rgba(${P.ov},.9)`);x.fillStyle=g;x.fillRect(0,bt-260,W,260)}
+    {const g=x.createLinearGradient(0,bt,W,H);g.addColorStop(0,P.a3);g.addColorStop(1,P.a2);x.fillStyle=g;x.fillRect(0,bt,W,H-bt)}
+    const Bt=big.charAt(0).toUpperCase()+big.slice(1).toLowerCase();const z=fit(Bt,"600 #px Inter",W-140,st?250:220,90);
+    txt((pre||'Culto de').trim(),W/2-x.measureText(Bt).width/2+10,bt-z*.78-(st?120:104),`${st?100:88}px 'Great Vibes'`,G);
+    x.save();x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=24;txt(Bt,W/2,bt-z*.78,`600 ${z}px Inter`,P.ink,'center');x.restore();
+    const q=[flyDataTxt(v.data,{day:'numeric',month:'long'}),hr()?'ÀS '+hr():''].filter(Boolean).join(' · ').toUpperCase()||'DATA · HORA';
+    {const yb=bt+z*.32+(st?40:24);const w=sp(q,0,-999,"600 30px Inter",P.onA,'left',.14)+70;x.strokeStyle=P.onA;x.lineWidth=3;x.beginPath();x.roundRect(W/2-w/2,yb,w,66,33);x.stroke();sp(q,W/2,yb+18,"600 30px Inter",P.onA,'center',.14);
+      if(v.end)sp(v.end.toUpperCase(),W/2,yb+(st?120:96),"500 24px Inter",P.onA,'center',.12)}
+    marca(H-(st?50:28),P.onA);
+  }
+  else if(m==='painel'){
+    // foto em cima com placas de cor inclinadas, selo do horário e painel de cor embaixo
+    x.fillStyle=P.card;x.fillRect(0,0,W,H);tex(.12);
+    x.save();x.globalAlpha=.9;x.fillStyle=P.a3;x.beginPath();x.moveTo(W*.72,0);x.lineTo(W,0);x.lineTo(W,H*.6);x.lineTo(W*.86,H*.6);x.closePath();x.fill();x.globalAlpha=.55;x.fillStyle=P.a2;x.beginPath();x.moveTo(W*.8,0);x.lineTo(W*.9,0);x.lineTo(W*.74,H*.6);x.lineTo(W*.64,H*.6);x.closePath();x.fill();x.restore();
+    {const g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,`rgba(${P.ov},.7)`);g.addColorStop(.5,`rgba(${P.ov},0)`);x.fillStyle=g;x.fillRect(0,0,W,H*.6)}
+    const fh=Math.round(H*(st?.62:.6));flyFoto(x,foto,Math.round(W*.06),0,Math.round(W*.82),fh,{l:.18,r:.22,b:.2},.5,.12);
+    {const cx=W-(st?190:170),cy=st?330:180,r=st?112:100;x.fillStyle=rgba(P.bg,.35);x.beginPath();x.arc(cx,cy,r+26,0,7);x.fill();ring('VOCÊ É NOSSO CONVIDADO • ',cx,cy,r,"600 20px Inter",P.ink);const hz=fit(hr()||'19H',"700 #px Inter",r*1.3,58,28);txt(hr()||'19H',cx,cy-hz*.6,`italic 700 ${hz}px Inter`,P.ink,'center')}
+    if(v.preg){x.save();x.shadowColor='rgba(0,0,0,.9)';x.shadowBlur=16;txt(v.preg,70,fh-(st?190:150),`${fit(v.preg,"#px 'Great Vibes'",W*.55,st?92:78,40)}px 'Great Vibes'`,P.ink);x.restore()}
+    const y0=Math.round(H*(st?.6:.57));x.beginPath();x.moveTo(0,y0+70);x.lineTo(W,y0-10);x.lineTo(W,H);x.lineTo(0,H);x.closePath();{const g=x.createLinearGradient(0,y0,W,H);g.addColorStop(0,P.a3);g.addColorStop(1,P.a2);x.fillStyle=g}x.fill();
+    const [pre,big]=tipoPartes();const BIG=big.toUpperCase();let y=y0+(st?150:92);txt((pre||'Culto de').toUpperCase().trim(),W/2,y,"800 44px Inter",P.onA,'center');y+=st?78:62;
+    const zb=fit(BIG,"400 #px Anton",W-140,st?330:200,90);x.font=`400 ${zb}px Anton`;const h1=BIG.slice(0,Math.ceil(BIG.length/2)),h2=BIG.slice(Math.ceil(BIG.length/2));const w1=x.measureText(h1).width,w2=x.measureText(h2).width;const x0=W/2-(w1+w2)/2;
+    x.save();x.globalAlpha=.55;txt(h1,x0,y,`400 ${zb}px Anton`,P.onA);x.restore();txt(h2,x0+w1,y,`400 ${zb}px Anton`,P.onA);y+=zb*1.18+(st?40:8);
+    const dt=flyDataTxt(v.data,{weekday:'long',day:'numeric',month:'long'}).toUpperCase();if(dt){sp(dt,W/2,y,"700 30px Inter",P.onA,'center',.12);y+=st?54:46}
+    sp((v.local||'').toUpperCase(),W/2,y,"600 28px Inter",P.onA,'center',.2);if(v.end)sp(v.end.toUpperCase(),W/2,y+44,"500 24px Inter",P.onA,'center',.14);
+    marca(H-(st?50:28),P.onA);
+  }
+  else if(m==='semana'){
+    // agenda semanal: cartão de cor com AGENDA na vertical e a programação da igreja ao lado
+    tex(.16);const cx0=44,cy0=44,cw=Math.round(W*.34),ch=H-88;{const g=x.createLinearGradient(0,cy0,0,cy0+ch);g.addColorStop(0,P.a2);g.addColorStop(1,P.a3);x.fillStyle=g;x.beginPath();x.roundRect(cx0,cy0,cw,ch,40);x.fill()}
+    {const t='AGENDA';const z=Math.min(cw*.98,fit(t,"400 #px Anton",ch-110,520,150));x.save();x.translate(cx0+cw*.46,cy0+ch/2);x.rotate(-Math.PI/2);x.font=`400 ${z}px Anton`;x.textAlign='center';x.textBaseline='middle';x.fillStyle=P.onA;x.fillText(t,0,0);x.restore();x.textBaseline='top';
+      x.save();x.translate(cx0+cw*.86,cy0+ch*.62);x.rotate(-Math.PI/2);x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=14;txt('semanal',0,0,`${st?150:130}px 'Great Vibes'`,P.ink,'center');x.restore()}
+    x.save();x.globalAlpha=.18;x.translate(W-34,0);x.rotate(Math.PI/2);sp('AGENDA  AGENDA  AGENDA  AGENDA  AGENDA',20,0,"400 56px Anton",G,'left',.08);x.restore();
+    const lx=cx0+cw+44;let y=st?120:70;const lw=W-lx-90;
+    if(v.sig){const z=fit(v.sig.toUpperCase(),"700 #px Inter",lw,34,20);txt(v.sig.toUpperCase(),lx,y,`700 ${z}px Inter`,G);y+=z+30}
+    const rows=v.sem.map((r,i)=>({...r,i})).filter(r=>r.n);const nR=Math.max(rows.length,1);const top=y,bot=H-(st?190:120);const rh=Math.min(st?240:150,(bot-top)/nR);y=top+Math.max(0,(bot-top-rh*nR)/2);
+    if(!rows.length)txt('Preencha a programação',lx,y+10,"500 32px Inter",P.mute);
+    for(const r of rows){const bw=Math.min(190,lw*.4),bh=rh-22;x.fillStyle=G;x.beginPath();x.roundRect(lx,y,bw,bh,16);x.fill();const dz=Math.min(40,bh*.36);
+      txt(FY_DIAS[r.i]+':',lx+bw/2,y+bh*.14,`800 ${dz}px Inter`,P.onA,'center');if(r.h)txt(r.h.replace(':','h'),lx+bw/2,y+bh*.14+dz*1.1,`600 ${dz*.78}px Inter`,P.onA,'center');
+      const nx=lx+bw+24,nw=W-nx-80;let nz=Math.min(38,bh*.34);x.font=`600 ${nz}px Inter`;let ls=flyWrap(x,r.n,nw);if(ls.length>2){nz*=.82;x.font=`600 ${nz}px Inter`;ls=flyWrap(x,r.n,nw).slice(0,2)}
+      const ty=y+bh/2-ls.length*nz*1.15/2;ls.forEach((l,k)=>txt(l,nx,ty+k*nz*1.15,`600 ${nz}px Inter`,P.ink));y+=rh}
+    for(const [sx,sy] of [[W-120,st?90:60],[lx+lw-10,H-(st?150:100)]])estrela(sx,sy,26);
+    const rod=[v.end,v.cont].filter(Boolean).join(' · ');if(rod)txt(rod,lx,H-(st?150:96),`500 ${fit(rod,"500 #px Inter",lw-60,28,18)}px Inter`,P.soft);marca(H-(st?60:36));
+  }
+  else if(m==='vertical'){
+    // colunas de luz, palavra gigante na vertical, pregador ao centro e nome do culto embaixo
+    {const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,P.card);g.addColorStop(1,P.bg);x.fillStyle=g;x.fillRect(0,0,W,H)}
+    x.save();for(const [bx,bw,a] of [[60,90,.10],[210,60,.16],[330,140,.08],[560,70,.14],[700,120,.10],[880,80,.16],[990,50,.08]]){const g=x.createLinearGradient(bx,0,bx+bw,0);g.addColorStop(0,`rgba(${P.a},0)`);g.addColorStop(.5,`rgba(${P.a},${a})`);g.addColorStop(1,`rgba(${P.a},0)`);x.fillStyle=g;x.fillRect(bx,0,bw,H)}x.restore();tex(.1);
+    const [pre,big]=tipoPartes();const BIG=big.toUpperCase();
+    {const z=Math.min(W*.42,fit(BIG,"400 #px Anton",H*.92,700,200));x.save();x.translate(W-z*.12,st?120:60);x.rotate(Math.PI/2);x.globalAlpha=.22;x.font=`400 ${z}px Anton`;x.textAlign='left';x.fillStyle=P.a1;x.fillText(BIG,0,0);x.restore()}
+    flyFoto(x,foto,Math.round(W*.14),st?260:150,Math.round(W*.72),Math.round(H*(st?.58:.62)),{l:.25,r:.25,b:.32,t:.12},.5,.12);
+    const q=[flyDataTxt(v.data,{weekday:'long',day:'numeric',month:'numeric'}),hr()?'ÀS '+hr():''].filter(Boolean).join(' · ').toUpperCase()||'DATA · HORA';sp(q,W/2,st?130:66,"600 36px Inter",P.ink,'center',.16);
+    if(v.preg){const yp=Math.round(H*(st?.33:.36));sp('COM',80,yp,"600 24px Inter",P.ink,'left',.2);x.font="700 30px Inter";const ls=flyWrap(x,v.preg.toUpperCase(),W*.26).slice(0,3);ls.forEach((l,i)=>sp(l,80,yp+38+i*38,"700 26px Inter",P.ink,'left',.14));x.fillStyle=rgba(P.ink,.7);x.fillRect(80,yp+52+ls.length*38,170,2)}
+    const yb=Math.round(H*(st?.73:.7));const tag=(pre||'Culto de').toUpperCase().trim();x.font="800 38px Inter";const tw=x.measureText(tag).width+40;x.fillStyle=G;x.beginPath();x.roundRect(W/2-tw/2-60,yb,tw,62,10);x.fill();txt(tag,W/2-60,yb+11,"800 38px Inter",P.onA,'center');
+    const bw=big.toLowerCase();const z=fit(bw,"700 #px Literata",W-120,st?280:240,100);x.save();x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=30;txt(bw,W/2,yb+42,`700 ${z}px Literata`,P.ink,'center');x.restore();
+    const lo=[(v.local||''),v.end].filter(Boolean).join(' · ');if(lo)sp(lo.toUpperCase(),W/2,yb+42+z*1.12,`600 ${fit(lo.toUpperCase(),"600 #px Inter",W-200,26,16)}px Inter`,P.soft,'center',.14);
+    marca(H-(st?60:34));
   }
   store.set('fly2',{...v0,f:FY.f,m:FY.m,c:FY.c})}
+let fyRaf=0;const flyLogo=()=>{if(!fyRaf)fyRaf=requestAnimationFrame(()=>{fyRaf=0;flyDraw()})};
 async function flyBlob(){flyDraw();return await new Promise(r=>$('#fy-c').toBlob(r,'image/jpeg',.93))}
-function flyNome(){const v=flyVals();return 'flyer-'+((FY.m==='agenda'?'agenda':(v.tema||v.tipo||'evento')).toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'evento')+'.jpg'}
-function flyPode(){if(livreAssin()||FY.m===FY_LIVRE)return true;pedeAssinatura('Modelo para assinantes','O modelo Culto é livre para todos, em qualquer cor. Os outros 7 modelos são exclusivos para assinantes.');return false}
-$('#b-fly').addEventListener('click',e=>{const f=e.target.closest('[data-fyf]');if(f){FY.f=f.dataset.fyf;flyBtns();flyDraw();return}const cc=e.target.closest('[data-fyc]');if(cc){FY.c=cc.dataset.fyc;flyBtns();flyDraw();return}const m=e.target.closest('[data-fym]');if(m){FY.m=m.dataset.fym;flyBtns();flyDraw()}});
+function flyNome(){const v=flyVals();return 'flyer-'+((FY.m==='agenda'||FY.m==='semana'?FY.m:(v.tema||v.tipo||'evento')).toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'evento')+'.jpg'}
+function flyPode(){if(livreAssin()||FY.m===FY_LIVRE)return true;pedeAssinatura('Modelo para assinantes','O modelo Culto é livre para todos, em qualquer cor. Os outros 9 modelos são exclusivos para assinantes.');return false}
+$('#b-fly').addEventListener('click',e=>{const f=e.target.closest('[data-fyf]');if(f){FY.f=f.dataset.fyf;flyBtns();flyDraw();return}const cc=e.target.closest('[data-fyc]');if(cc){FY.c=cc.dataset.fyc;flyBtns();flyDraw();return}const m=e.target.closest('[data-fym]');if(m){if(FY.m!==m.dataset.fym){FY.pdx=FY.pdy=0;FY.pz=1}FY.m=m.dataset.fym;flyBtns();flyDraw()}});
+// arrastar a foto na prévia e ampliar pelo controle de zoom
+{const c=$('#fy-c');let d=null;c.addEventListener('pointerdown',e=>{if(!FY_FOTO.includes(FY.m))return;d={x:e.clientX,y:e.clientY,k:c.width/c.getBoundingClientRect().width};c.setPointerCapture(e.pointerId);e.preventDefault()});
+  c.addEventListener('pointermove',e=>{if(!d)return;FY.pdx+=(e.clientX-d.x)*d.k;FY.pdy+=(e.clientY-d.y)*d.k;d.x=e.clientX;d.y=e.clientY;flyLogo()});
+  const fim=()=>{d=null};c.addEventListener('pointerup',fim);c.addEventListener('pointercancel',fim);
+  $('#fy-zoom').addEventListener('input',e=>{FY.pz=e.target.value/100;flyLogo()});$('#fy-centro').onclick=()=>{FY.pdx=FY.pdy=0;FY.pz=1;$('#fy-zoom').value=100;flyDraw()}}
 $('#fy-form').addEventListener('input',()=>flyDraw());$('#fy-form').onsubmit=e=>e.preventDefault();
-$('#fy-foto').onchange=e=>{const fi=e.target.files[0];if(!fi)return;const u=URL.createObjectURL(fi);const im=new Image();im.onload=()=>{FY.foto=im;flyDraw()};im.src=u};
+$('#fy-foto').onchange=e=>{const fi=e.target.files[0];if(!fi)return;const u=URL.createObjectURL(fi);const im=new Image();im.onload=()=>{FY.foto=im;FY.pdx=FY.pdy=0;FY.pz=1;$('#fy-zoom').value=100;flyDraw()};im.src=u};
 $('#fy-baixar').onclick=async()=>{if(!flyPode())return;const b=await flyBlob();const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=flyNome();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Imagem salva')};
 $('#fy-share').onclick=async()=>{if(!flyPode())return;const b=await flyBlob();const fi=new File([b],flyNome(),{type:'image/jpeg'});try{if(navigator.canShare&&navigator.canShare({files:[fi]})){await navigator.share({files:[fi]});return}}catch(x){if(x&&x.name==='AbortError')return}$('#fy-baixar').click()};
 // ================= ESTUDOS BÍBLICOS =================
