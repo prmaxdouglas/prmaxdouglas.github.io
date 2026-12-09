@@ -1228,13 +1228,16 @@ $('#g-cancel').onclick=()=>modoPreg(null);
 $('#f-preg').onsubmit=async e=>{e.preventDefault();const m=t=>{$('#g-msg').textContent=t;toast(t)};
   if(!autor){m('Saia e entre de novo com o e-mail do autor para salvar.');return}
   if(!$('#g-nome').value.trim()){m('Preencha o nome do pregador.');$('#g-nome').focus();return}
-  m('Salvando…');
-  const row={};G.forEach((k,i)=>row[GC[i]]=$('#g-'+k).value.trim()||null);row.ordem=+$('#g-ord').value||100;row.publicado=$('#g-pub').checked;
-  const velho=editPreg?P.find(x=>x.id===editPreg):null;$('#g-enviar').disabled=true;
-  try{const ff=$('#g-foto').files[0],fc=$('#g-capa').files[0];
-    if(ff){m('Enviando a foto…');row.foto=await subirImg(ff,'pregadores',row.nome+'-foto',700)}
-    if(fc){m('Enviando a imagem de capa…');row.capa=await subirImg(fc,'pregadores',row.nome+'-capa',1400)}
-    const r=velho?await sb.from('pregadores').update(row).eq('id',velho.id):await sb.from('pregadores').insert(row);if(r.error)throw r.error;
+  m('Salvando…');const T=(pr,o)=>Promise.race([pr,new Promise((_,rj)=>setTimeout(()=>rj(new Error('sem resposta '+o+'. Feche o app por completo, abra de novo e tente outra vez.')),45000))]);
+  $('#g-enviar').disabled=true;
+  try{const row={};G.forEach((k,i)=>row[GC[i]]=$('#g-'+k).value.trim()||null);row.ordem=+$('#g-ord').value||100;row.publicado=$('#g-pub').checked;
+    const velho=editPreg?P.find(x=>x.id===editPreg):null;
+    m('Conferindo seu acesso…');await T(sb.auth.getSession(),'do login');
+    const ff=$('#g-foto').files[0],fc=$('#g-capa').files[0];
+    if(ff){m('Enviando a foto…');row.foto=await T(subirImg(ff,'pregadores',row.nome+'-foto',700),'ao enviar a foto')}
+    if(fc){m('Enviando a imagem de capa…');row.capa=await T(subirImg(fc,'pregadores',row.nome+'-capa',1400),'ao enviar a capa')}
+    m('Gravando os dados…');
+    const r=await T(velho?sb.from('pregadores').update(row).eq('id',velho.id):sb.from('pregadores').insert(row),'ao gravar');if(r.error)throw r.error;
     if(velho){if(ff)apagarImg(velho.foto);if(fc)apagarImg(velho.capa)}
     $('#g-enviar').disabled=false;modoPreg(null);m('Salvo com sucesso!');toast('Pregador salvo');await carregarPregadores();
   }catch(err){$('#g-enviar').disabled=false;m('Erro: '+(err.message||err))}};
