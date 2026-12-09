@@ -1,6 +1,6 @@
 // Service worker simples: guarda a "casca" do app para abrir rápido.
 // O conteúdo dos esboços NÃO fica guardado (só assinantes, sempre online).
-const CACHE = "cc-v30";
+const CACHE = "cc-v31";
 const CASCA = ["./", "index.html", "privacidade.html", "config.js", "manifest.webmanifest", "textura.jpg", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CASCA)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
