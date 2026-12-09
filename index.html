@@ -739,8 +739,11 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
   <section id="v-meus" class="page" hidden>
     <button class="vback" data-go="home">← Início</button>
     <h2 class="gt">Escreva seu esboço</h2>
-    <p class="lead">Escreva os seus esboços. Enquanto você escreve, o app mostra os esboços do Pr. Max ligados ao seu tema ou texto bíblico: é só tocar para abrir.</p>
-    <button class="cta" id="me-novo" style="margin:0 0 6px">+ Novo esboço</button>
+    <p class="lead">Escreva os seus esboços ou importe um pronto (Word, PDF, Pages ou texto). Enquanto você escreve, o app mostra os esboços do Pr. Max ligados ao seu tema ou texto bíblico: é só tocar para abrir.</p>
+    <div id="me-acoes"><button class="cta" id="me-novo" style="margin:0 0 6px">+ Novo esboço</button>
+    <button class="ghost" id="me-imp" type="button" style="margin:0 0 6px;width:100%">⤓ Importar esboço (Word, PDF, Pages ou texto)</button>
+    <input type="file" id="me-arq" accept=".docx,.pdf,.pages,.txt,.rtf,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden>
+    <p class="note" id="me-impmsg" role="status"></p></div>
     <form id="f-me" class="form" hidden>
       <label for="me-titulo">Título *</label><input id="me-titulo" maxlength="140" placeholder="Ex.: A fé que vence o mundo">
       <label for="me-tema">Tema</label><input id="me-tema" maxlength="120" placeholder="Ex.: Fé, família, avivamento…">
@@ -2026,15 +2029,15 @@ async function carregarMeus(){
   ME=r.error?ME_LOCAL():(r.data||[]);renderMeus()}
 function renderMeus(){
   const L=$('#me-list');if(!L)return;
-  if(!email){L.innerHTML='<p class="empty">Entre na sua conta para escrever os seus esboços.</p>';$('#me-novo').hidden=true;return}
-  if(!livreAssin()){L.innerHTML='<p class="empty">Escrever os seus próprios esboços é um recurso para assinantes.</p>'+(!C.MODO_LOJA?planosHTML():'');$('#me-novo').hidden=true;return}
-  $('#me-novo').hidden=!$('#f-me').hidden;
+  if(!email){L.innerHTML='<p class="empty">Entre na sua conta para escrever os seus esboços.</p>';$('#me-acoes').hidden=true;return}
+  if(!livreAssin()){L.innerHTML='<p class="empty">Escrever os seus próprios esboços é um recurso para assinantes.</p>'+(!C.MODO_LOJA?planosHTML():'');$('#me-acoes').hidden=true;return}
+  $('#me-acoes').hidden=!$('#f-me').hidden;$('#me-novo').hidden=false;
   L.innerHTML=ME.length?ME.map(m=>`<button class="artc" data-me="${m.id}"><span class="im">✍️</span><span><b>${esc(m.titulo||'Sem título')}</b><span class="m">${[m.tema,m.texto].filter(Boolean).map(esc).join(' · ')||'Rascunho'} · ${dataBR((m.atualizado||'').slice(0,10))}</span></span></button>`).join('')
     :'<p class="empty">Você ainda não escreveu nenhum esboço. Toque em “+ Novo esboço”.</p>'}
 function abrirFormMe(m){
   meEdit=m?m.id:null;const v=(k)=>m?(m[k]||''):'';
   for(const k of['titulo','tema','texto','introducao','corpo','conclusao'])$('#me-'+k).value=v(k);
-  $('#me-apagar').hidden=!m;$('#me-ver').hidden=!m;$('#me-msg').textContent='';$('#f-me').hidden=false;$('#me-novo').hidden=true;$('#me-list').hidden=true;
+  $('#me-apagar').hidden=!m;$('#me-ver').hidden=!m;$('#me-msg').textContent='';$('#f-me').hidden=false;$('#me-acoes').hidden=true;$('#me-list').hidden=true;
   dicasMe();$('#f-me').scrollIntoView({block:'start'})}
 function fecharFormMe(){$('#f-me').hidden=true;$('#me-list').hidden=false;meEdit=null;renderMeus()}
 function lerFormMe(){const o={};for(const k of['titulo','tema','texto','introducao','corpo','conclusao'])o[k]=$('#me-'+k).value.trim()||null;o.titulo=o.titulo||'';return o}
@@ -2074,6 +2077,40 @@ function abrirMeu(m){
   $('#reader').style.setProperty('--z',z);$('#reader').classList.add('on');$('#reader').scrollTop=0;document.body.style.overflow='hidden'}
 function mostrarMeus(){show('meus');$('#f-me').hidden=true;$('#me-list').hidden=false;carregarMeus()}
 $('#me-novo').onclick=()=>abrirFormMe(null);
+// ---- Importar esboço de Word (.docx), PDF, Pages ou texto ----
+const carregaJS=(u,g)=>window[g]?Promise.resolve(window[g]):new Promise((ok,er)=>{const sc=document.createElement('script');sc.src=u;sc.onload=()=>ok(window[g]);sc.onerror=()=>er(new Error('sem internet para abrir o arquivo'));document.head.appendChild(sc)});
+async function pdfTexto(buf){const lib=await carregaJS('https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js','pdfjsLib');
+  lib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+  const doc=await lib.getDocument({data:buf}).promise;let out=[];
+  for(let i=1;i<=doc.numPages;i++){const c=await (await doc.getPage(i)).getTextContent();let lin='',y=null;
+    for(const it of c.items){const yy=Math.round(it.transform[5]);if(y!==null&&Math.abs(yy-y)>2){out.push(lin);lin=''}lin+=it.str;y=yy;if(it.hasEOL){out.push(lin);lin='';y=null}}
+    if(lin)out.push(lin);out.push('')}
+  return out.join('\n')}
+async function lerArquivoEsboco(f){const n=f.name.toLowerCase(),buf=await f.arrayBuffer();
+  if(n.endsWith('.docx')){const m=await carregaJS('https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js','mammoth');return (await m.extractRawText({arrayBuffer:buf})).value}
+  if(n.endsWith('.pdf'))return pdfTexto(buf);
+  if(n.endsWith('.pages')){const Z=await carregaJS('https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js','JSZip');const z=await Z.loadAsync(buf);
+    const pv=Object.keys(z.files).find(k=>/preview\.pdf$/i.test(k));if(pv)return pdfTexto(await z.file(pv).async('arraybuffer'));
+    throw new Error('este arquivo do Pages não traz o texto. No Pages, toque em ••• › Exportar › PDF (ou Word) e importe o arquivo exportado.')}
+  if(n.endsWith('.rtf'))return new TextDecoder().decode(buf).replace(/\\par[d]?/g,'\n').replace(/\{\\\*[^}]*\}|\\[a-z]+-?\d* ?|[{}]/gi,'');
+  if(n.endsWith('.doc'))throw new Error('o formato .doc antigo não abre. No Word, salve como .docx ou PDF.');
+  return new TextDecoder().decode(buf)}
+function separarEsboco(txt){const L=txt.replace(/\r/g,'').split('\n').map(l=>l.replace(/\s+$/,''));const o={titulo:'',tema:'',texto:'',introducao:'',corpo:'',conclusao:''};let sec='corpo',temSec=false;const buf={introducao:[],corpo:[],conclusao:[]};
+  const cab=[[/^\s*(introdu[cç][aã]o)\b\s*[:\-–]?\s*/i,'introducao'],[/^\s*(desenvolvimento|t[oó]picos|corpo( do serm[aã]o)?|divis[aã]o)\b\s*[:\-–]?\s*/i,'corpo'],[/^\s*(conclus[aã]o|aplica[cç][aã]o final|apelo)\b\s*[:\-–]?\s*/i,'conclusao']];
+  for(const raw of L){const l=raw.trim();
+    if(!o.titulo&&l){o.titulo=l.replace(/^(t[ií]tulo|tema do serm[aã]o)\s*[:\-–]\s*/i,'').slice(0,140);continue}
+    let m;if(!o.texto&&(m=l.match(/^(texto( b[ií]blico)?( base)?|leitura|refer[eê]ncia)\s*[:\-–]\s*(.+)/i))){o.texto=m[4].slice(0,120);continue}
+    if(!o.tema&&(m=l.match(/^(tema|assunto)\s*[:\-–]\s*(.+)/i))){o.tema=m[2].slice(0,120);continue}
+    let achou=false;for(const [re,k] of cab)if(re.test(l)&&l.length<60){sec=k;temSec=true;achou=true;const resto=l.replace(re,'');if(resto)buf[k].push(resto);break}
+    if(!achou)buf[sec].push(raw)}
+  for(const k of['introducao','corpo','conclusao'])o[k]=buf[k].join('\n').replace(/\n{3,}/g,'\n\n').trim();
+  return o}
+$('#me-imp').onclick=()=>{$('#me-arq').value='';$('#me-arq').click()};
+$('#me-arq').onchange=async()=>{const f=$('#me-arq').files[0];if(!f)return;const m=t=>$('#me-impmsg').textContent=t;m('Lendo "'+f.name+'"…');
+  try{const txt=(await lerArquivoEsboco(f)||'').trim();if(txt.length<5)throw new Error('não achei texto neste arquivo (pode ser uma imagem escaneada).');
+    const o=separarEsboco(txt);abrirFormMe(null);for(const k in o)$('#me-'+k).value=o[k];dicasMe();m('');
+    $('#me-msg').textContent='Importado ✓ Confira os campos e toque em Salvar.';toast('Esboço importado: confira e salve')}
+  catch(e){m('Não foi possível importar: '+(e.message||e))}};
 $('#me-cancel').onclick=async()=>{if(meTimer){clearTimeout(meTimer);meTimer=null;await salvarMe(true)}fecharFormMe()};
 $('#f-me').onsubmit=async e=>{e.preventDefault();clearTimeout(meTimer);meTimer=null;await salvarMe()};
 $('#f-me').addEventListener('input',()=>{clearTimeout(meDica);meDica=setTimeout(dicasMe,600);clearTimeout(meTimer);$('#me-msg').textContent='Salvando…';meTimer=setTimeout(()=>{meTimer=null;salvarMe(true)},2500)});
