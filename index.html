@@ -649,17 +649,17 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
       <button data-fa="ag" aria-pressed="true">Minha agenda</button><button data-fa="fly" aria-pressed="false">Flyers para divulgar</button>
     </div>
     <div id="fa-ag">
-      <p class="lead">Planeje onde e quando vai pregar cada mensagem.</p>
-      <button class="cta" id="ag-novo" style="margin:0 0 6px">+ Nova pregação</button>
+      <p class="lead">Planeje suas pregações e qualquer compromisso do ministério. Cada item pode ir para o calendário do seu celular (📅).</p>
+      <button class="cta" id="ag-novo" style="margin:0 0 6px">+ Novo compromisso</button>
       <form id="f-ag" class="form" hidden>
         <label for="ag-data">Data *</label><input id="ag-data" type="date" required>
         <label for="ag-hora">Horário</label><input id="ag-hora" type="time">
-        <label for="ag-busca">Esboço com mensagem (opcional)</label><input id="ag-busca" type="search" placeholder="Busque pelo título, tema ou texto bíblico">
+        <label for="ag-busca">Esboço com mensagem (opcional, para pregações)</label><input id="ag-busca" type="search" placeholder="Busque pelo título, tema ou texto bíblico">
         <div class="picker" id="ag-pick" hidden></div>
         <p class="note" id="ag-esc"></p>
-        <label for="ag-tit">Título da pregação *</label><input id="ag-tit" required maxlength="140">
+        <label for="ag-tit">Título (pregação ou compromisso) *</label><input id="ag-tit" required maxlength="140">
         <label for="ag-igr">Igreja / local</label><input id="ag-igr" maxlength="120">
-        <label for="ag-obs">Observações</label><textarea id="ag-obs" maxlength="1000" placeholder="Ex.: culto de jovens, tempo de 40 min, levar a série impressa…"></textarea>
+        <label for="ag-obs">Observações</label><textarea id="ag-obs" maxlength="1000" placeholder="Ex.: culto de jovens, tempo de 40 min, reunião de liderança, visita…"></textarea>
         <button class="cta" type="submit" id="ag-salvar">Salvar na agenda</button>
         <button class="ghost" type="button" id="ag-cancel">Cancelar</button>
         <p class="note" id="ag-msg" role="status"></p>
@@ -671,7 +671,7 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
       <div class="fly-prev"><canvas id="fy-c" width="1080" height="1350" aria-label="Prévia do flyer"></canvas></div>
       <div class="fy-aj" id="fy-aj" hidden><p>👆 Arraste a foto na prévia para posicionar</p><div><label for="fy-zoom">Zoom</label><input id="fy-zoom" type="range" min="100" max="250" value="100"><button type="button" class="ghost" id="fy-centro">Centralizar</button></div></div>
       <div class="fy-row" role="group" aria-label="Formato"><button data-fyf="feed" aria-pressed="true">Feed (4:5)</button><button data-fyf="story" aria-pressed="false">Story / Status (9:16)</button></div>
-      <div class="fy-mod" role="group" aria-label="Modelo"><button data-fym="culto">Culto</button><button data-fym="destaque">Destaque</button><button data-fym="agenda">Agenda</button><button data-fym="palco">Palco</button><button data-fym="impacto">Impacto</button><button data-fym="domingo">Letreiro</button><button data-fym="circulo">Círculo</button><button data-fym="painel">Painel</button><button data-fym="semana">Semana</button><button data-fym="vertical">Vertical</button></div>
+      <div class="fy-mod" role="group" aria-label="Modelo"><button data-fym="culto">Culto</button><button data-fym="destaque">Destaque</button><button data-fym="agenda">Agenda</button><button data-fym="palco">Palco</button><button data-fym="impacto">Impacto</button><button data-fym="domingo">Letreiro</button><button data-fym="circulo">Círculo</button><button data-fym="painel">Painel</button><button data-fym="semana">Semana</button><button data-fym="vertical">Vertical</button><button data-fym="evento">Evento</button><button data-fym="cinema">Cinema</button></div>
       <div class="fy-cor" role="group" aria-label="Cores"><button data-fyc="ouro" aria-label="Preto e dourado" title="Preto e dourado" style="background:linear-gradient(135deg,#050403 55%,#d4b062 55%)"></button><button data-fyc="azul" aria-label="Azul royal" title="Azul royal" style="background:linear-gradient(135deg,#061230 55%,#e2be6e 55%)"></button><button data-fyc="vinho" aria-label="Vinho" title="Vinho" style="background:linear-gradient(135deg,#1c0409 55%,#deb870 55%)"></button><button data-fyc="verde" aria-label="Verde" title="Verde" style="background:linear-gradient(135deg,#03130d 55%,#3fd99a 55%)"></button><button data-fyc="roxo" aria-label="Roxo" title="Roxo" style="background:linear-gradient(135deg,#11081f 55%,#c9a2f5 55%)"></button><button data-fyc="marfim" aria-label="Marfim" title="Marfim" style="background:linear-gradient(135deg,#f4eee2 55%,#b08a3e 55%)"></button></div>
       <p id="fy-promo" class="fy-promo" hidden>✨ Você pode ver todos os modelos à vontade, e o modelo <b>Culto</b> é livre para baixar. <b>Assinantes</b> baixam todos e ainda recebem novos modelos, ainda mais fantásticos, ao longo do ano.</p>
       <form class="fy-form" id="fy-form" autocomplete="off">
@@ -1521,7 +1521,7 @@ function renderDoacao(){const D_=C.DOACAO;const ok=D_&&D_.chave&&!C.MODO_LOJA;do
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-dpix]');if(!b)return;const D_=C.DOACAO;const t=b.dataset.dpix==='cc'?D_.copiaecola:D_.chave.replace(/\D/g,'');try{await navigator.clipboard.writeText(t);toast(b.dataset.dpix==='cc'?'Código PIX copiado. Cole no app do seu banco.':'Chave PIX copiada')}catch(x){prompt('Copie o código:',t)}});
 renderDoacao();
 // ================= FLYERS PARA DIVULGAR =================
-// 10 modelos: culto (livre), destaque, agenda, palco, impacto, domingo, círculo, painel, semana e vertical. A foto pode ser arrastada e ampliada.
+// 12 modelos (+ evento e cinema): culto (livre), destaque, agenda, palco, impacto, domingo, círculo, painel, semana e vertical. A foto pode ser arrastada e ampliada.
 const FY_PAL={ouro:{n:'Preto e dourado',bg:'#050403',card:'#151210',ink:'#f3ecdf',soft:'#bdb3a0',mute:'#7a705e',ov:'5,4,3',a:'212,176,98',a1:'#f6e1a3',a2:'#d4b062',a3:'#a37a2c',onA:'#120d05',tx:1},
   azul:{n:'Azul royal',bg:'#061230',card:'#0d1d45',ink:'#f2f5fb',soft:'#a9b6d1',mute:'#5d6c94',ov:'6,18,48',a:'226,190,110',a1:'#f8e3ad',a2:'#e2be6e',a3:'#b08a3e',onA:'#061230',tx:.6},
   vinho:{n:'Vinho',bg:'#1c0409',card:'#2c0a12',ink:'#f7ece9',soft:'#d2b4ae',mute:'#8a5f63',ov:'28,4,9',a:'222,184,112',a1:'#f6dfae',a2:'#deb870',a3:'#a9823c',onA:'#1c0409',tx:.6},
@@ -1529,9 +1529,9 @@ const FY_PAL={ouro:{n:'Preto e dourado',bg:'#050403',card:'#151210',ink:'#f3ecdf
   roxo:{n:'Roxo',bg:'#11081f',card:'#1e1133',ink:'#f5f0fb',soft:'#bfb0d6',mute:'#6f5f8c',ov:'17,8,31',a:'214,180,255',a1:'#f0e2ff',a2:'#c9a2f5',a3:'#8d62c4',onA:'#11081f',tx:.5},
   marfim:{n:'Marfim',bg:'#f4eee2',card:'#e6dccb',ink:'#1d1710',soft:'#5e5242',mute:'#9a8d77',ov:'244,238,226',a:'176,138,62',a1:'#d9b46a',a2:'#b08a3e',a3:'#7a5c20',onA:'#fffaf0',tx:0}};
 const FY={f:'feed',m:'culto',c:'ouro',foto:null,ex:{},tex:null,ok:false,pz:1,pdx:0,pdy:0};
-const FY_LIVRE='culto',FY_FOTO=['culto','destaque','agenda','palco','impacto','domingo','circulo','painel','vertical'];
+const FY_LIVRE='culto',FY_FOTO=['culto','destaque','agenda','palco','impacto','domingo','circulo','painel','vertical','evento','cinema'];
 const FY_DIAS=['SEG','TER','QUA','QUI','SEX','SÁB','DOM'];
-const FY_NOMES={culto:'Culto',destaque:'Destaque',agenda:'Agenda',palco:'Palco',impacto:'Impacto',domingo:'Letreiro',circulo:'Círculo',painel:'Painel',semana:'Semana',vertical:'Vertical'};
+const FY_NOMES={culto:'Culto',destaque:'Destaque',agenda:'Agenda',palco:'Palco',impacto:'Impacto',domingo:'Letreiro',circulo:'Círculo',painel:'Painel',semana:'Semana',vertical:'Vertical',evento:'Evento',cinema:'Cinema'};
 const FY_K=['tipo','tema','ref','preg','data','hora','local','end','cont','sig'];
 function flyDomingo(){const d=new Date(Date.now()-3*3600e3);d.setUTCDate(d.getUTCDate()+((7-d.getUTCDay())%7||7));return d.toISOString().slice(0,10)}
 function flyIni(){if(!FY.ok){FY.ok=true;const d=store.get('fly2',{});for(const k of FY_K)if(d[k])$('#fy-'+k).value=d[k];
@@ -1749,11 +1749,51 @@ function flyDraw(){const c=$('#fy-c');if(!c)return;const W=1080,H=FY.f==='story'
     const lo=[(v.local||''),v.end].filter(Boolean).join(' · ');if(lo)sp(lo.toUpperCase(),W/2,yb+42+z*1.12,`600 ${fit(lo.toUpperCase(),"600 #px Inter",W-200,26,16)}px Inter`,P.soft,'center',.14);
     marca(H-(st?60:34));
   }
+  else if(m==='evento'){
+    // conferência: título forte, foto em círculo com anéis e três blocos de informação
+    tex(.16);{const g=x.createRadialGradient(W/2,H*.45,60,W/2,H*.45,W*.7);g.addColorStop(0,`rgba(${P.a},.22)`);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H)}
+    const [pre,big]=tipoPartes();const BIG=big.toUpperCase();let y=st?150:64;
+    sp((v.local||'').toUpperCase(),W/2,y,"600 26px Inter",P.soft,'center',.22);y+=st?70:54;
+    sp((pre||'Culto de').toUpperCase().trim(),W/2,y,"700 40px Inter",G,'center',.2);y+=st?72:64;
+    const zb=fit(BIG,"400 #px Anton",W-140,st?240:190,90);txt(BIG,W/2,y,`400 ${zb}px Anton`,P.ink,'center');y+=zb*1.05;
+    if(v.tema){const tz=fit(v.tema,"#px 'Great Vibes'",W-160,st?84:66,36);txt(v.tema,W/2,y-(st?6:10),`${tz}px 'Great Vibes'`,G,'center');y+=tz*1.05}
+    const R=st?270:Math.max(150,Math.min(215,(H-y-360)/2)),cy=y+R+(st?60:34);
+    x.save();x.strokeStyle=G;x.lineWidth=3;x.beginPath();x.arc(W/2,cy,R+18,0,7);x.stroke();x.globalAlpha=.4;x.lineWidth=1.5;x.beginPath();x.arc(W/2,cy,R+40,0,7);x.stroke();x.restore();
+    if(foto){x.save();x.beginPath();x.arc(W/2,cy,R,0,7);x.clip();x.translate(W/2-R,cy-R);flyCover(x,foto,2*R,2*R,.5,.15);x.restore()}else{x.fillStyle=P.card;x.beginPath();x.arc(W/2,cy,R,0,7);x.fill();txt('sua foto',W/2,cy-16,"500 30px Inter",P.mute,'center')}
+    y=cy+R+(st?80:58);if(v.preg){sp(v.preg.toUpperCase(),W/2,y,`700 ${fit(v.preg.toUpperCase(),"700 #px Inter",W-200,34,22)}px Inter`,P.ink,'center',.16);y+=st?70:50}
+    const bxs=[['DATA',v.data?v.data.slice(8,10)+'/'+v.data.slice(5,7):'--/--',flyDataTxt(v.data,{weekday:'long'})],['HORÁRIO',hr()||'--',''],['LOCAL',v.local||'—',v.end||'']];
+    const gap=22,bw=(W-140-gap*2)/3,bh=st?200:168,by=Math.max(y,H-bh-(st?150:70));
+    bxs.forEach(([l,val,sub],i)=>{const bx=70+i*(bw+gap);x.fillStyle=rgba(P.bg,.6);x.strokeStyle=G;x.lineWidth=2.5;x.beginPath();x.roundRect(bx,by,bw,bh,18);x.fill();x.stroke();
+      sp(l,bx+bw/2,by+22,"700 22px Inter",G,'center',.2);const vz=fit(val,i===2?"700 #px Inter":"400 #px Anton",bw-30,i===2?34:(st?66:54),18);txt(val,bx+bw/2,by+(i===2?66:58),i===2?`700 ${vz}px Inter`:`400 ${vz}px Anton`,P.ink,'center');
+      if(sub){const sz=fit(sub,"500 #px Inter",bw-30,22,14);txt(sub,bx+bw/2,by+bh-(st?40:34),`500 ${sz}px Inter`,P.soft,'center')}});
+    marca(H-(st?60:30));
+  }
+  else if(m==='cinema'){
+    // pôster de cinema: faixas pretas, foto tingida com a cor do tema, título enorme e créditos embaixo
+    x.fillStyle='#050505';x.fillRect(0,0,W,H);const bt=st?250:130,bb=st?560:400,fh=H-bt-bb;
+    flyFoto(x,foto,0,bt,W,fh+200,{t:.12,b:.4},.5,.18);
+    x.save();x.globalCompositeOperation='color';x.fillStyle=P.a2;x.globalAlpha=.85;x.fillRect(0,bt,W,fh+200);x.restore();
+    {const g=x.createLinearGradient(0,bt,0,H-bb+200);g.addColorStop(0,'rgba(5,5,5,.55)');g.addColorStop(.25,'rgba(5,5,5,0)');g.addColorStop(.7,'rgba(5,5,5,.5)');g.addColorStop(1,'#050505');x.fillStyle=g;x.fillRect(0,bt,W,fh+200)}
+    x.fillStyle='#050505';x.fillRect(0,0,W,bt);
+    const sc=(c,a)=>{const n=parseInt(c.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`};const INK='#f4efe6';
+    sp(((v.local||'Nossa igreja')+' apresenta').toUpperCase(),W/2,bt/2-14,"600 26px Inter",sc(INK,.75),'center',.3);
+    const [pre,big]=tipoPartes();const BIG=big.toUpperCase();
+    const zb=fit(BIG,"400 #px Anton",W-120,st?300:240,100),tz0=v.tema?fit(v.tema,"italic 700 #px Literata",W-160,st?52:44,24):0,dz=st?96:80;
+    let y=H-(st?170:70)-(zb*1.02+tz0*1.5+(st?50:36)+(v.preg?(st?66:52):0)+dz*1.15+(v.end?30:0));
+    sp((pre||'Culto de').toUpperCase().trim(),W/2,y-62,"700 34px Inter",G,'center',.3);
+    x.save();x.shadowColor='rgba(0,0,0,.8)';x.shadowBlur=30;x.font=`400 ${zb}px Anton`;const ww=x.measureText(BIG).width;const k=Math.min(.12,(W-120-ww)/Math.max(1,BIG.length-1)/zb);sp(BIG,W/2,y,`400 ${zb}px Anton`,INK,'center',Math.max(0,k));x.restore();
+    y+=zb*1.02;if(v.tema){const tz=fit(v.tema,"italic 700 #px Literata",W-160,st?52:44,24);txt(v.tema,W/2,y,`italic 700 ${tz}px Literata`,G,'center');y+=tz*1.5}
+    x.fillStyle=G;x.fillRect(W/2-90,y+8,180,2);y+=st?50:36;
+    if(v.preg){sp(('com '+v.preg).toUpperCase(),W/2,y,`600 ${fit(('com '+v.preg).toUpperCase(),"600 #px Inter",W-200,30,18)}px Inter`,INK,'center',.22);y+=st?66:52}
+    const q=[v.data?v.data.slice(8,10)+'.'+v.data.slice(5,7):'',hr()].filter(Boolean).join('  ·  ')||'DATA · HORA';txt(q,W/2,y,`400 ${st?96:80}px Anton`,'grad','center');y+=(st?96:80)*1.15;
+    if(v.end)sp(v.end.toUpperCase(),W/2,y,"500 24px Inter",sc(INK,.6),'center',.2);
+    marca(H-(st?60:28),'#d8c9a0');
+  }
   store.set('fly2',{...v0,f:FY.f,m:FY.m,c:FY.c})}
 let fyRaf=0;const flyLogo=()=>{if(!fyRaf)fyRaf=requestAnimationFrame(()=>{fyRaf=0;flyDraw()})};
 async function flyBlob(){flyDraw();return await new Promise(r=>$('#fy-c').toBlob(r,'image/jpeg',.93))}
 function flyNome(){const v=flyVals();return 'flyer-'+((FY.m==='agenda'||FY.m==='semana'?FY.m:(v.tema||v.tipo||'evento')).toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'evento')+'.jpg'}
-function flyPode(){if(livreAssin()||FY.m===FY_LIVRE)return true;pedeAssinatura('Modelo para assinantes','O modelo Culto é livre para todos, em qualquer cor. Os outros 9 modelos são exclusivos para assinantes.');return false}
+function flyPode(){if(livreAssin()||FY.m===FY_LIVRE)return true;pedeAssinatura('Modelo para assinantes','O modelo Culto é livre para todos, em qualquer cor. Os outros 11 modelos são exclusivos para assinantes.');return false}
 $('#b-fly').addEventListener('click',e=>{const f=e.target.closest('[data-fyf]');if(f){FY.f=f.dataset.fyf;flyBtns();flyDraw();return}const cc=e.target.closest('[data-fyc]');if(cc){FY.c=cc.dataset.fyc;flyBtns();flyDraw();return}const m=e.target.closest('[data-fym]');if(m){if(FY.m!==m.dataset.fym){FY.pdx=FY.pdy=0;FY.pz=1}FY.m=m.dataset.fym;flyBtns();flyDraw()}});
 // arrastar a foto na prévia e ampliar pelo controle de zoom
 {const c=$('#fy-c');let d=null;c.addEventListener('pointerdown',e=>{if(!FY_FOTO.includes(FY.m))return;d={x:e.clientX,y:e.clientY,k:c.width/c.getBoundingClientRect().width};c.setPointerCapture(e.pointerId);e.preventDefault()});
@@ -1835,8 +1875,8 @@ function renderAgenda(){
   const item=a=>{const [y,m,d]=a.data.split('-');const x=a.esboco_id?D.find(e=>e.id===a.esboco_id):null;
     return`<div class="ag-item${a.pregado?' feito':''}"><span class="ag-d"><b>${+d}</b><span>${MES[+m-1]} ${y.slice(2)}</span></span>
     <span><button class="t" ${a.esboco_id?`data-n="${a.esboco_id}"`:''}>${esc(a.titulo)}</button><span class="m">${[a.hora,a.igreja].filter(Boolean).map(esc).join(' · ')}${x?' · '+esc(x.texto||''):''}${a.pregado?' · ✓ pregado':''}</span>${a.observacao?`<span class="m">${esc(a.observacao)}</span>`:''}</span>
-    <span class="bt"><button data-agok="${a.id}" aria-label="${a.pregado?'Desmarcar':'Marcar como pregado'}">${a.pregado?'↺':'✓'}</button><button data-aged="${a.id}" aria-label="Editar">✎</button><button data-agdel="${a.id}" aria-label="Apagar">✕</button></span></div>`};
-  L.innerHTML=(prox.length?`<div class="ag-sub">Próximas</div>${prox.map(item).join('')}`:'<p class="empty">Nenhuma pregação agendada. Toque em “+ Nova pregação” ou no ícone de calendário dentro de um esboço com mensagem.</p>')
+    <span class="bt"><button data-agok="${a.id}" aria-label="${a.pregado?'Desmarcar':'Marcar como pregado'}">${a.pregado?'↺':'✓'}</button><button data-aged="${a.id}" aria-label="Editar">✎</button><button data-agcal="${a.id}" aria-label="Adicionar ao calendário do celular">📅</button><button data-agdel="${a.id}" aria-label="Apagar">✕</button></span></div>`};
+  L.innerHTML=(prox.length?`<div class="ag-sub">Próximas</div>${prox.map(item).join('')}`:'<p class="empty">Nada agendado ainda. Toque em “+ Novo compromisso” ou no ícone de calendário dentro de um esboço com mensagem.</p>')+(prox.length?'<button class="ghost" id="ag-cal-todos" style="margin:6px 0 14px">📅 Enviar os próximos para o calendário do celular</button>':'')
     +(pass.length?`<div class="ag-sub">Já pregadas</div>${pass.map(item).join('')}`:'');
 }
 function abrirFormAg(a,esbocoId){
@@ -1863,9 +1903,29 @@ $('#f-ag').onsubmit=async e=>{e.preventDefault();const m=t=>$('#ag-msg').textCon
   $('#ag-salvar').disabled=true;const r=agEdit?await sb.from('agenda').update(row).eq('id',agEdit):await sb.from('agenda').insert(row);$('#ag-salvar').disabled=false;
   if(r.error){m('Erro: '+r.error.message);return}toast('Salvo na agenda');fecharFormAg();await carregarAgenda()};
 $('#ag-list').addEventListener('click',async e=>{
+  const cl=e.target.closest('[data-agcal]');if(cl){agCalendario([AG.find(x=>x.id===+cl.dataset.agcal)]);return}
+  if(e.target.closest('#ag-cal-todos')){agCalendario(AG.filter(a=>a.data>=hojeBR()&&!a.pregado));return}
   const ok=e.target.closest('[data-agok]');if(ok){const a=AG.find(x=>x.id===+ok.dataset.agok);await sb.from('agenda').update({pregado:!a.pregado}).eq('id',a.id);await carregarAgenda();return}
   const ed=e.target.closest('[data-aged]');if(ed){abrirFormAg(AG.find(x=>x.id===+ed.dataset.aged));return}
   const dl=e.target.closest('[data-agdel]');if(dl){const a=AG.find(x=>x.id===+dl.dataset.agdel);if(!confirm('Apagar "'+a.titulo+'" da agenda?'))return;await sb.from('agenda').delete().eq('id',a.id);await carregarAgenda()}});
+// Calendário do celular: gera um arquivo .ics (iPhone, Android, Google, Outlook) com aviso 1 hora antes
+function agICS(lista){const f=t=>String(t||'').replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/([,;])/g,'\\$1');
+  const st=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Construindo e Compartilhando//Agenda//PT','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+  for(const a of lista){const d=a.data.replace(/-/g,'');L.push('BEGIN:VEVENT','UID:cc-agenda-'+a.id+'@construindoecompartilhando.com.br','DTSTAMP:'+st);
+    if(a.hora){const [h,m]=a.hora.split(':');const ini=new Date(+a.data.slice(0,4),+a.data.slice(5,7)-1,+a.data.slice(8,10),+h,+m),fim=new Date(ini.getTime()+90*60000);
+      const fmt=x=>x.getFullYear()+String(x.getMonth()+1).padStart(2,'0')+String(x.getDate()).padStart(2,'0')+'T'+String(x.getHours()).padStart(2,'0')+String(x.getMinutes()).padStart(2,'0')+'00';
+      L.push('DTSTART:'+fmt(ini),'DTEND:'+fmt(fim))}
+    else{const n=new Date(+a.data.slice(0,4),+a.data.slice(5,7)-1,+a.data.slice(8,10)+1);L.push('DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+n.getFullYear()+String(n.getMonth()+1).padStart(2,'0')+String(n.getDate()).padStart(2,'0'))}
+    const x=a.esboco_id?D.find(e=>e.id===a.esboco_id):null;
+    L.push('SUMMARY:'+f(a.titulo));if(a.igreja)L.push('LOCATION:'+f(a.igreja));
+    const desc=[x?'Esboço: '+x.titulo+(x.texto?' ('+x.texto+')':''):'',a.observacao||'','Agenda do app Construindo & Compartilhando'].filter(Boolean).join('\n');L.push('DESCRIPTION:'+f(desc));
+    L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+f(a.titulo),'TRIGGER:'+(a.hora?'-PT1H':'-PT15H'),'END:VALARM','END:VEVENT')}
+  L.push('END:VCALENDAR');return L.join('\r\n')+'\r\n'}
+async function agCalendario(lista){lista=lista.filter(Boolean);if(!lista.length){toast('Nada para enviar');return}
+  const txt=agICS(lista),nome=(lista.length===1?lista[0].titulo.replace(/[^\w\u00C0-\u017F -]/g,'').slice(0,40):'agenda')+'.ics';
+  const blob=new Blob([txt],{type:'text/calendar;charset=utf-8'});
+  const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=nome;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
+  toast(lista.length===1?'Abra o arquivo para adicionar ao calendário':'Abra o arquivo para adicionar os '+lista.length+' compromissos')}
 $('#agd').onclick=()=>{if(!email||DEMO){toast('Entre na sua conta para usar a agenda');return}if(!livreAssin()){pedeAssinatura('A agenda é para assinantes','Organize onde e quando vai pregar cada mensagem com a agenda de pregações, um recurso para assinantes.');return}const id=cur;closeReader();mostrarAgenda();abrirFormAg(null,id)};
 
 // ================= INÍCIO e BOAS-VINDAS =================
