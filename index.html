@@ -291,7 +291,7 @@ nav.tabs button{font-size:11px}
 .ag-item.feito{opacity:.6}
 .ag-item .t{font:600 15px/1.3 Literata,serif;color:var(--ink);background:none;border:0;text-align:left;padding:0}
 .ag-item .m{display:block;font-size:12.5px;color:var(--soft);margin-top:3px}
-.ag-item .bt{display:flex;gap:6px}
+.ag-item .bt{display:grid;grid-template-columns:repeat(2,auto);gap:6px}
 .ag-item .bt button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;min-width:40px;min-height:40px;font-size:15px}
 .ag-sub{font:600 12px Inter,sans-serif;letter-spacing:.12em;color:var(--gold);margin:18px 0 2px;text-transform:uppercase}
 
@@ -299,6 +299,23 @@ nav.tabs button{font-size:11px}
 .hello{padding:4px 18px 0;color:var(--soft);font-size:15px}
 .hello b{color:var(--ink);font-weight:600}
 .atalhos{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px}
+.atalho.at-largo{grid-column:span 2}
+.me-dicas{border:1px solid var(--gold2);border-radius:14px;padding:12px;background:linear-gradient(160deg,rgba(212,176,98,.10),rgba(0,0,0,0))}
+.me-dicas .k{font:600 12px Inter;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;margin:0 0 6px}
+.me-dica{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:9px 0;color:var(--ink)}
+.me-dica b{display:block;font:600 14px/1.3 Literata,serif}.me-dica span{font-size:12px;color:var(--soft)}
+.reader.meu #shr,.reader.meu #prt,.reader.meu #agd,.reader.meu #fav{display:none}
+.crono{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:12;display:none;align-items:center;gap:0;background:rgba(0,0,0,.6);border:1px solid rgba(212,176,98,.4);border-radius:99px;padding:2px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:.82}
+.reader.pulpit .crono{display:flex}
+.crono button{background:none;border:0;color:var(--gold);min-height:40px;border-radius:99px}
+#cr-t{font:700 18px Inter;font-variant-numeric:tabular-nums;min-width:76px;padding:0 10px}
+#cr-cfg{min-width:40px;display:grid;place-items:center;color:var(--soft)}
+.crono.rodando{border-color:var(--gold)}.crono.alerta #cr-t{color:#f0a040}.crono.fim #cr-t{color:#ff5a4f}
+.crono.fim.rodando{animation:crp 1.2s ease-in-out infinite}@keyframes crp{50%{opacity:.45}}
+.cr-pan{position:fixed;right:12px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:13;width:min(300px,calc(100vw - 24px));background:#14110d;border:1px solid var(--line);border-radius:16px;padding:14px;color:var(--ink);display:grid;gap:10px;box-shadow:0 20px 50px rgba(0,0,0,.7)}
+.cr-pan[hidden]{display:none}.cr-pan b{font:600 14px Inter}.cr-pan small{color:var(--soft);font-size:12px;line-height:1.4}
+.cr-g{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.cr-g button{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Inter}
+.cr-pan .ghost{margin:0;min-height:40px}
 .atalho{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;background:linear-gradient(160deg,var(--card2),#0f0e0c);border:1px solid var(--line);border-radius:16px;padding:14px;min-height:96px;color:var(--ink)}
 .atalho svg{width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:1.6}
 .atalho b{font:600 14.5px/1.2 Inter,sans-serif}
@@ -424,6 +441,7 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
       <button class="atalho" data-go="biblia"><svg viewBox="0 0 24 24"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M4 18a2 2 0 0 1 2-2h12M11 7v6M8.5 9.5h5"/></svg><b>Bíblia e Favoritos</b><span>Bíblia, planos e favoritos</span></button>
       <button class="atalho" data-go="pregadores"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.7-3.6 3.3-5.5 6.5-5.5s5.8 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg><b>Pregadores</b><span>Vidas e ministérios</span></button>
       <button class="atalho" data-ag="1"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 7H3.5M5 12H3.5M5 17H3.5M9 3v18M12 8h4M12 12h4"/></svg><b>Agenda e Flyers</b><span>Agenda e cartaz</span></button>
+      <button class="atalho at-largo" data-meus="1"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M14 7l3 3"/></svg><b>Meus esboços</b><span>Escreva o seu, com dicas dos esboços do Pr. Max</span></button>
     </div>
     <div id="sers-wrap" hidden><div class="sec"><h3>Séries para pregar</h3></div><div class="sers" id="sers"></div></div>
     <div style="height:18px"></div>
@@ -694,6 +712,27 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
     </div>
   </section>
 
+  <section id="v-meus" class="page" hidden>
+    <button class="vback" data-go="home">← Início</button>
+    <h2 class="gt">Meus esboços</h2>
+    <p class="lead">Escreva os seus esboços. Enquanto você escreve, o app mostra os esboços do Pr. Max ligados ao seu tema ou texto bíblico: é só tocar para abrir.</p>
+    <button class="cta" id="me-novo" style="margin:0 0 6px">+ Novo esboço</button>
+    <form id="f-me" class="form" hidden>
+      <label for="me-titulo">Título *</label><input id="me-titulo" maxlength="140" placeholder="Ex.: A fé que vence o mundo">
+      <label for="me-tema">Tema</label><input id="me-tema" maxlength="120" placeholder="Ex.: Fé, família, avivamento…">
+      <label for="me-texto">Texto bíblico</label><input id="me-texto" maxlength="120" placeholder="Ex.: Hb 11.1-6">
+      <label for="me-introducao">Introdução</label><textarea id="me-introducao" rows="4"></textarea>
+      <label for="me-corpo">Desenvolvimento (tópicos)</label><textarea id="me-corpo" rows="8" placeholder="1) Primeiro tópico&#10;1.1 Subtópico&#10;a) detalhe&#10;2) Segundo tópico"></textarea>
+      <label for="me-conclusao">Conclusão</label><textarea id="me-conclusao" rows="4"></textarea>
+      <div class="me-dicas" id="me-dicas" hidden></div>
+      <button class="cta" type="submit">Salvar</button>
+      <button class="ghost" type="button" id="me-ver" hidden>Ver e pregar (modo púlpito e cronômetro)</button>
+      <button class="ghost" type="button" id="me-cancel">Fechar</button>
+      <button class="ghost" type="button" id="me-apagar" hidden style="color:#e07a6b;border-color:rgba(224,122,107,.4)">Apagar este esboço</button>
+      <p class="note" id="me-msg" role="status"></p>
+    </form>
+    <div id="me-list"></div>
+  </section>
   <section id="v-conta" class="page" hidden>
     <div id="c-fora">
       <h2 class="gt">Entrar</h2>
@@ -761,6 +800,11 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
   </div>
   <div class="rhead" id="rhead"></div>
   <article class="rbody" id="rbody"></article>
+  <div class="crono" id="crono" aria-label="Cronômetro"><button id="cr-t" aria-label="Iniciar ou pausar o cronômetro">30:00</button><button id="cr-cfg" aria-label="Ajustar o tempo"><svg class="ico" viewBox="0 0 24 24" style="stroke:currentColor;fill:none"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></button></div>
+  <div class="cr-pan" id="cr-pan" hidden><b>Tempo da mensagem: <span id="cr-v">30 min</span></b>
+    <div class="cr-g"><button data-crm="10">10</button><button data-crm="15">15</button><button data-crm="20">20</button><button data-crm="30">30</button><button data-crm="40">40</button><button data-crm="45">45</button><button data-crm="50">50</button><button data-crm="60">60</button><button data-crm="-5">−5</button><button data-crm="+5">+5</button></div>
+    <small>Toque no tempo para iniciar ou pausar. Faltando 5 minutos ele fica laranja; no último minuto, vermelho.</small>
+    <button id="cr-zero" class="ghost" type="button">Zerar</button></div>
 </div>
 
 <div class="sheet" id="sheet"><div>
@@ -846,7 +890,7 @@ function renderConta(){if(typeof renderBonus==='function')renderBonus();
 }
 function renderFavs(){const L=D.filter(x=>favs.includes(x.id));$('#favlist').innerHTML=L.length?L.map(row).join(''):'<li class="empty">Toque no marcador dentro de um esboço com mensagem para guardá-lo aqui.</li>'}
 function renderAll(){if(typeof renderHome==='function')renderHome();renderThemes();renderWeek();renderList();renderFavs();renderConta();if(typeof renderExtras==='function')renderExtras()}
-function show(v){if(typeof fecharMbar==='function'&&v!=='biblia')fecharMbar();if(v==='home')renderHome();if(v==='ouvir')renderAudios();if(v==='painel'){renderPainel();renderPainelPA();renderPainelEx();renderPainelEst()}if(v==='pregadores')renderPregadores();if(v==='biblia')renderBiblia();for(const s of['home','busca','autor','inicio','serie','pregadores','pregador','artigo','biblia','estudo','ouvir','favoritos','conta','painel'])$('#v-'+s).hidden=s!==v;document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===({painel:'conta',busca:'home',autor:'home',pregadores:'home',pregador:'home',artigo:'home',serie:'home',favoritos:'home',estudo:'biblia'}[v]||v)));window.scrollTo(0,0)}
+function show(v){if(typeof fecharMbar==='function'&&v!=='biblia')fecharMbar();if(v==='home')renderHome();if(v==='ouvir')renderAudios();if(v==='painel'){renderPainel();renderPainelPA();renderPainelEx();renderPainelEst()}if(v==='pregadores')renderPregadores();if(v==='biblia')renderBiblia();for(const s of['home','busca','autor','inicio','serie','pregadores','pregador','artigo','biblia','estudo','ouvir','favoritos','meus','conta','painel'])$('#v-'+s).hidden=s!==v;document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===({painel:'conta',busca:'home',autor:'home',pregadores:'home',pregador:'home',artigo:'home',serie:'home',favoritos:'home',meus:'home',estudo:'biblia'}[v]||v)));window.scrollTo(0,0)}
 const blk=([k,h])=>k==='p'?`<p>${h}</p>`:`<div class="${k==='q'?'lq':k}">${h}</div>`;
 async function conteudo(id){
   if(FULL[id])return FULL[id];
@@ -874,7 +918,7 @@ async function openReader(id){
   $('#reader').classList.add('on');$('#reader').scrollTop=0;document.body.style.overflow='hidden';
   if(location.hash!=='#esboco-'+id)history.replaceState(null,'','#esboco-'+id);
 }
-function closeReader(){if(notaTimer&&$('#nota-txt')){clearTimeout(notaTimer);salvarNota(notaId,$('#nota-txt').value)}$('#reader').classList.remove('on');document.body.style.overflow='';cur=null;history.replaceState(null,'',location.pathname+location.search);renderList();renderFavs()}
+function closeReader(){if(notaTimer&&$('#nota-txt')){clearTimeout(notaTimer);salvarNota(notaId,$('#nota-txt').value)}$('#reader').classList.remove('on','meu');$('#cr-pan').hidden=true;document.body.style.overflow='';cur=null;history.replaceState(null,'',location.pathname+location.search);renderList();renderFavs()}
 document.addEventListener('click',e=>{
   const ai=e.target.closest('[data-a]');if(ai){tocar(+ai.dataset.a);return}
   const se=e.target.closest('[data-s]');if(se){abrirSerie(+se.dataset.s);return}
@@ -1927,6 +1971,89 @@ async function agCalendario(lista){lista=lista.filter(Boolean);if(!lista.length)
   const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=nome;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
   toast(lista.length===1?'Abra o arquivo para adicionar ao calendário':'Abra o arquivo para adicionar os '+lista.length+' compromissos')}
 $('#agd').onclick=()=>{if(!email||DEMO){toast('Entre na sua conta para usar a agenda');return}if(!livreAssin()){pedeAssinatura('A agenda é para assinantes','Organize onde e quando vai pregar cada mensagem com a agenda de pregações, um recurso para assinantes.');return}const id=cur;closeReader();mostrarAgenda();abrirFormAg(null,id)};
+
+// ================= MEUS ESBOÇOS (o assinante escreve o seu; dicas dos esboços do Pr. Max) =================
+let ME=[],meEdit=null,meTimer=null,meDica=0;
+const ME_LOCAL=()=>store.get('meus_local',[]);
+async function carregarMeus(){
+  if(!email){ME=[];return renderMeus()}
+  if(DEMO||!sb){ME=ME_LOCAL();return renderMeus()}
+  const r=await sb.from('meus_esbocos').select('*').order('atualizado',{ascending:false});
+  ME=r.error?ME_LOCAL():(r.data||[]);renderMeus()}
+function renderMeus(){
+  const L=$('#me-list');if(!L)return;
+  if(!email){L.innerHTML='<p class="empty">Entre na sua conta para escrever os seus esboços.</p>';$('#me-novo').hidden=true;return}
+  if(!livreAssin()){L.innerHTML='<p class="empty">Escrever os seus próprios esboços é um recurso para assinantes.</p>'+(!C.MODO_LOJA?planosHTML():'');$('#me-novo').hidden=true;return}
+  $('#me-novo').hidden=!$('#f-me').hidden;
+  L.innerHTML=ME.length?ME.map(m=>`<button class="artc" data-me="${m.id}"><span class="im">✍️</span><span><b>${esc(m.titulo||'Sem título')}</b><span class="m">${[m.tema,m.texto].filter(Boolean).map(esc).join(' · ')||'Rascunho'} · ${dataBR((m.atualizado||'').slice(0,10))}</span></span></button>`).join('')
+    :'<p class="empty">Você ainda não escreveu nenhum esboço. Toque em “+ Novo esboço”.</p>'}
+function abrirFormMe(m){
+  meEdit=m?m.id:null;const v=(k)=>m?(m[k]||''):'';
+  for(const k of['titulo','tema','texto','introducao','corpo','conclusao'])$('#me-'+k).value=v(k);
+  $('#me-apagar').hidden=!m;$('#me-ver').hidden=!m;$('#me-msg').textContent='';$('#f-me').hidden=false;$('#me-novo').hidden=true;$('#me-list').hidden=true;
+  dicasMe();$('#f-me').scrollIntoView({block:'start'})}
+function fecharFormMe(){$('#f-me').hidden=true;$('#me-list').hidden=false;meEdit=null;renderMeus()}
+function lerFormMe(){const o={};for(const k of['titulo','tema','texto','introducao','corpo','conclusao'])o[k]=$('#me-'+k).value.trim()||null;o.titulo=o.titulo||'';return o}
+async function salvarMe(silencioso){
+  const row={...lerFormMe(),atualizado:new Date().toISOString()};if(!row.titulo&&!row.introducao&&!row.corpo)return;
+  if(DEMO||!sb){let L=ME_LOCAL();if(meEdit){L=L.map(m=>m.id===meEdit?{...m,...row}:m)}else{meEdit=Date.now();L.unshift({id:meEdit,...row})}store.set('meus_local',L);ME=L}
+  else{const r=meEdit?await sb.from('meus_esbocos').update(row).eq('id',meEdit).select().single():await sb.from('meus_esbocos').insert({...row,email:email.toLowerCase()}).select().single();
+    if(r.error){$('#me-msg').textContent='Não foi possível salvar: '+r.error.message;return}meEdit=r.data.id;const i=ME.findIndex(m=>m.id===meEdit);if(i>=0)ME[i]=r.data;else ME.unshift(r.data)}
+  $('#me-apagar').hidden=false;$('#me-ver').hidden=false;$('#me-msg').textContent='Salvo ✓';if(!silencioso)toast('Esboço salvo')}
+// ----- dicas: liga o que o pregador escreve aos esboços do Pr. Max -----
+const ME_STOP=new Set('para pela pelo pelos pelas como mais quando onde porque entao tambem sobre entre esta este isso isto essa esse aquele aquela todo toda todos todas muito muita nosso nossa nossos nossas voce vocês voces deus senhor jesus cristo vida dia dias ser estar seja sera foram tinha tem temos sua seu suas seus qual quais cada mesmo mesma assim ainda pois porem nada coisa coisas fazer feito outra outro apenas sempre nunca'.split(' '));
+const LIVRO_AB={'genesis':'Gn','exodo':'Ex','levitico':'Lv','numeros':'Nm','deuteronomio':'Dt','josue':'Js','juizes':'Jz','rute':'Rt','1 samuel':'1Sm','2 samuel':'2Sm','1 reis':'1Rs','2 reis':'2Rs','1 cronicas':'1Cr','2 cronicas':'2Cr','esdras':'Ed','neemias':'Ne','ester':'Et','jo':'Jó','salmos':'Sl','salmo':'Sl','proverbios':'Pv','eclesiastes':'Ec','canticos':'Ct','isaias':'Is','jeremias':'Jr','lamentacoes':'Lm','ezequiel':'Ez','daniel':'Dn','oseias':'Os','joel':'Jl','amos':'Am','obadias':'Ob','jonas':'Jn','miqueias':'Mq','naum':'Na','habacuque':'Hc','sofonias':'Sf','ageu':'Ag','zacarias':'Zc','malaquias':'Ml','mateus':'Mt','marcos':'Mc','lucas':'Lc','joao':'Jo','atos':'At','romanos':'Rm','1 corintios':'1Co','2 corintios':'2Co','galatas':'Gl','efesios':'Ef','filipenses':'Fp','colossenses':'Cl','1 tessalonicenses':'1Ts','2 tessalonicenses':'2Ts','1 timoteo':'1Tm','2 timoteo':'2Tm','tito':'Tt','filemom':'Fm','hebreus':'Hb','tiago':'Tg','1 pedro':'1Pe','2 pedro':'2Pe','1 joao':'1Jo','2 joao':'2Jo','3 joao':'3Jo','judas':'Jd','apocalipse':'Ap'};
+function refsDe(t){const out=new Set(),n=norm(t);
+  for(const [nome,ab] of Object.entries(LIVRO_AB)){const re=new RegExp('(^|[^a-z])'+nome.replace(' ','\\s?')+'\\s+(\\d+)','g');let m;while((m=re.exec(n)))out.add(norm(ab)+' '+m[2])}
+  const re2=/(^|[^a-z0-9])([1-3]?\s?[a-z]{1,3})\s?(\d+)[.:,]/g;let m;while((m=re2.exec(n))){const ab=m[2].replace(/\s/g,'');if(Object.values(LIVRO_AB).some(a=>norm(a)===ab))out.add(ab+' '+m[3])}
+  return out}
+function sugestoesMe(){
+  const txt=['titulo','tema','texto','introducao','corpo','conclusao'].map(k=>$('#me-'+k).value).join(' \n ');
+  const pal=[...new Set(norm(txt).split(/[^a-z0-9]+/).filter(w=>w.length>=4&&!ME_STOP.has(w)))];
+  const refs=refsDe(txt);if(!pal.length&&!refs.size)return[];
+  const res=[];
+  for(const x of D){let s=0,why='';const tt=norm(x.titulo),tm=norm(x.tema||''),tx=norm(x.texto||'');
+    for(const r of refs){const [ab,cap]=r.split(' ');if(new RegExp('(^|[^a-z0-9])'+ab+'\\s?'+cap+'([^0-9]|$)').test(tx)){s+=6;why='mesmo texto bíblico'}}
+    let hit=0;for(const w of pal){if(tt.includes(w)){s+=3;hit++}else if(tm.includes(w)){s+=1.5;hit++}}
+    if(hit&&!why)why='tema parecido';if(s>=3)res.push({x,s,why})}
+  return res.sort((a,b)=>b.s-a.s).slice(0,4)}
+function dicasMe(){const box=$('#me-dicas');const R=sugestoesMe();
+  if(!R.length){box.hidden=true;return}
+  box.hidden=false;box.innerHTML=`<div class="k">💡 Nos esboços do Pr. Max</div>`+R.map(r=>`<button type="button" data-n="${r.x.id}" class="me-dica"><b>${esc(r.x.titulo)}</b><span>${esc(r.x.texto||'')} · ${esc(r.why)}${open_(r.x)?'':' · 🔒'}</span></button>`).join('')}
+// ----- ver o próprio esboço no leitor (com modo púlpito e cronômetro) -----
+function blocosMe(t){return String(t||'').split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>/^\d+\s*[\)\.\-–]\s*\D/.test(l)&&!/^\d+\.\d/.test(l)?`<div class="t"><b>${esc(l)}</b></div>`:/^\d+\.\d+/.test(l)?`<p class="s"><b>${esc(l)}</b></p>`:/^[a-z]\)/i.test(l)?`<p class="i">${esc(l)}</p>`:`<p>${esc(l)}</p>`).join('')}
+function abrirMeu(m){
+  cur=null;$('#reader').classList.add('meu');
+  $('#rhead').innerHTML=`<div class="n">Meu esboço${m.tema?' · '+esc(m.tema):''}</div><span class="sc">escrito por você</span><h2 class="gt">${esc(m.titulo||'Sem título')}</h2>${m.texto?`<span class="base">Texto: ${esc(m.texto)}</span>`:''}`;
+  $('#rbody').innerHTML=`${m.introducao?'<h3>Introdução</h3>'+blocosMe(m.introducao):''}${m.corpo?'<h3>Desenvolvimento</h3>'+blocosMe(m.corpo):''}${m.conclusao?'<h3>Conclusão</h3>'+blocosMe(m.conclusao):''}`;
+  apelidos().then(()=>linkarRefs($('#rbody'))).catch(()=>{});
+  $('#reader').style.setProperty('--z',z);$('#reader').classList.add('on');$('#reader').scrollTop=0;document.body.style.overflow='hidden'}
+function mostrarMeus(){show('meus');$('#f-me').hidden=true;$('#me-list').hidden=false;carregarMeus()}
+$('#me-novo').onclick=()=>abrirFormMe(null);
+$('#me-cancel').onclick=async()=>{if(meTimer){clearTimeout(meTimer);meTimer=null;await salvarMe(true)}fecharFormMe()};
+$('#f-me').onsubmit=async e=>{e.preventDefault();clearTimeout(meTimer);meTimer=null;await salvarMe()};
+$('#f-me').addEventListener('input',()=>{clearTimeout(meDica);meDica=setTimeout(dicasMe,600);clearTimeout(meTimer);$('#me-msg').textContent='Salvando…';meTimer=setTimeout(()=>{meTimer=null;salvarMe(true)},2500)});
+$('#me-apagar').onclick=async()=>{const m=ME.find(x=>x.id===meEdit);if(!m||!confirm('Apagar o esboço "'+(m.titulo||'Sem título')+'"?'))return;
+  if(DEMO||!sb){store.set('meus_local',ME_LOCAL().filter(x=>x.id!==m.id))}else{await sb.from('meus_esbocos').delete().eq('id',m.id)}ME=ME.filter(x=>x.id!==m.id);fecharFormMe()};
+$('#me-ver').onclick=async()=>{clearTimeout(meTimer);meTimer=null;await salvarMe(true);const m=ME.find(x=>x.id===meEdit);if(m)abrirMeu(m)};
+$('#me-list').addEventListener('click',e=>{const b=e.target.closest('[data-me]');if(b)abrirFormMe(ME.find(m=>String(m.id)===b.dataset.me))});
+document.addEventListener('click',e=>{if(e.target.closest('[data-meus]'))mostrarMeus()});
+
+// ================= CRONÔMETRO DO PÚLPITO =================
+const CR={min:store.get('crono_min',30),fim:0,resto:null,rodando:false,t:0,lock:null};
+function crTxt(ms){const neg=ms<0;ms=Math.abs(ms);const s=Math.round(ms/1000),m=Math.floor(s/60);return (neg?'+':'')+m+':'+String(s%60).padStart(2,'0')}
+function crPintar(){const el=$('#cr-t');if(!el)return;const ms=CR.rodando?CR.fim-Date.now():(CR.resto??CR.min*60000);
+  el.textContent=crTxt(ms);const p=$('#crono');p.classList.toggle('alerta',ms<=5*60000&&ms>60000);p.classList.toggle('fim',ms<=60000);p.classList.toggle('rodando',CR.rodando);
+  if(CR.rodando&&ms<=0&&!CR.av){CR.av=1;try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}}
+async function crLock(on){try{if(on&&'wakeLock' in navigator){CR.lock=await navigator.wakeLock.request('screen')}else if(!on&&CR.lock){await CR.lock.release();CR.lock=null}}catch(e){}}
+function crPlay(){if(CR.rodando){CR.resto=CR.fim-Date.now();CR.rodando=false;clearInterval(CR.t);crLock(false)}
+  else{CR.fim=Date.now()+(CR.resto??CR.min*60000);CR.rodando=true;CR.av=CR.fim-Date.now()<=0?1:0;clearInterval(CR.t);CR.t=setInterval(crPintar,500);crLock(true)}crPintar()}
+function crZerar(){CR.rodando=false;CR.resto=null;CR.av=0;clearInterval(CR.t);crLock(false);crPintar()}
+$('#cr-t').onclick=crPlay;
+$('#cr-cfg').onclick=()=>{$('#cr-pan').hidden=!$('#cr-pan').hidden};
+$('#cr-pan').addEventListener('click',e=>{const b=e.target.closest('[data-crm]');if(b){CR.min=Math.max(1,Math.min(180,b.dataset.crm[0]==='+'||b.dataset.crm[0]==='-'?CR.min+(+b.dataset.crm):+b.dataset.crm));store.set('crono_min',CR.min);$('#cr-v').textContent=CR.min+' min';crZerar();return}
+  if(e.target.closest('#cr-zero')){crZerar();$('#cr-pan').hidden=true}});
+$('#cr-v').textContent=CR.min+' min';crPintar();
 
 // ================= INÍCIO e BOAS-VINDAS =================
 function renderHome(){
