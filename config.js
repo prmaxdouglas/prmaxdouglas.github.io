@@ -18,7 +18,8 @@ window.APP_CONFIG = {
   // Bônus: livros do Pr. Max para assinantes (PDFs na pasta "bonus" do Supabase Storage)
   BONUS: [
     { titulo: "Antes da Mensagem", autor: "Pr. Max Douglas", capa: "bonus-antes.jpg", arquivo: "antes-da-mensagem.pdf" },
-    { titulo: "Pregadores como Apolo, Igrejas como Éfeso", autor: "Pr. Max Douglas", capa: "bonus-apolo.jpg", arquivo: "pregadores-como-apolo.pdf" }
+    { titulo: "Pregadores como Apolo, Igrejas como Éfeso", autor: "Pr. Max Douglas", capa: "bonus-apolo.jpg", arquivo: "pregadores-como-apolo.pdf" },
+    { titulo: "Pregação Relevante", autor: "Pr. Neto Andrade", capa: "bonus-pregacao.jpg", arquivo: "pregacao-relevante.pdf" }
   ],
   // Doações (PIX da igreja). Aparece na página do autor e na Conta; some no app das lojas (MODO_LOJA).
   // Para tirar, apague a chave. Quando mudar a finalidade (ex.: construção), troque só o texto.
