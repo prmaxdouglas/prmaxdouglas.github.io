@@ -597,14 +597,14 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
       <div id="cor-list"></div>
     </div>
     <div id="pn-preg" hidden>
-      <form id="f-preg" class="form">
+      <form id="f-preg" class="form" novalidate>
         <label for="g-nome">Nome *</label><input id="g-nome" required maxlength="80">
         <label for="g-tit">Título ministerial</label><input id="g-tit" maxlength="60" placeholder="Ex.: Pastor, Pastora, Missionária, Evangelista">
         <label for="g-igr">Igreja / ministério</label><input id="g-igr" maxlength="100">
         <label for="g-cid">Cidade / estado</label><input id="g-cid" maxlength="60" placeholder="Ex.: Campinas – SP">
         <label for="g-res">Frase de apresentação (aparece na lista e em destaque na página)</label><input id="g-res" maxlength="160">
-        <label for="g-ind">Sua palavra sobre o pregador (aparece no final da página dele)</label><textarea id="g-ind" maxlength="1200"></textarea>
-        <label for="g-bio">Vida e ministério</label><textarea id="g-bio" style="min-height:180px" maxlength="12000" placeholder="Deixe uma linha em branco entre os parágrafos."></textarea>
+        <label for="g-ind">Sua palavra sobre o pregador (aparece no final da página dele)</label><textarea id="g-ind" maxlength="6000"></textarea>
+        <label for="g-bio">Vida e ministério</label><textarea id="g-bio" style="min-height:180px" maxlength="40000" placeholder="Deixe uma linha em branco entre os parágrafos."></textarea>
         <label for="g-ig">Instagram (opcional)</label><input id="g-ig" maxlength="120" placeholder="@usuario">
         <label for="g-yt">YouTube (opcional, link do canal)</label><input id="g-yt" maxlength="200" placeholder="https://youtube.com/@...">
         <label for="g-wa">WhatsApp para convites (opcional, com DDD)</label><input id="g-wa" inputmode="tel" maxlength="20" placeholder="19 99999-9999">
@@ -1225,7 +1225,10 @@ const G=['nome','tit','igr','cid','res','ind','bio','ig','yt','wa'],GC=['nome','
 function modoPreg(g){editPreg=g?g.id:null;G.forEach((k,i)=>$('#g-'+k).value=g?(g[GC[i]]||''):'');$('#g-ord').value=g?g.ordem:100;$('#g-pub').checked=g?g.publicado:true;$('#g-foto').value='';$('#g-capa').value='';
   $('#g-enviar').textContent=g?'Salvar alterações':'Salvar pregador';$('#g-cancel').hidden=!g;$('#g-msg').textContent=g?'Editando: '+g.nome+' (deixe as imagens vazias para manter as atuais)':'';if(g)$('#f-preg').scrollIntoView({behavior:'smooth'})}
 $('#g-cancel').onclick=()=>modoPreg(null);
-$('#f-preg').onsubmit=async e=>{e.preventDefault();if(!autor)return;const m=t=>$('#g-msg').textContent=t;
+$('#f-preg').onsubmit=async e=>{e.preventDefault();const m=t=>{$('#g-msg').textContent=t;toast(t)};
+  if(!autor){m('Saia e entre de novo com o e-mail do autor para salvar.');return}
+  if(!$('#g-nome').value.trim()){m('Preencha o nome do pregador.');$('#g-nome').focus();return}
+  m('Salvando…');
   const row={};G.forEach((k,i)=>row[GC[i]]=$('#g-'+k).value.trim()||null);row.ordem=+$('#g-ord').value||100;row.publicado=$('#g-pub').checked;
   const velho=editPreg?P.find(x=>x.id===editPreg):null;$('#g-enviar').disabled=true;
   try{const ff=$('#g-foto').files[0],fc=$('#g-capa').files[0];
