@@ -456,6 +456,7 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
 .sld-z{position:absolute;top:0;bottom:0;width:35%;background:none;border:0}.sld-zl{left:0}.sld-zr{right:0}
 .sld-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#0b0a08;border-top:1px solid #3a2f1a}
 .sld-bar button{background:#1a160e;color:#f3dc9a;border:1px solid #4a3c20;border-radius:10px;padding:8px 11px;font:600 13px Inter}.sld-bar span{color:#cdb98a;font:600 13px Inter;min-width:46px;text-align:center}
+.spam-aviso{margin:10px 0 12px;padding:11px 13px;border-radius:12px;border:1px solid rgba(212,176,98,.45);background:rgba(212,176,98,.08);font:13.5px/1.5 Inter;color:var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 13px;font:600 13px Inter}.chip.on{background:linear-gradient(90deg,#f3dc9a,#b88a3a);color:#0b0906;border-color:transparent}
 .ags{border:1px solid var(--gold2);border-radius:16px;padding:14px;margin:6px 0 14px;background:rgba(212,176,98,.06)}
 </style>
@@ -845,7 +846,8 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
   <section id="v-conta" class="page" hidden>
     <div id="c-fora">
       <h2 class="gt">Entrar</h2>
-      <p class="lead">Já é assinante? Entre com o <b>mesmo e-mail usado na compra</b>. Enviaremos um código de acesso.</p>
+      <p class="lead">Já é assinante ou recebeu uma cortesia? Entre com o <b>mesmo e-mail usado na compra</b> (ou o e-mail em que recebeu a cortesia). Enviaremos um código de acesso.</p>
+      <div class="spam-aviso">📩 <b>Não chegou o código?</b> Procure na caixa de <b>Spam</b>, <b>Lixo eletrônico</b> ou na aba <b>Promoções</b>. Se estiver lá, marque como "Não é spam" para os próximos chegarem certinho.</div>
       <form id="f-email" class="form">
         <label for="email">E-mail</label>
         <input id="email" type="email" autocomplete="email" required placeholder="seuemail@exemplo.com">
@@ -855,6 +857,8 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
         <label for="codigo">Código recebido por e-mail</label>
         <input id="codigo" inputmode="numeric" autocomplete="one-time-code" required maxlength="10" placeholder="000000">
         <button class="cta" type="submit">Entrar</button>
+        <div class="spam-aviso">📩 O código pode levar até 2 minutos e às vezes cai no <b>Spam</b>, <b>Lixo eletrônico</b> ou em <b>Promoções</b>. Confira lá também.</div>
+        <button class="ghost" type="button" id="b-reenviar" disabled>Reenviar código</button>
         <button class="ghost" type="button" id="b-voltar">Usar outro e-mail</button>
       </form>
       <form id="f-senha" class="form" hidden>
@@ -1126,7 +1130,9 @@ $('#f-email').onsubmit=async e=>{e.preventDefault();const em=$('#email').value.t
   if(DEMO){pendente=em;$('#f-email').hidden=true;$('#f-codigo').hidden=false;msg('Modo demonstração: digite qualquer código.');return}
   msg('Enviando…');const {error}=await sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:true}});
   if(error){msg('Não foi possível enviar agora: '+error.message);return}
-  pendente=em;$('#f-email').hidden=true;$('#f-codigo').hidden=false;msg('Enviamos um código para '+em+'. Confira também a caixa de spam.');$('#codigo').focus()};
+  pendente=em;$('#f-email').hidden=true;$('#f-codigo').hidden=false;msg('Enviamos um código para '+em+'.');$('#codigo').focus();esperaReenvio()};
+function esperaReenvio(){const b=$('#b-reenviar');let t=45;b.disabled=true;b.textContent='Reenviar código ('+t+'s)';clearInterval(b._i);b._i=setInterval(()=>{t--;if(t<=0){clearInterval(b._i);b.disabled=false;b.textContent='Reenviar código'}else b.textContent='Reenviar código ('+t+'s)'},1000)}
+$('#b-reenviar').onclick=async()=>{if(!pendente||DEMO)return;msg('Reenviando…');const {error}=await sb.auth.signInWithOtp({email:pendente,options:{shouldCreateUser:true}});msg(error?'Não foi possível reenviar agora: '+error.message:'Enviamos um novo código para '+pendente+'. Veja também no Spam.');esperaReenvio()};
 $('#b-senha').onclick=()=>{const on=$('#f-senha').hidden;$('#f-senha').hidden=!on;$('#f-email').hidden=on;$('#f-codigo').hidden=true;$('#b-senha').textContent=on?'Entrar com código por e-mail':'Entrar com senha';msg('')};
 $('#f-senha').onsubmit=async e=>{e.preventDefault();if(DEMO){email=$('#em2').value;sub=true;await carregar();return}
   msg('Conferindo…');const {error}=await sb.auth.signInWithPassword({email:$('#em2').value.trim().toLowerCase(),password:$('#pw').value});
@@ -1326,7 +1332,10 @@ async function listarCortesias(){const L=$('#cor-list');if(!sb){L.innerHTML='';r
 $('#f-cor').onsubmit=async e=>{e.preventDefault();const em=$('#cor-email').value.trim().toLowerCase(),m=+$('#cor-tempo').value;$('#cor-msg').textContent='Liberando…';
   const r=await sb.rpc('liberar_cortesia',{p_email:em,p_meses:m||null,p_nome:$('#cor-nome').value.trim()||null});
   if(r.error){$('#cor-msg').textContent='Não foi possível: '+r.error.message;return}
-  $('#cor-msg').textContent=r.data==='ja_assinante'?'Esta pessoa já é assinante paga: nada a mudar.':'Liberado ✓ Avise a pessoa para entrar no app com '+em+'.';$('#f-cor').reset();listarCortesias()};
+  if(r.data==='ja_assinante'){$('#cor-msg').textContent='Esta pessoa já é assinante paga: nada a mudar.';return}
+  const txt=`A paz do Senhor! Liberei para você o acesso de cortesia ao app Construindo & Compartilhando – Esboços com Mensagens 🙏\n\n1) Abra: https://app.construindoecompartilhando.com.br\n2) Toque em Conta › Entrar e use este e-mail: ${em}\n3) Digite o código que chegar no seu e-mail.\n\n⚠️ Se o código não aparecer na caixa de entrada, procure no Spam, Lixo eletrônico ou Promoções.\n\nDeus abençoe! – Pr. Max Douglas`;
+  $('#cor-msg').innerHTML=`Liberado ✓ Envie esta mensagem para a pessoa:<textarea readonly rows="9" style="width:100%;margin-top:8px">${esc(txt)}</textarea><a class="cta" style="display:block;text-align:center;margin-top:8px" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">Enviar pelo WhatsApp</a>`;
+  $('#f-cor').reset();listarCortesias()};
 $('#cor-list').addEventListener('click',async e=>{const b=e.target.closest('[data-cordel]');if(!b||!confirm('Tirar o acesso gratuito de '+b.dataset.cordel+'?'))return;
   const r=await sb.rpc('remover_cortesia',{p_email:b.dataset.cordel});if(r.error)toast('Não foi possível: '+r.error.message);listarCortesias()});
 // entrada suave dos blocos ao rolar a página (página dos pregadores)
