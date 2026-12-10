@@ -2,7 +2,7 @@
 // - "casca" do app, Bíblia, fontes e bibliotecas ficam guardadas no aparelho;
 // - as respostas do servidor (lista de esboços, pregadores, estudos, agenda…) ficam
 //   guardadas na última vez que a pessoa abriu com internet e são usadas quando cair a conexão.
-const CACHE = "cc-v41";            // casca (troca a cada versão)
+const CACHE = "cc-v43";            // casca (troca a cada versão)
 const LIBS = "cc-libs";            // fontes e bibliotecas externas (permanente)
 const DADOS = "cc-dados";          // respostas do servidor (apagado ao sair da conta)
 const SUPA = "tfbensjghcqcveputsju.supabase.co";
@@ -45,7 +45,15 @@ self.addEventListener("fetch", e => {
 
   // 3) Arquivos do próprio app: rede primeiro; sem internet, a cópia guardada
   if (req.method !== "GET" || u.origin !== location.origin) return;
-  e.respondWith(fetch(req).then(r => guardar(CACHE, req, r)).catch(() => caches.match(req, { ignoreSearch: true }).then(m => m || (req.mode === "navigate" ? caches.match("index.html") : Response.error()))));
+  // rede com prazo: se a internet estiver lenta, abre na hora com a cópia guardada e atualiza por trás
+  e.respondWith((async () => {
+    const guardada = () => caches.match(req, { ignoreSearch: true }).then(m => m || (req.mode === "navigate" ? caches.match("index.html") : undefined));
+    const rede = fetch(req).then(r => guardar(CACHE, req, r));
+    const m = await guardada();
+    if (!m) return rede.catch(() => Response.error());
+    e.waitUntil(rede.catch(() => {}));
+    return Promise.race([rede.catch(() => m), new Promise(ok => setTimeout(() => ok(m), 2500))]);
+  })());
 });
 
 // Notificações (segunda e quinta: esboço novo)

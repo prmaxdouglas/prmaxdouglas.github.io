@@ -485,7 +485,7 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
       <button class="atalho" data-go="pregadores"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.7-3.6 3.3-5.5 6.5-5.5s5.8 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg><b>Pregadores</b><span>Vidas e ministérios</span></button>
       <button class="atalho" data-ag="1"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 7H3.5M5 12H3.5M5 17H3.5M9 3v18M12 8h4M12 12h4"/></svg><b>Agenda e Flyers</b><span>Agenda e cartaz</span></button>
       <button class="atalho" data-go="ilustr"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/></svg><b>Ilustrações</b><span>Histórias para cada tema</span></button>
-      <button class="atalho" data-go="devoc"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><b>Devocional</b><span>Uma palavra para cada dia</span></button>
+      <button class="atalho" data-go="devoc"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><b>Devocional</b><span>Uma palavra para a semana</span></button>
       <button class="atalho at-largo" data-meus="1"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M14 7l3 3"/></svg><b>Escreva seu esboço</b><span>Com dicas dos esboços do Pr. Max</span></button>
     </div>
     <div id="sers-wrap" hidden><div class="sec"><h3>Séries para pregar</h3></div><div class="sers" id="sers"></div></div>
@@ -640,7 +640,7 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
         <button class="cta" type="submit" id="dv-enviar">Salvar devocional</button><button class="ghost" type="button" id="dv-cancel" hidden>Cancelar edição</button>
         <p class="note" id="dv-msg" role="status"></p>
       </form>
-      <p class="note">Os assinantes recebem um aviso no celular todo dia às 6h30 quando há devocional para o dia.</p>
+      <p class="note">Os assinantes recebem um aviso no celular às 6h30 do dia de cada devocional (segunda-feira).</p>
       <div id="dv-adm"></div>
     </div>
     <div id="pn-cor" hidden>
@@ -814,7 +814,7 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
   </section>
   <section id="v-devoc" class="page" hidden>
     <button class="vback" data-go="home">← Início</button>
-    <h2 class="gt">Devocional do dia</h2>
+    <h2 class="gt">Devocional da semana</h2>
     <div id="dv-hoje"></div>
     <div id="dv-ant"></div>
   </section>
@@ -981,7 +981,8 @@ async function prepararOffline(forcar){
     // fontes dos flyers (ficam guardadas para criar flyers sem internet)
     try{await Promise.all(["700 60px Cinzel","500 40px Cinzel","60px 'Great Vibes'","italic 400 36px Literata","500 28px Inter","600 28px Inter","700 28px Inter","800 28px Inter","400 60px Anton","700 40px Literata","italic 700 28px Inter"].map(x=>document.fonts.load(x).catch(()=>0)))}catch(e){}
     // Bíblia completa
-    if(!store.get('biblia_off',0)||forcar){const c=await caches.open('cc-libs');const L=['biblia/livros.json','biblia/glossario.json',...Array.from({length:66},(_,i)=>`biblia/${String(i+1).padStart(2,'0')}.json`)];
+    const dadosCaros=navigator.connection&&(navigator.connection.saveData||/2g/.test(navigator.connection.effectiveType||''));
+    if((!store.get('biblia_off',0)&&!dadosCaros)||forcar){const c=await caches.open('cc-libs');const L=['biblia/livros.json','biblia/glossario.json',...Array.from({length:66},(_,i)=>`biblia/${String(i+1).padStart(2,'0')}.json`)];
       let ok=0;for(const u of L){try{const r=await fetch(u);if(r.ok){await c.put(u,r);ok++}}catch(e){}}if(ok===L.length)store.set('biblia_off',1)}
     // esboços completos (só quem tem acesso)
     if(sub||autor){const h=hojeBR();let todos=[],de=0;
@@ -994,7 +995,7 @@ async function prepararOffline(forcar){
     try{const imgs=new Set();(P||[]).forEach(g=>{if(g.foto)imgs.add(imgUrl(g.foto));if(g.capa)imgs.add(imgUrl(g.capa))});(ES||[]).forEach(x=>x.imagem&&imgs.add(imgUrl(x.imagem)));(R||[]).forEach(x=>x.imagem&&imgs.add(imgUrl(x.imagem)));
       await Promise.all([...imgs].map(u=>fetch(u).catch(()=>0)))}catch(e){}
     // livros bônus (PDF) para ler sem internet
-    if(livreAssin()){const c=await caches.open('cc-libs');for(const L of (C.BONUS||[])){try{if(await c.match('/__off/livro/'+L.arquivo)&&!forcar)continue;
+    if(forcar&&livreAssin()){const c=await caches.open('cc-libs');for(const L of (C.BONUS||[])){try{if(await c.match('/__off/livro/'+L.arquivo)&&!forcar)continue;
       const {data}=await sb.storage.from('bonus').createSignedUrl(L.arquivo,600);if(!data)continue;const r=await fetch(data.signedUrl);if(r.ok)await c.put('/__off/livro/'+L.arquivo,r)}catch(e){}}}
     // leitores de Word/PDF/Pages (para importar esboço sem internet)
     try{await Promise.all(['https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js','https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js','https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js','https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js'].map(u=>fetch(u,{mode:'no-cors'}).catch(()=>0)))}catch(e){}
@@ -1160,7 +1161,7 @@ async function carregar(){
     const rec=D.filter(x=>!x.gratuito&&(x.lib||'')<=hj).sort((a,b)=>(b.lib||'').localeCompare(a.lib||'')||(b.vol-a.vol));
     WEEK=rec.length?rec[0].id:null;
     renderAll();route();
-    if(!DEMO&&navigator.onLine)setTimeout(()=>{prepararOffline(false);enviarPendentes()},2500);
+    if(!DEMO&&navigator.onLine){setTimeout(enviarPendentes,3000);const leve=()=>prepararOffline(false);setTimeout(()=>('requestIdleCallback' in window?requestIdleCallback(leve,{timeout:8000}):leve()),12000)}
   }catch(err){$('#list').innerHTML='<li class="empty">Não foi possível carregar o acervo. Verifique sua conexão e tente de novo.</li>'}
 }
 
@@ -2324,17 +2325,17 @@ $('#il-adm').addEventListener('click',async e=>{const ed=e.target.closest('[data
 // ================= DEVOCIONAL DO DIA (assinantes) =================
 let DV=[],dvEdit=null;
 async function carregarDev(){if(DEMO||!sb||!(sub||autor)){DV=[];pintarDevHome();return}try{const r=await sb.from('devocionais').select('*').order('data',{ascending:false}).limit(90);DV=r.error?[]:(r.data||[])}catch(e){DV=[]}pintarDevHome()}
-const dvHoje=()=>DV.find(d=>d.data===hojeBR()&&d.publicado);
+const dvHoje=()=>{const h=hojeBR(),ini=new Date(Date.parse(h+'T12:00:00')-6*864e5).toISOString().slice(0,10);return DV.filter(d=>d.publicado&&d.data<=h&&d.data>=ini).sort((a,b)=>b.data.localeCompare(a.data))[0]};
 function pintarDevHome(){const b=$('#devc');if(!b)return;const d=dvHoje();if(!d||!livreAssin()){b.hidden=true;return}b.hidden=false;
-  b.innerHTML=`<span class="k">☀️ Devocional do dia</span><b>${esc(d.titulo)}</b>${d.referencia?`<span class="r">${esc(d.referencia)}</span>`:''}`}
+  b.innerHTML=`<span class="k">☀️ Devocional da semana</span><b>${esc(d.titulo)}</b>${d.referencia?`<span class="r">${esc(d.referencia)}</span>`:''}`}
 $('#devc').onclick=()=>show('devoc');
 const dvArt=d=>`<article class="dv-art"><span class="sc" style="font:26px/1 'Great Vibes';color:var(--gold)">${dataBR(d.data)}</span><h2 class="gt" style="margin:4px 0 6px">${esc(d.titulo)}</h2>${d.versiculo?`<p class="vq">“${esc(d.versiculo)}”${d.referencia?`<br><small>${esc(d.referencia)}</small>`:''}</p>`:d.referencia?`<p class="note">${esc(d.referencia)}</p>`:''}<div class="prose">${paras(d.texto)}</div>${d.oracao?`<div class="or"><b>Oração</b>${esc(d.oracao)}</div>`:''}</article>`;
 function renderDevoc(){
-  if(!livreAssin()){$('#dv-hoje').innerHTML='<p class="empty">O devocional do dia é um recurso para assinantes.</p>'+(!C.MODO_LOJA?planosHTML():'');$('#dv-ant').innerHTML='';return}
-  const h=hojeBR(),d=dvHoje(),ant=DV.filter(x=>x.publicado&&x.data<h);
-  $('#dv-hoje').innerHTML=d?dvArt(d):'<p class="empty">O devocional de hoje ainda não foi publicado. Veja os anteriores abaixo.</p>';
+  if(!livreAssin()){$('#dv-hoje').innerHTML='<p class="empty">O devocional da semana é um recurso para assinantes.</p>'+(!C.MODO_LOJA?planosHTML():'');$('#dv-ant').innerHTML='';return}
+  const h=hojeBR(),d=dvHoje(),ant=DV.filter(x=>x.publicado&&x.data<=h&&(!d||x.id!==d.id));
+  $('#dv-hoje').innerHTML=d?dvArt(d):'<p class="empty">O devocional desta semana sai na segunda-feira. Veja os anteriores abaixo.</p>';
   $('#dv-ant').innerHTML=ant.length?`<div class="sec"><h3>Devocionais anteriores</h3></div>`+ant.slice(0,30).map(x=>`<button class="artc" data-dv="${x.id}"><span class="im">☀️</span><span><b>${esc(x.titulo)}</b><span class="m">${dataBR(x.data)}${x.referencia?' · '+esc(x.referencia):''}</span></span></button>`).join(''):''}
-$('#dv-ant').addEventListener('click',e=>{const b=e.target.closest('[data-dv]');if(!b)return;const d=DV.find(x=>x.id===+b.dataset.dv);if(!d)return;$('#dv-hoje').innerHTML=dvArt(d)+'<button class="ghost" id="dv-volta">← Voltar ao devocional de hoje</button>';scrollTo({top:0,behavior:'smooth'});$('#dv-volta').onclick=renderDevoc});
+$('#dv-ant').addEventListener('click',e=>{const b=e.target.closest('[data-dv]');if(!b)return;const d=DV.find(x=>x.id===+b.dataset.dv);if(!d)return;$('#dv-hoje').innerHTML=dvArt(d)+'<button class="ghost" id="dv-volta">← Voltar ao devocional da semana</button>';scrollTo({top:0,behavior:'smooth'});$('#dv-volta').onclick=renderDevoc});
 function renderPainelDev(){if(!$('#dv-data').value)$('#dv-data').value=hojeBR();
   $('#dv-adm').innerHTML=DV.map(d=>`<div class="adm"><div>${dataBR(d.data)} · ${esc(d.titulo)}<small>${d.data>hojeBR()?'agendado':''}${d.publicado?'':' · oculto'}</small></div><span class="bt"><button class="ed" data-dved="${d.id}">Editar</button><button data-dvdel="${d.id}">Apagar</button></span></div>`).join('')||'<p class="empty">Nenhum devocional ainda. Dica: escreva vários de uma vez, com datas futuras; eles aparecem sozinhos no dia.</p>'}
 $('#f-dev').onsubmit=async e=>{e.preventDefault();if(!autor)return;const m=t=>$('#dv-msg').textContent=t;m('Salvando…');
