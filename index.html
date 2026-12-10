@@ -858,7 +858,7 @@ body.offl{padding-top:30px}body.offl .reader{top:calc(env(safe-area-inset-top,0p
   <section id="v-conta" class="page" hidden>
     <div id="c-fora">
       <h2 class="gt">Entrar</h2>
-      <p class="lead">Já é assinante ou recebeu uma cortesia? Entre com o <b>mesmo e-mail usado na compra</b> (ou o e-mail em que recebeu a cortesia). Enviaremos um código de acesso.</p>
+      <p class="lead">Já é assinante? Entre com o <b>mesmo e-mail usado na compra</b> ou o e-mail em que recebeu o seu acesso. Enviaremos um código de acesso.</p>
       <div class="spam-aviso">📩 <b>Não chegou o código?</b> Procure na caixa de <b>Spam</b>, <b>Lixo eletrônico</b> ou na aba <b>Promoções</b>. Se estiver lá, marque como "Não é spam" para os próximos chegarem certinho.</div>
       <form id="f-email" class="form">
         <label for="email">E-mail</label>
@@ -1349,7 +1349,7 @@ $('#f-cor').onsubmit=async e=>{e.preventDefault();const em=$('#cor-email').value
   const r=await sb.rpc('liberar_cortesia',{p_email:em,p_meses:m||null,p_nome:$('#cor-nome').value.trim()||null});
   if(r.error){$('#cor-msg').textContent='Não foi possível: '+r.error.message;return}
   if(r.data==='ja_assinante'){$('#cor-msg').textContent='Esta pessoa já é assinante paga: nada a mudar.';return}
-  const txt=`A paz do Senhor! Liberei para você o acesso de cortesia ao app Construindo & Compartilhando – Esboços com Mensagens 🙏\n\n1) Abra: https://app.construindoecompartilhando.com.br\n2) Toque em Conta › Entrar e use este e-mail: ${em}\n3) Digite o código que chegar no seu e-mail.\n\n⚠️ Se o código não aparecer na caixa de entrada, procure no Spam, Lixo eletrônico ou Promoções.\n\nDeus abençoe! – Pr. Max Douglas`;
+  const txt=`A paz do Senhor! Liberei o seu acesso ao app Construindo & Compartilhando – Esboços com Mensagens 🙏\n\n1) Abra: https://app.construindoecompartilhando.com.br\n2) Toque em Conta › Entrar e use este e-mail: ${em}\n3) Digite o código que chegar no seu e-mail.\n\n⚠️ Se o código não aparecer na caixa de entrada, procure no Spam, Lixo eletrônico ou Promoções.\n\nDeus abençoe! – Pr. Max Douglas`;
   $('#cor-msg').innerHTML=`Liberado ✓ Envie esta mensagem para a pessoa:<textarea readonly rows="9" style="width:100%;margin-top:8px">${esc(txt)}</textarea><a class="cta" style="display:block;text-align:center;margin-top:8px" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">Enviar pelo WhatsApp</a>`;
   $('#f-cor').reset();listarCortesias()};
 $('#cor-list').addEventListener('click',async e=>{const b=e.target.closest('[data-cordel]');if(!b||!confirm('Tirar o acesso gratuito de '+b.dataset.cordel+'?'))return;
