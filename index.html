@@ -431,6 +431,7 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
 .bv .row{display:flex;gap:10px;max-width:460px;width:100%;margin:0 auto}
 .bv .row button{flex:1;min-height:52px;border-radius:14px}
 [hidden]{display:none!important}
+body.offl{padding-top:30px}body.offl .reader{top:calc(env(safe-area-inset-top,0px) + 30px)!important}
 .off-aviso{position:fixed;top:env(safe-area-inset-top,0);left:0;right:0;z-index:999;background:#2a2112;color:#f3dc9a;font:600 13px Inter;text-align:center;padding:6px 10px;border-bottom:1px solid #6b5426}
 .off-box{margin:16px 0;padding:14px 16px;border:1px solid var(--gold2);border-radius:14px;background:rgba(212,176,98,.07)}
 .off-box h4{margin:0 0 6px;font:700 15px Inter;color:var(--gold)}.off-box p{margin:0 0 10px;font:14px/1.5 Inter;color:var(--ink)}
@@ -1020,7 +1021,7 @@ async function enviarPendentes(){if(DEMO||!sb||!navigator.onLine||!email)return;
   for(const m of pm){const {id,_pend,...row}=m;try{const r=id>0?await sb.from('meus_esbocos').update(row).eq('id',id).select().single():await sb.from('meus_esbocos').insert({...row,email:email.toLowerCase()}).select().single();
     if(r.error)rest.push(m);else{const i=ME.findIndex(x=>x.id===id);if(i>=0)ME[i]=r.data;if(meEdit===id)meEdit=r.data.id}}catch(e){rest.push(m)}}
   store.set('pend_meus',rest);if(rest.length<pm.length){toast('Seus esboços guardados sem internet foram enviados ✓');carregarMeus()}}
-function avisoRede(){const e=$('#off-aviso');if(e)e.hidden=navigator.onLine}
+function avisoRede(){const e=$('#off-aviso');if(e)e.hidden=navigator.onLine;document.body.classList.toggle('offl',!navigator.onLine);try{renderList()}catch(_){}}
 addEventListener('online',()=>{avisoRede();enviarPendentes();toast('Internet de volta')});
 addEventListener('offline',()=>{avisoRede();toast('Sem internet: usando o conteúdo salvo no aparelho')});
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)};
@@ -1029,14 +1030,15 @@ const favIco='<svg class="ico fav" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-
 const row=x=>`<li><button class="item" data-n="${x.id}"><span class="num">${x.n}</span><span><b>${esc(x.titulo)}${x.id===WEEK?'<span class="new">Novo</span>':''}${x.gratuito&&!sub?'<span class="new" style="background:none;border:1px solid var(--gold2);color:var(--gold)">Grátis</span>':''}${autor&&!x.gratuito&&x.lib>new Date(Date.now()-3*3600e3).toISOString().slice(0,10)?`<span class="new" style="background:none;border:1px dashed var(--soft);color:var(--soft)">Prévia · libera ${dataBR(x.lib)}</span>`:''}</b><span class="m">Vol. ${x.vol} · ${esc(x.texto||'Texto a critério')} · ${esc(x.tema)}</span></span>${!open_(x)?lockIco:favs.includes(x.id)?favIco:''}</button></li>`;
 function renderList(){
   const q=norm($('#q').value.trim());
-  let L=D.filter(x=>!tema||x.tema===tema);
+  const hj=new Date(Date.now()-3*3600e3).toISOString().slice(0,10),off=!navigator.onLine;
+  let L=D.filter(x=>(!tema||x.tema===tema)&&(!off||(open_(x)&&(!x.lib||x.lib<=hj))));
   if(q)L=L.filter(x=>x._s.includes(q));
   const o=$('#ord').value;
   if(o==='n')L.sort((a,b)=>(b.lib||'').localeCompare(a.lib||'')||(b.vol-a.vol)||(a.n-b.n));
   else if(o==='az')L.sort((a,b)=>a.titulo.localeCompare(b.titulo,'pt'));
   else L.sort((a,b)=>(BOOKS.indexOf(a.livro)+1||99)-(BOOKS.indexOf(b.livro)+1||99));
   if(q){const sc=x=>norm(x.titulo).includes(q)?0:1;L.sort((a,b)=>sc(a)-sc(b))}
-  $('#count').textContent=L.length+(L.length===1?' esboço com mensagem':' esboços com mensagens');
+  $('#count').textContent=L.length+(L.length===1?' esboço com mensagem':' esboços com mensagens')+(off?' · sem internet: só os disponíveis':'');
   $('#fbadge').classList.toggle('on',!!tema);$('#ftxt').textContent=tema;
   $('#list').innerHTML=L.length?L.map(row).join(''):'<li class="empty">Nenhum esboço com mensagem encontrado.</li>';
 }
@@ -1081,7 +1083,7 @@ async function openReader(id){
   const x=D.find(e=>e.id===id);if(!x)return;
   if(!open_(x)){$('#sheet h2').textContent='Este esboço com mensagem é para assinantes';$('#sheettxt').textContent=`"${x.titulo}" faz parte do acervo para assinantes.${email?'':' Se já é assinante, entre com o e-mail da compra.'}`;$('#sheetgo').textContent=email?'Ver minha conta':'Entrar';$('#sheet').classList.add('on');return}
   const f=await conteudo(id);
-  if(!f){toast(navigator.onLine?'Não foi possível abrir. Entre novamente na sua conta.':'Sem internet: este esboço ainda não foi baixado. Abra o app com internet uma vez.');return}
+  if(!f){toast(navigator.onLine?'Não foi possível abrir. Entre novamente na sua conta.':(x.lib&&x.lib>new Date(Date.now()-3*3600e3).toISOString().slice(0,10)?'Esboço em prévia: abre só com internet.':'Sem internet: este esboço ainda não foi baixado. Use "Baixar / atualizar agora" na Conta.'));return}
   cur=id;
   $('#rhead').innerHTML=`<div class="n">Volume ${f.vol} · ${esc(f.tema)}</div><span class="sc">esboço ${f.n}</span><h2 class="gt">${esc(f.titulo)}</h2><span class="base">Texto: ${esc(f.texto||'a critério do pregador')}</span>`;
   $('#rbody').innerHTML=`${(f.leitura||[]).map(blk).join('')}
@@ -2342,7 +2344,7 @@ const dvArt=d=>`<article class="dv-art"><span class="sc" style="font:26px/1 'Gre
 function renderDevoc(){
   if(!livreAssin()){$('#dv-hoje').innerHTML='<p class="empty">O devocional da semana é um recurso para assinantes.</p>'+(!C.MODO_LOJA?planosHTML():'');$('#dv-ant').innerHTML='';return}
   const h=hojeBR(),d=dvHoje(),ant=DV.filter(x=>x.publicado&&x.data<=h&&(!d||x.id!==d.id));
-  $('#dv-hoje').innerHTML=d?dvArt(d):'<p class="empty">O devocional desta semana sai na segunda-feira. Veja os anteriores abaixo.</p>';
+  $('#dv-hoje').innerHTML=d?dvArt(d):'<p class="empty">'+((DV||[]).some(d=>d.publicado!==false&&d.data<=new Date(Date.now()-3*3600e3).toISOString().slice(0,10))?'O devocional desta semana sai na segunda-feira, às 6h30. Veja os anteriores abaixo.':'O primeiro devocional sai na segunda-feira, 14/12, às 6h30.')+'</p>';
   $('#dv-ant').innerHTML=ant.length?`<div class="sec"><h3>Devocionais anteriores</h3></div>`+ant.slice(0,30).map(x=>`<button class="artc" data-dv="${x.id}"><span class="im">☀️</span><span><b>${esc(x.titulo)}</b><span class="m">${dataBR(x.data)}${x.referencia?' · '+esc(x.referencia):''}</span></span></button>`).join(''):''}
 $('#dv-ant').addEventListener('click',e=>{const b=e.target.closest('[data-dv]');if(!b)return;const d=DV.find(x=>x.id===+b.dataset.dv);if(!d)return;$('#dv-hoje').innerHTML=dvArt(d)+'<button class="ghost" id="dv-volta">← Voltar ao devocional da semana</button>';scrollTo({top:0,behavior:'smooth'});$('#dv-volta').onclick=renderDevoc});
 function renderPainelDev(){if(!$('#dv-data').value)$('#dv-data').value=hojeBR();
