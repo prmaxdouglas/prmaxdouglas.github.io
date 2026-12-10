@@ -431,9 +431,13 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
 .bv .row{display:flex;gap:10px;max-width:460px;width:100%;margin:0 auto}
 .bv .row button{flex:1;min-height:52px;border-radius:14px}
 [hidden]{display:none!important}
+.off-aviso{position:fixed;top:env(safe-area-inset-top,0);left:0;right:0;z-index:999;background:#2a2112;color:#f3dc9a;font:600 13px Inter;text-align:center;padding:6px 10px;border-bottom:1px solid #6b5426}
+.off-box{margin:16px 0;padding:14px 16px;border:1px solid var(--gold2);border-radius:14px;background:rgba(212,176,98,.07)}
+.off-box h4{margin:0 0 6px;font:700 15px Inter;color:var(--gold)}.off-box p{margin:0 0 10px;font:14px/1.5 Inter;color:var(--ink)}
 </style>
 </head>
 <body>
+<div id="off-aviso" class="off-aviso" hidden role="status">📶 Sem internet · usando o conteúdo salvo no aparelho</div>
 <div class="splash" id="splash" aria-hidden="true"><div><h1 class="gt">CONSTRUINDO &amp;<br>COMPARTILHANDO</h1><span class="sc">Esboços com Mensagens</span><small>Pr. Max Douglas</small></div></div>
 <div class="app">
   <section id="v-home">
@@ -797,6 +801,7 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
       <button class="ghost" id="b-sair">Sair</button>
     </div>
     <div id="c-assinar" class="planos-venda" hidden></div>
+    <div class="off-box" id="off-box" hidden></div>
     <p class="note" id="c-suporte"></p>
     <div class="bonus" data-bonus hidden></div>
     <div class="doacao" data-doacao hidden></div>
@@ -873,6 +878,43 @@ const BOOKS=['Gênesis','Êxodo','Levítico','Números','Deuteronômio','Josué'
 let ES=[],EF={},V=[],SR=[],SI=[],CAT=[],P=[],R=[],RF={},A=[],seg='podcast',autor=false,D=[],FULL={},tema='',sub=false,email='',favs=store.get('favs',[]),z=store.get('z',1),cur=null,WEEK=null,pendente=null;
 const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const open_=x=>!!x&&(x.gratuito||sub);
+// ================= SEM INTERNET =================
+const temSessaoGuardada=()=>{try{return Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k))}catch(e){return false}};
+async function offGuardar(nome,dados){try{const c=await caches.open('cc-dados');await c.put('/__off/'+nome,new Response(JSON.stringify(dados),{headers:{'Content-Type':'application/json'}}))}catch(e){}}
+async function offLer(nome){try{const c=await caches.open('cc-dados');const r=await c.match('/__off/'+nome);return r?await r.json():null}catch(e){return null}}
+let offBaixando=false;
+async function prepararOffline(forcar){
+  if(DEMO||!sb||offBaixando||!navigator.onLine||!('caches' in window))return;
+  const agora=Date.now();if(!forcar&&agora-store.get('off_quando',0)<12*3600e3){pintarOffline();return}
+  offBaixando=true;pintarOffline('Baixando para usar sem internet…');
+  try{
+    // Bíblia completa
+    if(!store.get('biblia_off',0)||forcar){const c=await caches.open('cc-libs');const L=['biblia/livros.json',...Array.from({length:66},(_,i)=>`biblia/${String(i+1).padStart(2,'0')}.json`)];
+      let ok=0;for(const u of L){try{const r=await fetch(u);if(r.ok){await c.put(u,r);ok++}}catch(e){}}if(ok===L.length)store.set('biblia_off',1)}
+    // esboços completos (só quem tem acesso)
+    if(sub||autor){const h=hojeBR();let todos=[],de=0;
+      for(;;){const r=await sb.from('esbocos').select('*').lte('lib',h).order('id').range(de,de+99);if(r.error)throw r.error;todos=todos.concat(r.data||[]);if(!r.data||r.data.length<100)break;de+=100}
+      await offGuardar('esbocos',todos);store.set('off_qtd',todos.length)}
+    // telas que dependem do servidor ficam guardadas ao serem carregadas; aqui só garantimos as listas principais
+    try{await carregarMeus()}catch(e){}
+    store.set('off_quando',agora);
+  }catch(e){}
+  offBaixando=false;pintarOffline();
+}
+function pintarOffline(txt){const b=$('#off-box');if(!b)return;if(!email||DEMO){b.hidden=true;return}b.hidden=false;
+  const q=store.get('off_qtd',0),bi=store.get('biblia_off',0),qd=store.get('off_quando',0);
+  b.innerHTML=`<h4>📶 Usar sem internet</h4><p>${txt?esc(txt):qd?`Pronto no aparelho: ${bi?'Bíblia completa':'Bíblia (parcial)'}${(sub||autor)&&q?`, ${q} esboços com mensagens`:''}, pregadores, estudos, agenda e seus esboços. Atualizado em ${new Date(qd).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}.`:'Ainda não baixado. Toque no botão com a internet ligada.'}</p>
+  <button class="ghost" id="off-baixar" ${offBaixando?'disabled':''}>${offBaixando?'Baixando…':'Baixar / atualizar agora'}</button>`;
+  $('#off-baixar').onclick=()=>{if(!navigator.onLine){toast('Ligue a internet para baixar');return}prepararOffline(true)}}
+async function enviarPendentes(){if(DEMO||!sb||!navigator.onLine||!email)return;
+  const pn=store.get('pend_notas',{});for(const id of Object.keys(pn)){try{const r=await sb.from('anotacoes').upsert({email:email.toLowerCase(),esboco_id:+id,texto:pn[id],atualizado:new Date().toISOString()},{onConflict:'email,esboco_id'});if(!r.error){const q=store.get('pend_notas',{});delete q[id];store.set('pend_notas',q)}}catch(e){}}
+  const pm=store.get('pend_meus',[]);if(!pm.length)return;let rest=[];
+  for(const m of pm){const {id,_pend,...row}=m;try{const r=id>0?await sb.from('meus_esbocos').update(row).eq('id',id).select().single():await sb.from('meus_esbocos').insert({...row,email:email.toLowerCase()}).select().single();
+    if(r.error)rest.push(m);else{const i=ME.findIndex(x=>x.id===id);if(i>=0)ME[i]=r.data;if(meEdit===id)meEdit=r.data.id}}catch(e){rest.push(m)}}
+  store.set('pend_meus',rest);if(rest.length<pm.length){toast('Seus esboços guardados sem internet foram enviados ✓');carregarMeus()}}
+function avisoRede(){const e=$('#off-aviso');if(e)e.hidden=navigator.onLine}
+addEventListener('online',()=>{avisoRede();enviarPendentes();toast('Internet de volta')});
+addEventListener('offline',()=>{avisoRede();toast('Sem internet: usando o conteúdo salvo no aparelho')});
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)};
 const lockIco='<svg class="ico lk" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 const favIco='<svg class="ico fav" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
@@ -913,6 +955,7 @@ function renderConta(){if(typeof renderBonus==='function')renderBonus();
   $('#b-painel').hidden=!autor;
   const podeVender=!C.MODO_LOJA&&(C.CHECKOUT_URL||(C.PLANOS||[]).length);
   $('#c-assinar').hidden=!(podeVender&&!sub);$('#sheetvenda').hidden=!(podeVender&&!sub);$('#sheetgo').className=(podeVender&&!sub)?'ghost':'cta';document.querySelectorAll('.planos-venda').forEach(e=>e.innerHTML=planosHTML());
+  pintarOffline();
   $('#c-suporte').innerHTML=C.SUPORTE_EMAIL?`Dúvidas: <span style="user-select:all">${esc(C.SUPORTE_EMAIL)}</span>`:'';
 }
 function renderFavs(){const L=D.filter(x=>favs.includes(x.id));$('#favlist').innerHTML=L.length?L.map(row).join(''):'<li class="empty">Toque no marcador dentro de um esboço com mensagem para guardá-lo aqui.</li>'}
@@ -922,14 +965,15 @@ const blk=([k,h])=>k==='p'?`<p>${h}</p>`:`<div class="${k==='q'?'lq':k}">${h}</d
 async function conteudo(id){
   if(FULL[id])return FULL[id];
   if(DEMO){return FULL[id]=D.find(x=>x.id===id)}
-  const {data,error}=await sb.from('esbocos').select('*').eq('id',id).maybeSingle();
-  if(error||!data)return null;return FULL[id]=data;
+  let data=null;try{const r=await sb.from('esbocos').select('*').eq('id',id).maybeSingle();data=r.error?null:r.data}catch(e){}
+  if(!data){const off=await offLer('esbocos');data=off&&off.find(x=>x.id===id)||null}
+  if(!data)return null;return FULL[id]=data;
 }
 async function openReader(id){
   const x=D.find(e=>e.id===id);if(!x)return;
   if(!open_(x)){$('#sheet h2').textContent='Este esboço com mensagem é para assinantes';$('#sheettxt').textContent=`"${x.titulo}" faz parte do acervo para assinantes.${email?'':' Se já é assinante, entre com o e-mail da compra.'}`;$('#sheetgo').textContent=email?'Ver minha conta':'Entrar';$('#sheet').classList.add('on');return}
   const f=await conteudo(id);
-  if(!f){toast('Não foi possível abrir. Verifique sua conexão ou entre novamente.');return}
+  if(!f){toast(navigator.onLine?'Não foi possível abrir. Entre novamente na sua conta.':'Sem internet: este esboço ainda não foi baixado. Abra o app com internet uma vez.');return}
   cur=id;
   $('#rhead').innerHTML=`<div class="n">Volume ${f.vol} · ${esc(f.tema)}</div><span class="sc">esboço ${f.n}</span><h2 class="gt">${esc(f.titulo)}</h2><span class="base">Texto: ${esc(f.texto||'a critério do pregador')}</span>`;
   $('#rbody').innerHTML=`${(f.leitura||[]).map(blk).join('')}
@@ -987,7 +1031,7 @@ $('#f-codigo').onsubmit=async e=>{e.preventDefault();const tk=$('#codigo').value
   msg('Conferindo…');const {error}=await sb.auth.verifyOtp({email:pendente,token:tk,type:'email'});
   if(error){msg('Código inválido ou vencido. Tente de novo.');return}
   msg('');$('#codigo').value='';$('#f-codigo').hidden=true;$('#f-email').hidden=false;await carregar();toast(sub?'Bem-vindo! Acervo liberado.':'Entrou, mas sem assinatura ativa.')};
-$('#b-sair').onclick=async()=>{if(!DEMO)await sb.auth.signOut();else store.set('demo_email','');email='';sub=false;autor=false;FULL={};await carregar();toast('Você saiu')};
+$('#b-sair').onclick=async()=>{store.set('off_estado',null);store.set('off_quando',0);try{await caches.delete('cc-dados')}catch(e){}if(!DEMO)await sb.auth.signOut().catch(()=>{});else store.set('demo_email','');email='';sub=false;autor=false;FULL={};await carregar();toast('Você saiu')};
 async function carregar(){
   try{
     if(DEMO){
@@ -995,8 +1039,12 @@ async function carregar(){
       const hoje=new Date(Date.now()-3*3600e3).toISOString().slice(0,10);
       D=j.filter(x=>x.lib<=hoje||x.gratuito);email=store.get('demo_email','')||'';sub=!!email;carregarAudios();carregarPregadores();carregarExtras();carregarEstudos();carregarAgenda();
     }else{
-      const s=(await sb.auth.getSession()).data.session;email=s?.user?.email||'';
-      sub=false;autor=false;if(email){const r=await sb.rpc('sou_assinante');sub=!!r.data;const ra=await sb.rpc('sou_autor');autor=!!ra.data}
+      const gs=await sb.auth.getSession().catch(e=>({data:{},error:e}));const s=gs.data&&gs.data.session;email=s?.user?.email||'';
+      const ult=store.get('off_estado',null);
+      if(!email&&ult&&ult.email&&temSessaoGuardada()&&(!navigator.onLine||(gs.error&&/fetch|network|load|conex/i.test(String(gs.error.message||gs.error)))))email=ult.email; // sem internet: continua com a conta
+      sub=false;autor=false;if(email){const r=await sb.rpc('sou_assinante');sub=!!r.data;const ra=await sb.rpc('sou_autor');autor=!!ra.data;
+        if((r.error||ra.error)&&ult&&ult.email===email){sub=!!ult.sub;autor=!!ult.autor}}
+      if(email&&navigator.onLine)store.set('off_estado',{email,sub,autor});
       carregarAudios();carregarPregadores();carregarExtras();carregarEstudos();carregarAgenda();
       let r=autor?await sb.rpc('catalogo_previa'):null;
       if(!r||r.error||!(r.data||[]).length)r=await sb.rpc('catalogo');
@@ -1007,6 +1055,7 @@ async function carregar(){
     const rec=D.filter(x=>!x.gratuito&&(x.lib||'')<=hj).sort((a,b)=>(b.lib||'').localeCompare(a.lib||'')||(b.vol-a.vol));
     WEEK=rec.length?rec[0].id:null;
     renderAll();route();
+    if(!DEMO&&navigator.onLine)setTimeout(()=>{prepararOffline(false);enviarPendentes()},2500);
   }catch(err){$('#list').innerHTML='<li class="empty">Não foi possível carregar o acervo. Verifique sua conexão e tente de novo.</li>'}
 }
 
@@ -1942,14 +1991,16 @@ apelidos().catch(()=>{});
 let notaTimer=null,notaId=null;
 async function carregarNota(id){
   const t=$('#nota-txt');if(!t)return;notaId=id;t.value='';$('#nota-st').textContent='Carregando…';
-  const {data}=await sb.from('anotacoes').select('texto,atualizado').eq('esboco_id',id).maybeSingle();
+  let data=null;try{data=(await sb.from('anotacoes').select('texto,atualizado').eq('esboco_id',id).maybeSingle()).data}catch(e){}
+  const pn=store.get('pend_notas',{});if(pn[id]!=null)data={texto:pn[id],atualizado:new Date().toISOString()};
   if(notaId!==id)return;t.value=data?data.texto:'';$('#nota-st').textContent=data&&data.texto?'Salvo em '+new Date(data.atualizado).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'';
   t.oninput=()=>{$('#nota-st').textContent='Salvando…';clearTimeout(notaTimer);notaTimer=setTimeout(()=>salvarNota(id,t.value),900)};
   t.onblur=()=>{if(notaTimer){clearTimeout(notaTimer);notaTimer=null;salvarNota(id,t.value)}};
 }
 async function salvarNota(id,texto){
-  notaTimer=null;const r=await sb.from('anotacoes').upsert({email:email.toLowerCase(),esboco_id:id,texto,atualizado:new Date().toISOString()},{onConflict:'email,esboco_id'});
-  if($('#nota-st')&&notaId===id)$('#nota-st').textContent=r.error?'Não foi possível salvar. Verifique a internet.':'Salvo ✓';
+  notaTimer=null;let r;try{r=await sb.from('anotacoes').upsert({email:email.toLowerCase(),esboco_id:id,texto,atualizado:new Date().toISOString()},{onConflict:'email,esboco_id'})}catch(e){r={error:e}}
+  const pn=store.get('pend_notas',{});if(r.error){pn[id]=texto}else delete pn[id];store.set('pend_notas',pn);
+  if($('#nota-st')&&notaId===id)$('#nota-st').textContent=r.error?'Sem internet: guardado no aparelho. Envia sozinho quando a internet voltar.':'Salvo ✓';
 }
 
 // ================= MINHA AGENDA DE PREGAÇÕES =================
@@ -2025,8 +2076,8 @@ const ME_LOCAL=()=>store.get('meus_local',[]);
 async function carregarMeus(){
   if(!email){ME=[];return renderMeus()}
   if(DEMO||!sb){ME=ME_LOCAL();return renderMeus()}
-  const r=await sb.from('meus_esbocos').select('*').order('atualizado',{ascending:false});
-  ME=r.error?ME_LOCAL():(r.data||[]);renderMeus()}
+  let r;try{r=await sb.from('meus_esbocos').select('*').order('atualizado',{ascending:false})}catch(e){r={error:e}}
+  ME=r.error?ME_LOCAL():(r.data||[]);const pm=store.get('pend_meus',[]);for(const m of pm){const i=ME.findIndex(x=>x.id===m.id);if(i>=0)ME[i]={...ME[i],...m};else ME.unshift(m)}renderMeus()}
 function renderMeus(){
   const L=$('#me-list');if(!L)return;
   if(!email){L.innerHTML='<p class="empty">Entre na sua conta para escrever os seus esboços.</p>';$('#me-acoes').hidden=true;return}
@@ -2044,7 +2095,11 @@ function lerFormMe(){const o={};for(const k of['titulo','tema','texto','introduc
 async function salvarMe(silencioso){
   const row={...lerFormMe(),atualizado:new Date().toISOString()};if(!row.titulo&&!row.introducao&&!row.corpo)return;
   if(DEMO||!sb){let L=ME_LOCAL();if(meEdit){L=L.map(m=>m.id===meEdit?{...m,...row}:m)}else{meEdit=Date.now();L.unshift({id:meEdit,...row})}store.set('meus_local',L);ME=L}
-  else{const r=meEdit?await sb.from('meus_esbocos').update(row).eq('id',meEdit).select().single():await sb.from('meus_esbocos').insert({...row,email:email.toLowerCase()}).select().single();
+  else{let r;try{r=meEdit&&meEdit>0?await sb.from('meus_esbocos').update(row).eq('id',meEdit).select().single():await sb.from('meus_esbocos').insert({...row,email:email.toLowerCase()}).select().single()}catch(e){r={error:e}}
+    if(r.error&&(!navigator.onLine||/fetch|network|load/i.test(String(r.error.message||r.error)))){ // sem internet: guarda no aparelho
+      if(!meEdit)meEdit=-Date.now();const reg={...row,id:meEdit,_pend:1};const P_=store.get('pend_meus',[]).filter(m=>m.id!==meEdit);P_.push(reg);store.set('pend_meus',P_);
+      const i=ME.findIndex(m=>m.id===meEdit);if(i>=0)ME[i]={...ME[i],...reg};else ME.unshift(reg);
+      $('#me-apagar').hidden=false;$('#me-ver').hidden=false;$('#me-msg').textContent='Sem internet: guardado no aparelho. Envia sozinho quando a internet voltar.';return}
     if(r.error){$('#me-msg').textContent='Não foi possível salvar: '+r.error.message;return}meEdit=r.data.id;const i=ME.findIndex(m=>m.id===meEdit);if(i>=0)ME[i]=r.data;else ME.unshift(r.data)}
   $('#me-apagar').hidden=false;$('#me-ver').hidden=false;$('#me-msg').textContent='Salvo ✓';if(!silencioso)toast('Esboço salvo')}
 // ----- dicas: liga o que o pregador escreve aos esboços do Pr. Max -----
@@ -2163,6 +2218,7 @@ let seen=false;try{seen=sessionStorage.getItem('splash')==='1';sessionStorage.se
 if(seen)$('#splash').style.display='none';
 carregar().finally(()=>{setTimeout(()=>$('#splash').classList.add('out'),seen?0:1300);setTimeout(boasVindas,seen?50:1500)});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+avisoRede();
 }
 </script>
 </body>

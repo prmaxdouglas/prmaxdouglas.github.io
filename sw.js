@@ -1,14 +1,51 @@
-// Service worker simples: guarda a "casca" do app para abrir rápido.
-// O conteúdo dos esboços NÃO fica guardado (só assinantes, sempre online).
-const CACHE = "cc-v36";
-const CASCA = ["./", "index.html", "privacidade.html", "config.js", "manifest.webmanifest", "textura.jpg", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
-self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CASCA)).then(() => self.skipWaiting())); });
-self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+// Service worker: deixa o app funcionando também SEM INTERNET.
+// - "casca" do app, Bíblia, fontes e bibliotecas ficam guardadas no aparelho;
+// - as respostas do servidor (lista de esboços, pregadores, estudos, agenda…) ficam
+//   guardadas na última vez que a pessoa abriu com internet e são usadas quando cair a conexão.
+const CACHE = "cc-v37";            // casca (troca a cada versão)
+const LIBS = "cc-libs";            // fontes e bibliotecas externas (permanente)
+const DADOS = "cc-dados";          // respostas do servidor (apagado ao sair da conta)
+const SUPA = "tfbensjghcqcveputsju.supabase.co";
+const CASCA = ["./", "index.html", "privacidade.html", "instalar.html", "config.js", "manifest.webmanifest", "textura.jpg", "capa.jpg", "autor.jpg",
+  "autor-palco.jpg", "autor-familia.jpg", "bonus-antes.jpg", "bonus-apolo.jpg", "bonus-pregacao.jpg", "doacao-qr.png",
+  "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "biblia/livros.json"];
+self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => Promise.all(CASCA.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting())); });
+self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => /^cc-v\d/.test(k) && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+
+const guardar = (nome, chave, r) => { if (r && (r.ok || r.type === "opaque")) { const c = r.clone(); caches.open(nome).then(k => k.put(chave, c)); } return r; };
+
 self.addEventListener("fetch", e => {
-  const u = new URL(e.request.url);
-  if (e.request.method !== "GET" || u.origin !== location.origin) return;
-  if (e.request.headers.has("range") || u.pathname.endsWith(".mp4")) return; // vídeo vai direto (iPhone pede por partes)
-  e.respondWith(fetch(e.request).then(r => { const c = r.clone(); caches.open(CACHE).then(k => k.put(e.request, c)); return r; }).catch(() => caches.match(e.request)));
+  const req = e.request, u = new URL(req.url);
+  if (req.headers.has("range") || /\.(mp4|mp3|m4a)$/i.test(u.pathname)) return; // vídeo e áudio vão direto
+
+  // 1) Fontes e bibliotecas (Google Fonts, jsDelivr): usa a guardada; atualiza por trás
+  if (req.method === "GET" && /(^|\.)fonts\.(googleapis|gstatic)\.com$|(^|\.)cdn\.jsdelivr\.net$/.test(u.hostname)) {
+    e.respondWith(caches.match(req).then(m => {
+      const rede = fetch(req).then(r => guardar(LIBS, req, r)).catch(() => m);
+      return m || rede;
+    }));
+    return;
+  }
+
+  // 2) Servidor (Supabase): leituras e consultas guardadas para usar sem internet
+  if (u.hostname === SUPA) {
+    if (u.pathname.startsWith("/auth/")) return;
+    const leitura = req.method === "GET" && (u.pathname.startsWith("/rest/v1/") || u.pathname.startsWith("/storage/v1/object/public/"));
+    const consulta = req.method === "POST" && u.pathname.startsWith("/rest/v1/rpc/");
+    if (!leitura && !consulta) return; // gravações vão direto
+    e.respondWith((async () => {
+      let chave = req.url;
+      if (consulta) { try { chave += "#" + (await req.clone().text()); } catch (x) {} }
+      const k = new Request(chave);
+      try { return guardar(DADOS, k, await fetch(req)); }
+      catch (err) { const m = await caches.match(k); if (m) return m; throw err; }
+    })());
+    return;
+  }
+
+  // 3) Arquivos do próprio app: rede primeiro; sem internet, a cópia guardada
+  if (req.method !== "GET" || u.origin !== location.origin) return;
+  e.respondWith(fetch(req).then(r => guardar(CACHE, req, r)).catch(() => caches.match(req, { ignoreSearch: true }).then(m => m || (req.mode === "navigate" ? caches.match("index.html") : Response.error()))));
 });
 
 // Notificações (segunda e quinta: esboço novo)
