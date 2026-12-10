@@ -1031,16 +1031,18 @@ const row=x=>`<li><button class="item" data-n="${x.id}"><span class="num">${x.n}
 function renderList(){
   const q=norm($('#q').value.trim());
   const hj=new Date(Date.now()-3*3600e3).toISOString().slice(0,10),off=!navigator.onLine;
-  let L=D.filter(x=>(!tema||x.tema===tema)&&(!off||(open_(x)&&(!x.lib||x.lib<=hj))));
+  const disp=x=>open_(x)&&(!x.lib||x.lib<=hj);
+  let L=D.filter(x=>!tema||x.tema===tema);
   if(q)L=L.filter(x=>x._s.includes(q));
   const o=$('#ord').value;
   if(o==='n')L.sort((a,b)=>(b.lib||'').localeCompare(a.lib||'')||(b.vol-a.vol)||(a.n-b.n));
   else if(o==='az')L.sort((a,b)=>a.titulo.localeCompare(b.titulo,'pt'));
   else L.sort((a,b)=>(BOOKS.indexOf(a.livro)+1||99)-(BOOKS.indexOf(b.livro)+1||99));
   if(q){const sc=x=>norm(x.titulo).includes(q)?0:1;L.sort((a,b)=>sc(a)-sc(b))}
-  $('#count').textContent=L.length+(L.length===1?' esboço com mensagem':' esboços com mensagens')+(off?' · sem internet: só os disponíveis':'');
+  let nd=0;if(off){const a=L.filter(disp),b=L.filter(x=>!disp(x));nd=a.length;L=a.concat(b)}
+  $('#count').textContent=L.length+(L.length===1?' esboço com mensagem':' esboços com mensagens')+(off?' · sem internet: os disponíveis aparecem primeiro':'');
   $('#fbadge').classList.toggle('on',!!tema);$('#ftxt').textContent=tema;
-  $('#list').innerHTML=L.length?L.map(row).join(''):'<li class="empty">Nenhum esboço com mensagem encontrado.</li>';
+  $('#list').innerHTML=L.length?L.map((x,i)=>(off&&nd&&i===nd?'<li class="empty" style="padding:14px 4px 6px;text-align:left;font-size:13px">📶 Os esboços abaixo precisam de internet</li>':'')+row(x)).join(''):'<li class="empty">Nenhum esboço com mensagem encontrado.</li>';
 }
 function renderThemes(){
   const c={};D.forEach(x=>c[x.tema]=(c[x.tema]||0)+1);
