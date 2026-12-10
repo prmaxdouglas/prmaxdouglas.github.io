@@ -442,7 +442,7 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
 .ilu{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 12px;background:linear-gradient(160deg,var(--card2),#0f0e0c)}
 .ilu .tm{font:600 11px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}.ilu h4{margin:4px 0 8px;font:700 17px/1.3 Literata,serif;color:var(--ink)}
 .ilu p{margin:0 0 8px;font:15px/1.6 Literata,serif;color:var(--ink)}.ilu .ap{font-size:14px;color:var(--soft);border-top:1px dashed var(--line);padding-top:8px;margin:6px 0 0}
-.ilu .ap b{color:var(--gold)}.r-ilu{margin-top:26px}.r-ilu>h3{margin-bottom:10px}
+.ilu .ap b{color:var(--gold)}.ilu .fx{font:italic 12px/1.4 Inter;color:var(--soft);margin:8px 0 0}.r-ilu{margin-top:26px}.r-ilu>h3{margin-bottom:10px}
 .gl{background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;border-bottom:1.5px dotted var(--gold);cursor:pointer;line-height:inherit}
 .gl-pop{position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
 .gl-in{width:100%;max-width:560px;background:linear-gradient(170deg,#1b160d,#0b0a08);border:1px solid var(--gold2);border-bottom:0;border-radius:22px 22px 0 0;padding:20px 20px calc(22px + env(safe-area-inset-bottom));animation:pfu .35s both}
@@ -623,6 +623,7 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
         <label for="il-tit">Título *</label><input id="il-tit" required maxlength="100">
         <label for="il-txt">Ilustração (a história) *</label><textarea id="il-txt" required maxlength="3000" rows="6"></textarea>
         <label for="il-ap">Aplicação (a lição para a mensagem)</label><textarea id="il-ap" maxlength="1500" rows="3"></textarea>
+        <label for="il-fonte">Fonte (autor, livro, ano)</label><input id="il-fonte" maxlength="250" placeholder="Ex.: C. H. Spurgeon, Feathers for Arrows (1870)">
         <button class="cta" type="submit" id="il-enviar">Salvar ilustração</button><button class="ghost" type="button" id="il-cancel" hidden>Cancelar edição</button>
         <p class="note" id="il-msg" role="status"></p>
       </form>
@@ -2297,7 +2298,7 @@ function compartilharMeu(m){const L=[m.titulo?m.titulo.toUpperCase():'MEU ESBOÇ
 let ILU=[],iluTema='',iluEdit=null;
 const TEMAS_ESB=()=>[...new Set(D.map(x=>x.tema).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt'));
 async function carregarIlu(){if(DEMO||!sb||!(sub||autor)){ILU=[];return}try{const r=await sb.from('ilustracoes').select('*').order('tema').order('id');ILU=r.error?[]:(r.data||[])}catch(e){ILU=[]}}
-const iluCard=(i,tm=true)=>`<div class="ilu">${tm?`<span class="tm">${esc(i.tema)}</span>`:''}<h4>${esc(i.titulo)}</h4>${paras(i.texto)}${i.aplicacao?`<p class="ap"><b>Aplicação:</b> ${esc(i.aplicacao)}</p>`:''}</div>`;
+const iluCard=(i,tm=true)=>`<div class="ilu">${tm?`<span class="tm">${esc(i.tema)}</span>`:''}<h4>${esc(i.titulo)}</h4>${paras(i.texto)}${i.aplicacao?`<p class="ap">${esc(i.aplicacao)}</p>`:''}${i.fonte?`<p class="fx">${esc(i.fonte)}</p>`:''}</div>`;
 function renderIlustr(){
   if(!livreAssin()){$('#ilu-temas').innerHTML='';$('#ilu-list').innerHTML='<p class="empty">O banco de ilustrações é um recurso para assinantes.</p>'+(!C.MODO_LOJA?planosHTML():'');return}
   const T=[...new Set(ILU.filter(i=>i.publicado||autor).map(i=>i.tema))].sort((a,b)=>a.localeCompare(b,'pt'));
@@ -2313,11 +2314,11 @@ function renderPainelIlu(){const T=[...new Set([...TEMAS_ESB(),...ILU.map(i=>i.t
   $('#il-tema').innerHTML=T.map(t=>`<option>${esc(t)}</option>`).join('');
   $('#il-adm').innerHTML=ILU.map(i=>`<div class="adm"><div>${esc(i.titulo)}<small>${esc(i.tema)}${i.publicado?'':' · oculta'}</small></div><span class="bt"><button class="ed" data-iled="${i.id}">Editar</button><button data-ildel="${i.id}">Apagar</button></span></div>`).join('')||'<p class="empty">Nenhuma ilustração ainda.</p>'}
 $('#f-ilu').onsubmit=async e=>{e.preventDefault();if(!autor)return;const m=t=>$('#il-msg').textContent=t;m('Salvando…');
-  const row={tema:$('#il-tema').value,titulo:$('#il-tit').value.trim(),texto:$('#il-txt').value.trim(),aplicacao:$('#il-ap').value.trim()||null};
+  const row={tema:$('#il-tema').value,titulo:$('#il-tit').value.trim(),texto:$('#il-txt').value.trim(),aplicacao:$('#il-ap').value.trim()||null,fonte:$('#il-fonte').value.trim()||null};
   const r=iluEdit?await sb.from('ilustracoes').update(row).eq('id',iluEdit):await sb.from('ilustracoes').insert(row);
   if(r.error){m('Erro: '+r.error.message);return}m('Salvo ✓');iluEdit=null;$('#f-ilu').reset();$('#il-cancel').hidden=true;await carregarIlu();renderPainelIlu()};
 $('#il-cancel').onclick=()=>{iluEdit=null;$('#f-ilu').reset();$('#il-cancel').hidden=true;$('#il-msg').textContent=''};
-$('#il-adm').addEventListener('click',async e=>{const ed=e.target.closest('[data-iled]');if(ed){const i=ILU.find(x=>x.id===+ed.dataset.iled);iluEdit=i.id;$('#il-tema').value=i.tema;$('#il-tit').value=i.titulo;$('#il-txt').value=i.texto;$('#il-ap').value=i.aplicacao||'';$('#il-cancel').hidden=false;$('#f-ilu').scrollIntoView({behavior:'smooth'});return}
+$('#il-adm').addEventListener('click',async e=>{const ed=e.target.closest('[data-iled]');if(ed){const i=ILU.find(x=>x.id===+ed.dataset.iled);iluEdit=i.id;$('#il-tema').value=i.tema;$('#il-tit').value=i.titulo;$('#il-txt').value=i.texto;$('#il-ap').value=i.aplicacao||'';$('#il-fonte').value=i.fonte||'';$('#il-cancel').hidden=false;$('#f-ilu').scrollIntoView({behavior:'smooth'});return}
   const dl=e.target.closest('[data-ildel]');if(dl&&confirm('Apagar esta ilustração?')){const r=await sb.from('ilustracoes').delete().eq('id',+dl.dataset.ildel);if(r.error)toast('Erro: '+r.error.message);await carregarIlu();renderPainelIlu()}});
 
 // ================= DEVOCIONAL DO DIA (assinantes) =================
