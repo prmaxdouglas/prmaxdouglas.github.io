@@ -667,7 +667,7 @@ body.offl{padding-top:30px}body.offl .reader{top:calc(env(safe-area-inset-top,0p
         <label for="g-ig">Instagram (opcional)</label><input id="g-ig" maxlength="120" placeholder="@usuario">
         <label for="g-yt">YouTube (opcional, link do canal)</label><input id="g-yt" maxlength="200" placeholder="https://youtube.com/@...">
         <label for="g-wa">WhatsApp para convites (opcional, com DDD)</label><input id="g-wa" inputmode="tel" maxlength="20" placeholder="19 99999-9999">
-        <label for="g-ord">Posição na lista (1 = primeiro)</label><input id="g-ord" type="number" min="1" max="999" value="100">
+        <input id="g-ord" type="hidden" value="100"><p class="note" style="margin:0 0 10px">A lista de pregadores fica em ordem alfabética automaticamente.</p>
         <label for="g-foto">Foto do pregador (JPG ou PNG)</label><input id="g-foto" type="file" accept="image/*">
         <label for="g-capa">Imagem ilustrativa de capa (opcional)</label><input id="g-capa" type="file" accept="image/*">
         <label class="chk"><input type="checkbox" id="g-pub" checked> Mostrar no app</label>
@@ -1318,7 +1318,7 @@ const hojeBR=()=>new Date(Date.now()-3*3600e3).toISOString().slice(0,10);
 async function carregarPregadores(){
   if(DEMO||!sb){P=[];R=[];renderPregadores();return}
   const [a,b]=await Promise.all([sb.from('pregadores').select('*').order('ordem').order('nome'),sb.rpc('lista_artigos')]);
-  P=a.error?[]:(a.data||[]);R=b.error?[]:(b.data||[]);RF={};
+  P=a.error?[]:(a.data||[]);{const nk=n=>norm((n||'').replace(/^\s*((pr|pra|pastor|pastora|ev|evang|evangelista|miss|missionári[oa]|missionari[oa]|dc|diác|diac|bispo|bp|ap|apóstolo|apostolo|presb|pb|dr|prof)\.?\s+)+/i,''));P.sort((x,y)=>nk(x.nome).localeCompare(nk(y.nome),'pt'))}R=b.error?[]:(b.data||[]);RF={};
   renderPregadores();if(!$('#v-painel').hidden)renderPainelPA();
   const m=location.hash.match(/^#(pregador|artigo)-(\d+)$/);if(m)m[1]==='pregador'?abrirPregador(+m[2]):abrirArtigo(+m[2]);
 }
@@ -1387,7 +1387,7 @@ async function subirImg(file,pasta,nome,max){const b=await reduzirImg(file,max);
 const apagarImg=p=>p?sb.storage.from('imagens').remove([p]):null;
 let editPreg=null,editArt=null;
 function renderPainelPA(){
-  $('#g-adm').innerHTML=P.length?P.map(g=>`<div class="adm"><div>${esc(g.nome)}<small>${esc(g.titulo||'')}${g.publicado?'':' · oculto'} · posição ${g.ordem}</small></div><span class="bt"><button class="ed" data-ged="${g.id}">Editar</button><button data-gdel="${g.id}">Apagar</button></span></div>`).join(''):'<p class="note">Nenhum pregador cadastrado ainda.</p>';
+  $('#g-adm').innerHTML=P.length?P.map(g=>`<div class="adm"><div>${esc(g.nome)}<small>${esc(g.titulo||'')}${g.publicado?'':' · oculto'}</small></div><span class="bt"><button class="ed" data-ged="${g.id}">Editar</button><button data-gdel="${g.id}">Apagar</button></span></div>`).join(''):'<p class="note">Nenhum pregador cadastrado ainda.</p>';
   const opt=P.map(g=>`<option value="${g.id}">${esc(g.nome)}</option>`).join('');const v=$('#r-preg').value;$('#r-preg').innerHTML=opt||'<option value="">Cadastre um pregador primeiro</option>';if(v)$('#r-preg').value=v;
   if(!$('#r-data').value)$('#r-data').value=hojeBR();
   $('#r-adm').innerHTML=R.length?R.map(a=>`<div class="adm"><div>${esc(a.titulo)}<small>${esc((P.find(g=>g.id===a.pregador_id)||{}).nome||'')} · ${dataBR(a.publicado_em)} · ${a.gratuito?'livre':'assinantes'}</small></div><span class="bt"><button class="ed" data-red="${a.id}">Editar</button><button data-rdel="${a.id}">Apagar</button></span></div>`).join(''):'<p class="note">Nenhum artigo publicado ainda.</p>';
