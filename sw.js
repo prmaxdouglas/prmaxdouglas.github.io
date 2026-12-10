@@ -2,13 +2,13 @@
 // - "casca" do app, Bíblia, fontes e bibliotecas ficam guardadas no aparelho;
 // - as respostas do servidor (lista de esboços, pregadores, estudos, agenda…) ficam
 //   guardadas na última vez que a pessoa abriu com internet e são usadas quando cair a conexão.
-const CACHE = "cc-v38";            // casca (troca a cada versão)
+const CACHE = "cc-v40";            // casca (troca a cada versão)
 const LIBS = "cc-libs";            // fontes e bibliotecas externas (permanente)
 const DADOS = "cc-dados";          // respostas do servidor (apagado ao sair da conta)
 const SUPA = "tfbensjghcqcveputsju.supabase.co";
 const CASCA = ["./", "index.html", "privacidade.html", "instalar.html", "config.js", "manifest.webmanifest", "textura.jpg", "capa.jpg", "autor.jpg",
   "autor-palco.jpg", "autor-familia.jpg", "bonus-antes.jpg", "bonus-apolo.jpg", "bonus-pregacao.jpg", "doacao-qr.png",
-  "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "biblia/livros.json"];
+  "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "biblia/livros.json", "biblia/glossario.json"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => Promise.all(CASCA.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => /^cc-v\d/.test(k) && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 

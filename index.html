@@ -304,7 +304,7 @@ nav.tabs button{font-size:11px}
 .ag-item.feito{opacity:.6}
 .ag-item .t{font:600 15px/1.3 Literata,serif;color:var(--ink);background:none;border:0;text-align:left;padding:0}
 .ag-item .m{display:block;font-size:12.5px;color:var(--soft);margin-top:3px}
-.ag-item .bt{display:grid;grid-template-columns:repeat(2,auto);gap:6px}
+.ag-item .bt{display:grid;grid-template-columns:repeat(3,auto);gap:6px}
 .ag-item .bt button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;min-width:40px;min-height:40px;font-size:15px}
 .ag-sub{font:600 12px Inter,sans-serif;letter-spacing:.12em;color:var(--gold);margin:18px 0 2px;text-transform:uppercase}
 
@@ -317,7 +317,7 @@ nav.tabs button{font-size:11px}
 .me-dicas .k{font:600 12px Inter;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;margin:0 0 6px}
 .me-dica{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:9px 0;color:var(--ink)}
 .me-dica b{display:block;font:600 14px/1.3 Literata,serif}.me-dica span{font-size:12px;color:var(--soft)}
-.reader.meu #shr,.reader.meu #prt,.reader.meu #agd,.reader.meu #fav{display:none}
+.reader.meu #agd,.reader.meu #fav{display:none}
 .crono{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:12;display:none;align-items:center;gap:0;background:rgba(0,0,0,.78);border:1px solid rgba(61,255,143,.5);border-radius:99px;padding:2px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:.92}
 .reader.pulpit .crono{display:flex}
 .crono button{background:none;border:0;color:var(--gold);min-height:40px;border-radius:99px}
@@ -434,6 +434,30 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
 .off-aviso{position:fixed;top:env(safe-area-inset-top,0);left:0;right:0;z-index:999;background:#2a2112;color:#f3dc9a;font:600 13px Inter;text-align:center;padding:6px 10px;border-bottom:1px solid #6b5426}
 .off-box{margin:16px 0;padding:14px 16px;border:1px solid var(--gold2);border-radius:14px;background:rgba(212,176,98,.07)}
 .off-box h4{margin:0 0 6px;font:700 15px Inter;color:var(--gold)}.off-box p{margin:0 0 10px;font:14px/1.5 Inter;color:var(--ink)}
+.devc{display:block;width:calc(100% - 32px);margin:0 16px 14px;text-align:left;padding:16px 16px 14px;border-radius:18px;border:1px solid var(--gold2);background:linear-gradient(150deg,rgba(212,176,98,.16),rgba(0,0,0,.25)),url(textura.jpg) center/cover;color:var(--ink)}
+.devc .k{display:block;font:600 11.5px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.devc b{display:block;font:700 19px/1.3 Literata,serif}.devc span.r{display:block;margin-top:5px;font-size:13px;color:var(--soft)}
+.dv-art{padding:4px 2px 30px}.dv-art .vq{font:italic 600 18px/1.5 Literata,serif;color:var(--gold);border-left:3px solid var(--gold);padding:4px 0 4px 14px;margin:14px 0}
+.dv-art .or{margin-top:18px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card)}.dv-art .or b{display:block;color:var(--gold);font:600 12px Inter;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+.ilu{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 12px;background:linear-gradient(160deg,var(--card2),#0f0e0c)}
+.ilu .tm{font:600 11px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}.ilu h4{margin:4px 0 8px;font:700 17px/1.3 Literata,serif;color:var(--ink)}
+.ilu p{margin:0 0 8px;font:15px/1.6 Literata,serif;color:var(--ink)}.ilu .ap{font-size:14px;color:var(--soft);border-top:1px dashed var(--line);padding-top:8px;margin:6px 0 0}
+.ilu .ap b{color:var(--gold)}.r-ilu{margin-top:26px}.r-ilu>h3{margin-bottom:10px}
+.gl{background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;border-bottom:1.5px dotted var(--gold);cursor:pointer;line-height:inherit}
+.gl-pop{position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+.gl-in{width:100%;max-width:560px;background:linear-gradient(170deg,#1b160d,#0b0a08);border:1px solid var(--gold2);border-bottom:0;border-radius:22px 22px 0 0;padding:20px 20px calc(22px + env(safe-area-inset-bottom));animation:pfu .35s both}
+.gl-in .k{font:600 11px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}.gl-in h4{margin:4px 0 12px;font:700 22px Literata,serif;color:var(--ink)}
+.gl-or{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:12px}.gl-or>div{border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:rgba(212,176,98,.06)}
+.gl-or .w{font:600 30px/1.3 "Times New Roman",serif;color:#f3dc9a}.gl-or .w[dir=rtl]{text-align:right}.gl-or small{display:block;color:var(--soft);font-size:12.5px;margin-top:2px}
+.gl-in p{font:15.5px/1.6 Literata,serif;color:var(--ink);margin:0 0 10px}.gl-in .fx{font-size:11.5px;color:var(--soft)}
+.sld-v{position:fixed;inset:0;z-index:2500;background:#000;display:flex;flex-direction:column}
+.sld-st{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+.sld-st canvas{max-width:100%;max-height:100%;width:auto;height:auto;aspect-ratio:16/9}
+.sld-z{position:absolute;top:0;bottom:0;width:35%;background:none;border:0}.sld-zl{left:0}.sld-zr{right:0}
+.sld-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#0b0a08;border-top:1px solid #3a2f1a}
+.sld-bar button{background:#1a160e;color:#f3dc9a;border:1px solid #4a3c20;border-radius:10px;padding:8px 11px;font:600 13px Inter}.sld-bar span{color:#cdb98a;font:600 13px Inter;min-width:46px;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 13px;font:600 13px Inter}.chip.on{background:linear-gradient(90deg,#f3dc9a,#b88a3a);color:#0b0906;border-color:transparent}
+.ags{border:1px solid var(--gold2);border-radius:16px;padding:14px;margin:6px 0 14px;background:rgba(212,176,98,.06)}
 </style>
 </head>
 <body>
@@ -450,6 +474,7 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
     <p class="hello" id="hello"></p>
     <form class="gsearch" id="g-form" role="search"><input id="g-q" type="search" placeholder="Buscar em todo o app" aria-label="Buscar em todo o app"><button type="submit">Buscar</button></form>
     <div class="vdia" id="vdia" hidden></div>
+    <button class="devc" id="devc" hidden></button>
     <button class="week" id="week" hidden></button>
     <button class="cont" id="cont" hidden></button>
     <button class="autorc" data-go="autor"><div class="foto"><span>MD</span><img src="autor.jpg" alt="Pr. Max Douglas" onerror="this.remove()"></div><span><small>Conheça o autor</small><b>Pr. Max Douglas</b><em>Pastor, escritor e pregador há mais de 25 anos</em></span></button>
@@ -459,6 +484,8 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
       <button class="atalho" data-go="biblia"><svg viewBox="0 0 24 24"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M4 18a2 2 0 0 1 2-2h12M11 7v6M8.5 9.5h5"/></svg><b>Bíblia e Favoritos</b><span>Bíblia, planos e favoritos</span></button>
       <button class="atalho" data-go="pregadores"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.7-3.6 3.3-5.5 6.5-5.5s5.8 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg><b>Pregadores</b><span>Vidas e ministérios</span></button>
       <button class="atalho" data-ag="1"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 7H3.5M5 12H3.5M5 17H3.5M9 3v18M12 8h4M12 12h4"/></svg><b>Agenda e Flyers</b><span>Agenda e cartaz</span></button>
+      <button class="atalho" data-go="ilustr"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/></svg><b>Ilustrações</b><span>Histórias para cada tema</span></button>
+      <button class="atalho" data-go="devoc"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><b>Devocional</b><span>Uma palavra para cada dia</span></button>
       <button class="atalho at-largo" data-meus="1"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M14 7l3 3"/></svg><b>Escreva seu esboço</b><span>Com dicas dos esboços do Pr. Max</span></button>
     </div>
     <div id="sers-wrap" hidden><div class="sec"><h3>Séries para pregar</h3></div><div class="sers" id="sers"></div></div>
@@ -572,7 +599,7 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
     <h2 class="gt">Painel do Autor</h2>
     <p class="lead">Só o seu e-mail vê esta área.</p>
     <div class="seg pseg" role="group" aria-label="Escolher o que publicar">
-      <button data-pn="aud" aria-pressed="true">Áudios</button><button data-pn="preg" aria-pressed="false">Pregadores</button><button data-pn="art" aria-pressed="false">Artigos</button><button data-pn="est" aria-pressed="false">Estudos</button><button data-pn="ser" aria-pressed="false">Séries</button><button data-pn="ver" aria-pressed="false">Versículos</button><button data-pn="not" aria-pressed="false">Avisos</button><button data-pn="cor" aria-pressed="false">Cortesias</button>
+      <button data-pn="aud" aria-pressed="true">Áudios</button><button data-pn="preg" aria-pressed="false">Pregadores</button><button data-pn="art" aria-pressed="false">Artigos</button><button data-pn="est" aria-pressed="false">Estudos</button><button data-pn="ser" aria-pressed="false">Séries</button><button data-pn="ver" aria-pressed="false">Versículos</button><button data-pn="not" aria-pressed="false">Avisos</button><button data-pn="cor" aria-pressed="false">Cortesias</button><button data-pn="ilu" aria-pressed="false">Ilustrações</button><button data-pn="dev" aria-pressed="false">Devocionais</button>
     </div>
     <div id="pn-aud">
     <form id="f-audio" class="form">
@@ -589,6 +616,31 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
     </form>
     <div class="sec" style="padding:22px 0 6px"><h3>Áudios publicados</h3></div>
     <div id="a-adm"></div>
+    </div>
+    <div id="pn-ilu" hidden>
+      <form id="f-ilu" class="form">
+        <label for="il-tema">Tema *</label><select id="il-tema" required></select>
+        <label for="il-tit">Título *</label><input id="il-tit" required maxlength="100">
+        <label for="il-txt">Ilustração (a história) *</label><textarea id="il-txt" required maxlength="3000" rows="6"></textarea>
+        <label for="il-ap">Aplicação (a lição para a mensagem)</label><textarea id="il-ap" maxlength="1500" rows="3"></textarea>
+        <button class="cta" type="submit" id="il-enviar">Salvar ilustração</button><button class="ghost" type="button" id="il-cancel" hidden>Cancelar edição</button>
+        <p class="note" id="il-msg" role="status"></p>
+      </form>
+      <div id="il-adm"></div>
+    </div>
+    <div id="pn-dev" hidden>
+      <form id="f-dev" class="form">
+        <label for="dv-data">Dia *</label><input id="dv-data" type="date" required>
+        <label for="dv-tit">Título *</label><input id="dv-tit" required maxlength="100">
+        <label for="dv-ref">Referência</label><input id="dv-ref" maxlength="40" placeholder="Ex.: Sl 23.1">
+        <label for="dv-ver">Versículo</label><textarea id="dv-ver" maxlength="600" rows="2"></textarea>
+        <label for="dv-txt">Mensagem *</label><textarea id="dv-txt" required maxlength="5000" rows="7"></textarea>
+        <label for="dv-ora">Oração</label><textarea id="dv-ora" maxlength="1500" rows="3"></textarea>
+        <button class="cta" type="submit" id="dv-enviar">Salvar devocional</button><button class="ghost" type="button" id="dv-cancel" hidden>Cancelar edição</button>
+        <p class="note" id="dv-msg" role="status"></p>
+      </form>
+      <p class="note">Os assinantes recebem um aviso no celular todo dia às 6h30 quando há devocional para o dia.</p>
+      <div id="dv-adm"></div>
     </div>
     <div id="pn-cor" hidden>
       <p class="note" style="margin:0 0 10px">Libere o app de graça para parceiros e convidados. A pessoa entra no app com este e-mail (recebe o código de acesso) e já fica como assinante.</p>
@@ -697,6 +749,18 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
     <div id="fa-ag">
       <p class="lead">Planeje suas pregações e qualquer compromisso do ministério. Cada item pode ir para o calendário do seu celular (📅).</p>
       <button class="cta" id="ag-novo" style="margin:0 0 6px">+ Novo compromisso</button>
+      <button class="ghost" id="ag-serie" type="button" style="margin:0 0 6px;width:100%">🗓️ Planejar uma série de pregações</button>
+      <form id="f-ags" class="form ags" hidden>
+        <p class="note" style="margin:0 0 10px">Escolha a série e o primeiro dia. O app agenda uma mensagem por semana, na ordem, e você já pode fazer o flyer de cada culto (🎨).</p>
+        <label for="ags-serie">Série</label><select id="ags-serie"></select>
+        <label for="ags-ini">Primeiro dia *</label><input id="ags-ini" type="date" required>
+        <label for="ags-freq">Frequência</label><select id="ags-freq"><option value="7">Toda semana</option><option value="14">A cada 15 dias</option></select>
+        <label for="ags-hora">Horário</label><input id="ags-hora" type="time">
+        <label for="ags-igr">Igreja / local</label><input id="ags-igr" maxlength="80">
+        <button class="cta" type="submit">Agendar a série</button>
+        <button class="ghost" type="button" id="ags-cancel">Cancelar</button>
+        <p class="note" id="ags-msg" role="status"></p>
+      </form>
       <form id="f-ag" class="form" hidden>
         <label for="ag-data">Data *</label><input id="ag-data" type="date" required>
         <label for="ag-hora">Horário</label><input id="ag-hora" type="time">
@@ -740,6 +804,19 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
     </div>
   </section>
 
+  <section id="v-ilustr" class="page" hidden>
+    <button class="vback" data-go="home">← Início</button>
+    <h2 class="gt">Ilustrações para pregar</h2>
+    <p class="lead">Histórias curtas e aplicações para cada tema dos esboços. Toque num tema para filtrar.</p>
+    <div class="chips" id="ilu-temas"></div>
+    <div id="ilu-list"></div>
+  </section>
+  <section id="v-devoc" class="page" hidden>
+    <button class="vback" data-go="home">← Início</button>
+    <h2 class="gt">Devocional do dia</h2>
+    <div id="dv-hoje"></div>
+    <div id="dv-ant"></div>
+  </section>
   <section id="v-meus" class="page" hidden>
     <button class="vback" data-go="home">← Início</button>
     <h2 class="gt">Escreva seu esboço</h2>
@@ -818,6 +895,16 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
   <button data-v="conta"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Conta</button>
 </nav>
 
+<div class="gl-pop" id="gl-pop" hidden role="dialog" aria-label="Palavra no original"><div class="gl-in" id="gl-in"></div></div>
+<div class="sld-v" id="sld-v" hidden role="dialog" aria-label="Apresentação em slides">
+  <div class="sld-st"><canvas id="sld-c" width="1920" height="1080"></canvas><button class="sld-z sld-zl" id="sld-ant" aria-label="Slide anterior"></button><button class="sld-z sld-zr" id="sld-prox" aria-label="Próximo slide"></button></div>
+  <div class="sld-bar">
+    <button id="sld-x" aria-label="Fechar">✕</button><button id="sld-a" aria-label="Anterior">◀</button><span id="sld-n">1/1</span><button id="sld-p" aria-label="Próximo">▶</button>
+    <button id="sld-img" aria-label="Trocar imagem deste slide">🖼 Imagem</button><button id="sld-orig" aria-label="Voltar ao fundo original" hidden>↺</button>
+    <button id="sld-bx" aria-label="Baixar este slide">⤓</button><button id="sld-todos" aria-label="Baixar todos os slides">⤓ Todos</button><button id="sld-fs" aria-label="Tela cheia">⛶</button>
+    <input type="file" id="sld-file" accept="image/*" hidden>
+  </div>
+</div>
 <div class="reader" id="reader" role="dialog" aria-label="Esboço com mensagem">
   <div class="rbar">
     <button id="back" aria-label="Voltar"><svg class="ico" viewBox="0 0 24 24" style="stroke:currentColor"><path d="m15 5-7 7 7 7"/></svg></button>
@@ -826,6 +913,7 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
     <button id="zp" aria-label="Aumentar letra">A+</button>
     <button id="pul" aria-label="Modo púlpito"><svg class="ico" viewBox="0 0 24 24" style="stroke:currentColor"><path d="M12 3v3M5.6 5.6l2.1 2.1M3 12h3M18.4 5.6l-2.1 2.1M21 12h-3"/><path d="M6 20h12M8 20v-4a4 4 0 0 1 8 0v4"/></svg></button>
     <button id="shr" aria-label="Compartilhar"><svg class="ico" viewBox="0 0 24 24" style="stroke:currentColor;fill:none"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.9 7.6-4.6M8.2 13.1l7.6 4.6"/></svg></button>
+    <button id="sld" aria-label="Apresentar em slides"><svg class="ico" viewBox="0 0 24 24" style="stroke:currentColor;fill:none"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8M10 8l4 2-4 2z"/></svg></button>
     <button id="prt" aria-label="Imprimir ou salvar em PDF"><svg class="ico" viewBox="0 0 24 24" style="stroke:currentColor;fill:none"><path d="M7 9V3h10v6"/><rect x="3.5" y="9" width="17" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg></button>
     <button id="agd" aria-label="Agendar pregação"><svg class="ico" viewBox="0 0 24 24" style="stroke:currentColor;fill:none"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v4M10 15h4"/></svg></button>
     <button id="fav" aria-label="Favoritar"><svg class="ico" id="favico" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
@@ -892,7 +980,7 @@ async function prepararOffline(forcar){
     // fontes dos flyers (ficam guardadas para criar flyers sem internet)
     try{await Promise.all(["700 60px Cinzel","500 40px Cinzel","60px 'Great Vibes'","italic 400 36px Literata","500 28px Inter","600 28px Inter","700 28px Inter","800 28px Inter","400 60px Anton","700 40px Literata","italic 700 28px Inter"].map(x=>document.fonts.load(x).catch(()=>0)))}catch(e){}
     // Bíblia completa
-    if(!store.get('biblia_off',0)||forcar){const c=await caches.open('cc-libs');const L=['biblia/livros.json',...Array.from({length:66},(_,i)=>`biblia/${String(i+1).padStart(2,'0')}.json`)];
+    if(!store.get('biblia_off',0)||forcar){const c=await caches.open('cc-libs');const L=['biblia/livros.json','biblia/glossario.json',...Array.from({length:66},(_,i)=>`biblia/${String(i+1).padStart(2,'0')}.json`)];
       let ok=0;for(const u of L){try{const r=await fetch(u);if(r.ok){await c.put(u,r);ok++}}catch(e){}}if(ok===L.length)store.set('biblia_off',1)}
     // esboços completos (só quem tem acesso)
     if(sub||autor){const h=hojeBR();let todos=[],de=0;
@@ -973,8 +1061,8 @@ function renderConta(){if(typeof renderBonus==='function')renderBonus();
   $('#c-suporte').innerHTML=C.SUPORTE_EMAIL?`Dúvidas: <span style="user-select:all">${esc(C.SUPORTE_EMAIL)}</span>`:'';
 }
 function renderFavs(){const L=D.filter(x=>favs.includes(x.id));$('#favlist').innerHTML=L.length?L.map(row).join(''):'<li class="empty">Toque no marcador dentro de um esboço com mensagem para guardá-lo aqui.</li>'}
-function renderAll(){if(typeof renderHome==='function')renderHome();renderThemes();renderWeek();renderList();renderFavs();renderConta();if(typeof renderExtras==='function')renderExtras()}
-function show(v){if(typeof fecharMbar==='function'&&v!=='biblia')fecharMbar();if(v==='home')renderHome();if(v==='ouvir')renderAudios();if(v==='painel'){renderPainel();renderPainelPA();renderPainelEx();renderPainelEst()}if(v==='pregadores')renderPregadores();if(v==='biblia')renderBiblia();for(const s of['home','busca','autor','inicio','serie','pregadores','pregador','artigo','biblia','estudo','ouvir','favoritos','meus','conta','painel'])$('#v-'+s).hidden=s!==v;document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===({painel:'conta',busca:'home',autor:'home',pregadores:'home',pregador:'home',artigo:'home',serie:'home',favoritos:'home',meus:'home',estudo:'biblia'}[v]||v)));window.scrollTo(0,0)}
+function renderAll(){if(typeof pintarDevHome==='function')pintarDevHome();if(typeof renderHome==='function')renderHome();renderThemes();renderWeek();renderList();renderFavs();renderConta();if(typeof renderExtras==='function')renderExtras()}
+function show(v){if(typeof fecharMbar==='function'&&v!=='biblia')fecharMbar();if(v==='home')renderHome();if(v==='ouvir')renderAudios();if(v==='painel'){renderPainel();renderPainelPA();renderPainelEx();renderPainelEst()}if(v==='pregadores')renderPregadores();if(v==='biblia')renderBiblia();if(v==='ilustr')renderIlustr();if(v==='devoc')renderDevoc();for(const s of['home','busca','autor','inicio','serie','pregadores','pregador','artigo','biblia','estudo','ouvir','favoritos','meus','conta','painel','ilustr','devoc'])$('#v-'+s).hidden=s!==v;document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===({painel:'conta',busca:'home',autor:'home',pregadores:'home',pregador:'home',artigo:'home',serie:'home',favoritos:'home',meus:'home',estudo:'biblia'}[v]||v)));window.scrollTo(0,0)}
 const blk=([k,h])=>k==='p'?`<p>${h}</p>`:`<div class="${k==='q'?'lq':k}">${h}</div>`;
 async function conteudo(id){
   if(FULL[id])return FULL[id];
@@ -995,9 +1083,11 @@ async function openReader(id){
   ${(f.conclusao||[]).length?'<h3>Conclusão</h3>'+f.conclusao.map(blk).join(''):''}
   <div class="wm">© Max Douglas · Construindo &amp; Compartilhando – Esboços com Mensagens. Uso pessoal${email?' de '+esc(email):''}; é proibida a reprodução. Citações bíblicas: ACF.</div>
   <div class="printonly">Construindo &amp; Compartilhando – Esboços com Mensagens – Pr. Max Douglas · © Max Douglas. Cópia para uso pessoal${email?' de '+esc(email):''}; é proibida a reprodução ou distribuição. Citações bíblicas: ACF.</div>
+  <div class="r-ilu" id="r-ilu"></div>
   <div class="notas" id="notas">${email&&!DEMO?`<h4>Minhas anotações</h4><p>Suas ideias, ilustrações e aplicações para esta mensagem. Só você vê. Salva sozinho.</p><textarea id="nota-txt" placeholder="Escreva aqui…"></textarea><small id="nota-st"></small>`:`<h4>Minhas anotações</h4><p>Entre na sua conta para escrever anotações neste esboço com mensagem.</p>`}</div>`;
   carregarNota(id);
-  apelidos().then(()=>linkarRefs($('#rbody'))).catch(()=>{});
+  pintarIluReader(f);
+  apelidos().then(()=>linkarRefs($('#rbody'))).catch(()=>{}).then(()=>marcarGlossario($('#rbody')));
   $('#reader').style.setProperty('--z',z);
   $('#favico').classList.toggle('fav',favs.includes(id));
   $('#reader').classList.add('on');$('#reader').scrollTop=0;document.body.style.overflow='hidden';
@@ -1059,7 +1149,7 @@ async function carregar(){
       sub=false;autor=false;if(email){const r=await sb.rpc('sou_assinante');sub=!!r.data;const ra=await sb.rpc('sou_autor');autor=!!ra.data;
         if((r.error||ra.error)&&ult&&ult.email===email){sub=!!ult.sub;autor=!!ult.autor}}
       if(email&&navigator.onLine)store.set('off_estado',{email,sub,autor});
-      carregarAudios();carregarPregadores();carregarExtras();carregarEstudos();carregarAgenda();
+      carregarAudios();carregarPregadores();carregarExtras();carregarEstudos();carregarAgenda();carregarIlu();carregarDev();
       let r=autor?await sb.rpc('catalogo_previa'):null;
       if(!r||r.error||!(r.data||[]).length)r=await sb.rpc('catalogo');
       if(r.error)throw r.error;D=r.data||[];
@@ -1276,7 +1366,7 @@ async function abrirArtigo(id){
 $('#art-back').onclick=()=>{if(voltarDe.startsWith('pregador:'))abrirPregador(+voltarDe.split(':')[1]);else{show('pregadores');history.replaceState(null,'',location.pathname)}};
 document.querySelector('[data-back="pregadores"]').onclick=()=>{show('pregadores');history.replaceState(null,'',location.pathname)};
 // ================= PAINEL: PREGADORES / ARTIGOS =================
-document.querySelectorAll('[data-pn]').forEach(b=>b.onclick=()=>{for(const k of['aud','preg','art','est','ser','ver','not','cor'])$('#pn-'+k).hidden=k!==b.dataset.pn;if(b.dataset.pn==='cor')listarCortesias();document.querySelectorAll('[data-pn]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderPainelPA()});
+document.querySelectorAll('[data-pn]').forEach(b=>b.onclick=()=>{for(const k of['aud','preg','art','est','ser','ver','not','cor','ilu','dev'])$('#pn-'+k).hidden=k!==b.dataset.pn;if(b.dataset.pn==='ilu')renderPainelIlu();if(b.dataset.pn==='dev')renderPainelDev();if(b.dataset.pn==='cor')listarCortesias();document.querySelectorAll('[data-pn]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderPainelPA()});
 function reduzirImg(file,max){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(new Error('imagem inválida')),'image/jpeg',.84);URL.revokeObjectURL(im.src)};im.onerror=()=>rej(new Error('Não consegui ler a imagem. Use JPG ou PNG.'));im.src=URL.createObjectURL(file)})}
 async function subirImg(file,pasta,nome,max){const b=await reduzirImg(file,max);const path=`${pasta}/${Date.now()}-${slug(nome)}.jpg`;const r=await sb.storage.from('imagens').upload(path,b,{contentType:'image/jpeg'});if(r.error)throw r.error;return path}
 const apagarImg=p=>p?sb.storage.from('imagens').remove([p]):null;
@@ -1390,7 +1480,7 @@ async function compartilharCartao(o){
   try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:(o.textoShare||'')+' '+url});return}}catch(e){if(e&&e.name==='AbortError')return}
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Imagem salva. Agora é só enviar no WhatsApp ou Instagram.');
 }
-$('#shr').onclick=()=>{const x=D.find(e=>e.id===cur);if(!x)return;compartilharCartao({kicker:'Esboço com mensagem',texto:x.titulo.charAt(0)+x.titulo.slice(1).toLowerCase(),ref:x.texto||'',nome:'esboco-'+x.id,textoShare:`"${x.titulo}" – esboço com mensagem no app Construindo & Compartilhando:`})};
+$('#shr').onclick=()=>{if($('#reader').classList.contains('meu')&&MEU_ABERTO){compartilharMeu(MEU_ABERTO);return}const x=D.find(e=>e.id===cur);if(!x)return;compartilharCartao({kicker:'Esboço com mensagem',texto:x.titulo.charAt(0)+x.titulo.slice(1).toLowerCase(),ref:x.texto||'',nome:'esboco-'+x.id,textoShare:`"${x.titulo}" – esboço com mensagem no app Construindo & Compartilhando:`})};
 // ----- Avisos (notificações) -----
 const b64u=s=>{const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...b].map(c=>c.charCodeAt(0)))};
 const pushOK=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&!!C.VAPID_PUBLIC&&!DEMO;
@@ -1495,7 +1585,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a.ref');if(a){e.
 
 
 // ===== imprimir / PDF =====
-$('#prt').onclick=()=>{if(!email||DEMO){toast('Entre na sua conta para imprimir');return}const t=document.title;const x=D.find(e=>e.id===cur);if(x)document.title=`${x.titulo} - Esboços com Mensagens - Pr. Max Douglas`;setTimeout(()=>{window.print();document.title=t},50)};
+$('#prt').onclick=()=>{if(!email||DEMO){toast('Entre na sua conta para imprimir');return}const t=document.title;if($('#reader').classList.contains('meu')&&MEU_ABERTO){document.title=(MEU_ABERTO.titulo||'Meu esboço')+' - Construindo & Compartilhando';toast('Escolha “Salvar em PDF” ou a impressora');setTimeout(()=>{window.print();document.title=t},350);return}const x=D.find(e=>e.id===cur);if(x)document.title=`${x.titulo} - Esboços com Mensagens - Pr. Max Douglas`;setTimeout(()=>{window.print();document.title=t},50)};
 // ===== busca única =====
 async function buscaGeral(q){
   q=q.trim();$('#g-q2').value=q;show('busca');const R=$('#g-res');if(!q){R.innerHTML='';return}
@@ -2034,7 +2124,7 @@ function renderAgenda(){
   const item=a=>{const [y,m,d]=a.data.split('-');const x=a.esboco_id?D.find(e=>e.id===a.esboco_id):null;
     return`<div class="ag-item${a.pregado?' feito':''}"><span class="ag-d"><b>${+d}</b><span>${MES[+m-1]} ${y.slice(2)}</span></span>
     <span><button class="t" ${a.esboco_id?`data-n="${a.esboco_id}"`:''}>${esc(a.titulo)}</button><span class="m">${[a.hora,a.igreja].filter(Boolean).map(esc).join(' · ')}${x?' · '+esc(x.texto||''):''}${a.pregado?' · ✓ pregado':''}</span>${a.observacao?`<span class="m">${esc(a.observacao)}</span>`:''}</span>
-    <span class="bt"><button data-agok="${a.id}" aria-label="${a.pregado?'Desmarcar':'Marcar como pregado'}">${a.pregado?'↺':'✓'}</button><button data-aged="${a.id}" aria-label="Editar">✎</button><button data-agcal="${a.id}" aria-label="Adicionar ao calendário do celular">📅</button><button data-agdel="${a.id}" aria-label="Apagar">✕</button></span></div>`};
+    <span class="bt"><button data-agok="${a.id}" aria-label="${a.pregado?'Desmarcar':'Marcar como pregado'}">${a.pregado?'↺':'✓'}</button><button data-aged="${a.id}" aria-label="Editar">✎</button><button data-agcal="${a.id}" aria-label="Adicionar ao calendário do celular">📅</button><button data-agfly="${a.id}" aria-label="Fazer o flyer deste culto">🎨</button><button data-agdel="${a.id}" aria-label="Apagar">✕</button></span></div>`};
   L.innerHTML=(prox.length?`<div class="ag-sub">Próximas</div>${prox.map(item).join('')}`:'<p class="empty">Nada agendado ainda. Toque em “+ Novo compromisso” ou no ícone de calendário dentro de um esboço com mensagem.</p>')+(prox.length?'<button class="ghost" id="ag-cal-todos" style="margin:6px 0 14px">📅 Enviar os próximos para o calendário do celular</button>':'')
     +(pass.length?`<div class="ag-sub">Já pregadas</div>${pass.map(item).join('')}`:'');
 }
@@ -2064,6 +2154,7 @@ $('#f-ag').onsubmit=async e=>{e.preventDefault();const m=t=>$('#ag-msg').textCon
   if(r.error&&erroRede(r.error)){agPend(agEdit?{t:'upd',id:agEdit,row}:{t:'ins',id:-Date.now(),row});toast('Sem internet: guardado no aparelho');fecharFormAg();renderAgenda();return}
   if(r.error){m('Erro: '+r.error.message);return}toast('Salvo na agenda');fecharFormAg();await carregarAgenda()};
 $('#ag-list').addEventListener('click',async e=>{
+  const fl=e.target.closest('[data-agfly]');if(fl){flyerDaAgenda(AG.find(x=>x.id===+fl.dataset.agfly));return}
   const cl=e.target.closest('[data-agcal]');if(cl){agCalendario([AG.find(x=>x.id===+cl.dataset.agcal)]);return}
   if(e.target.closest('#ag-cal-todos')){agCalendario(AG.filter(a=>a.data>=hojeBR()&&!a.pregado));return}
   const ok=e.target.closest('[data-agok]');if(ok){const a=AG.find(x=>x.id===+ok.dataset.agok);let r;try{r=a.id>0?await sb.from('agenda').update({pregado:!a.pregado}).eq('id',a.id):{error:{message:'offline'}}}catch(x){r={error:x}}
@@ -2102,6 +2193,179 @@ async function agCalendario(lista){lista=lista.filter(Boolean);if(!lista.length)
   const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=nome;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
   toast(lista.length===1?'Abra o arquivo para adicionar ao calendário':'Abra o arquivo para adicionar os '+lista.length+' compromissos')}
 $('#agd').onclick=()=>{if(!email||DEMO){toast('Entre na sua conta para usar a agenda');return}if(!livreAssin()){pedeAssinatura('A agenda é para assinantes','Organize onde e quando vai pregar cada mensagem com a agenda de pregações, um recurso para assinantes.');return}const id=cur;closeReader();mostrarAgenda();abrirFormAg(null,id)};
+
+// ================= PALAVRA NO ORIGINAL (hebraico e grego · Strong) =================
+let GLO=null;
+async function glossario(){if(!GLO){try{GLO=await (await fetch('biblia/glossario.json')).json()}catch(e){GLO=[]}}return GLO}
+async function marcarGlossario(raiz){if(!raiz||!livreAssin())return;const G=await glossario();if(!G.length)return;
+  const W=document.createTreeWalker(raiz,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&n.parentElement.closest('.wm,.printonly,.notas,.r-ilu,button,a,textarea,h3')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const N=[];while(W.nextNode())N.push(W.currentNode);let usados=0;
+  const ordem=[...G.keys()].filter(i=>!G[i].c).concat([...G.keys()].filter(i=>G[i].c));
+  for(const gi of ordem){if(usados>=(G[gi].c?6:10))continue;const esc_=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    const re=new RegExp('(^|[^\\p{L}])('+G[gi].f.map(esc_).join('|')+')(?![\\p{L}])','iu');
+    for(const n of N){if(!n.parentNode)continue;const m=re.exec(n.nodeValue);if(!m)continue;
+      const ini=m.index+m[1].length,meio=n.splitText(ini),resto=meio.splitText(m[2].length);
+      const b=document.createElement('button');b.className='gl';b.dataset.gl=gi;b.textContent=meio.nodeValue;meio.replaceWith(b);N.push(resto);usados++;break}}}
+document.addEventListener('click',async e=>{const b=e.target.closest('.gl');if(!b)return;const G=await glossario();const g=G[+b.dataset.gl];if(!g)return;
+  const bloco=(x,l,rtl)=>x?`<div><span class="w"${rtl?' dir="rtl" lang="he"':' lang="grc"'}>${esc(x[0])}</span><small>${l} · <i>${esc(x[1])}</i> · Strong ${esc(x[2])}</small></div>`:'';
+  $('#gl-in').innerHTML=`<span class="k">Palavra no original</span><h4>${esc(g.t)}</h4><div class="gl-or">${bloco(g.he,'Hebraico',1)}${bloco(g.gr,'Grego',0)}</div><p>${esc(g.s)}</p><p class="fx">Base: Concordância de Strong (domínio público). Toque fora para fechar.</p>`;
+  $('#gl-pop').hidden=false});
+$('#gl-pop').onclick=e=>{if(e.target.id==='gl-pop')$('#gl-pop').hidden=true};
+
+// ================= SLIDES DO ESBOÇO (assinantes) =================
+const SL={lista:[],i:0,img:{},chave:''};
+const txtDe=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/\s+/g,' ').trim()};
+const curta=(t,n)=>{t=t.trim();if(t.length<=n)return t;const c=t.slice(0,n);return c.slice(0,c.lastIndexOf(' ')>n*.6?c.lastIndexOf(' '):n).replace(/[,;:.\s]+$/,'')+'…'};
+const frase1=t=>{const m=String(t||'').match(/^.{20,}?[.!?](\s|$)/);return curta(m?m[0]:String(t||''),170)};
+function separaRef(t){t=t.replace(/^\s*\d+(\.\d+)*\s*[\)\.\-–]?\s*/,'');const m=t.match(/^(.*?)\s*[-–]\s*((?:[1-3]\s?)?[A-ZÁÉÍÓÚÂÊÔ][a-zà-ú]{0,3}\s?\d+[\d.,\-–\s;:a-zA-Zcf]*)$/);return m?{x:m[1].trim(),r:m[2].trim()}:{x:t.trim(),r:''}}
+function slidesDe(f,meu){const L=[];
+  const tit=meu?(f.titulo||'Meu esboço'):f.titulo,ref=meu?f.texto:f.texto;
+  L.push({k:'capa',t:tit,sub:ref||''});
+  const topicos=[];let cur=null;
+  if(meu){for(const l of String(f.corpo||'').split(/\n+/).map(x=>x.trim()).filter(Boolean)){
+      if(/^\d+\s*[\)\.\-–]\s*\D/.test(l)&&!/^\d+\.\d/.test(l)){cur={t:separaRef(l).x,itens:[],p:''};topicos.push(cur)}
+      else if(/^\d+\.\d+/.test(l)&&cur)cur.itens.push(separaRef(l));else if(cur&&!cur.p)cur.p=l}
+    if(f.introducao)L.splice(1,0,{k:'frase',rot:'Introdução',t:frase1(f.introducao)})}
+  else{for(const [k,h] of (f.corpo||[])){const t=txtDe(h);if(!t)continue;
+      if(k==='t'){cur={t:separaRef(t).x.replace(/:$/,''),itens:[],p:''};topicos.push(cur)}
+      else if(k==='s'&&cur)cur.itens.push(separaRef(t));else if(k==='p'&&cur&&!cur.p)cur.p=t}
+    const it=(f.intro||[]).map(b=>txtDe(b[1])).join(' ');if(it)L.push({k:'frase',rot:'Introdução',t:frase1(it)})}
+  topicos.forEach((tp,n)=>{if(!tp.itens.length){L.push({k:'top',n:n+1,t:tp.t,itens:tp.p?[{x:frase1(tp.p),r:''}]:[]});return}
+    for(let a=0;a<tp.itens.length;a+=3)L.push({k:'top',n:n+1,t:tp.t,itens:tp.itens.slice(a,a+3).map(i=>({x:curta(i.x,110),r:i.r}))})});
+  const cc=meu?f.conclusao:(f.conclusao||[]).map(b=>txtDe(b[1])).join(' ');if(cc)L.push({k:'frase',rot:'Conclusão',t:frase1(cc)});
+  L.push({k:'fim',t:tit,sub:ref||''});return L}
+let SL_TEX=null;
+function sldFundo(c,i,img){const W=1920,H=1080;
+  if(img){const k=Math.max(W/img.width,H/img.height),w=img.width*k,h=img.height*k;c.drawImage(img,(W-w)/2,(H-h)/2,w,h);
+    const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(0,0,0,.45)');g.addColorStop(1,'rgba(0,0,0,.8)');c.fillStyle=g;c.fillRect(0,0,W,H);return}
+  c.fillStyle='#070605';c.fillRect(0,0,W,H);const st=i%6;
+  if(st===1&&SL_TEX){c.globalAlpha=.35;c.drawImage(SL_TEX,0,0,W,H);c.globalAlpha=1}
+  if(st===0||st===3){const x=st?W*.85:W*.5,y=st?-100:-200;for(let a=0;a<14;a++){c.save();c.translate(x,y);c.rotate(Math.PI*(.25+a*.04));c.fillStyle=`rgba(255,226,160,${.035+a%3*.01})`;c.fillRect(0,-18,2600,36);c.restore()}}
+  if(st===2){let s=7;const r=()=>(s=(s*9301+49297)%233280)/233280;for(let a=0;a<40;a++){const x=r()*W,y=r()*H,rr=20+r()*90;const g=c.createRadialGradient(x,y,0,x,y,rr);g.addColorStop(0,`rgba(243,220,154,${.08+r()*.12})`);g.addColorStop(1,'rgba(243,220,154,0)');c.fillStyle=g;c.fillRect(x-rr,y-rr,rr*2,rr*2)}}
+  if(st===5){const g=c.createLinearGradient(0,H*.45,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(184,138,58,.35)');c.fillStyle=g;c.fillRect(0,0,W,H)}
+  const g=c.createRadialGradient(W*(st%2?.75:.5),H*.2,50,W*.5,H*.4,W*.8);g.addColorStop(0,'rgba(212,176,98,.22)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+  if(st===4){c.strokeStyle='rgba(212,176,98,.7)';c.lineWidth=3;c.strokeRect(60,60,W-120,H-120);c.lineWidth=1;c.strokeRect(78,78,W-156,H-156)}}
+function sldLin(c,t,maxW,maxL){const w=t.split(/\s+/);let l='';const out=[];for(const p of w){const tt=l?l+' '+p:p;if(c.measureText(tt).width>maxW&&l){out.push(l);l=p}else l=tt}if(l)out.push(l);return Math.min(out.length,maxL)}
+function sldTxt(c,t,x,y,maxW,lh,maxL){const w=t.split(/\s+/);let l='',n=0;const out=[];for(const p of w){const tt=l?l+' '+p:p;if(c.measureText(tt).width>maxW&&l){out.push(l);l=p}else l=tt}if(l)out.push(l);
+  const L=out.slice(0,maxL);if(out.length>maxL)L[maxL-1]=L[maxL-1].replace(/\S*$/,'…');L.forEach((s,k)=>c.fillText(s,x,y+k*lh));return L.length}
+function sldDesenha(){const s=SL.lista[SL.i];if(!s)return;const cv=$('#sld-c'),c=cv.getContext('2d'),W=1920,H=1080;c.textBaseline='alphabetic';
+  sldFundo(c,SL.i,SL.img[SL.chave+':'+SL.i]);
+  const ouro=c.createLinearGradient(0,0,0,H);ouro.addColorStop(0,'#fff3cf');ouro.addColorStop(.6,'#e1bd6a');ouro.addColorStop(1,'#b88a3a');
+  c.shadowColor='rgba(0,0,0,.65)';c.shadowBlur=18;c.textAlign='center';
+  if(s.k==='capa'||s.k==='fim'){c.font="700 84px Cinzel";const yl=H/2-(sldLin(c,s.t,1600,4)*104+(s.sub?80:0))/2-40;c.fillStyle='#d4b062';c.font="600 30px Inter";c.fillText(s.k==='capa'?'E S B O Ç O   C O M   M E N S A G E M':'A  P A L A V R A  D E  H O J E',W/2,yl);
+    c.font="700 84px Cinzel";const nl=sldLin(c,s.t,1600,4),y0=H/2-(nl*104+(s.sub?80:0))/2+70;c.fillStyle=ouro;const n=sldTxt(c,s.t,W/2,y0,1600,104,4);
+    if(s.sub){c.fillStyle='#f4ead2';c.font="italic 400 48px Literata";c.fillText(s.sub,W/2,y0+n*104+40)}
+    if(s.k==='fim'){c.fillStyle='#f3dc9a';c.font="110px 'Great Vibes'";c.fillText('Amém',W/2,H-170)}}
+  else if(s.k==='frase'){
+    c.font="italic 500 62px Literata";const tx='“'+s.t.replace(/…$/,'')+'”',nl=sldLin(c,tx,1560,5),y0=H/2-nl*86/2+50;c.fillStyle='#f4ead2';sldTxt(c,tx,W/2,y0,1560,86,5);c.fillStyle='#d4b062';c.font="600 30px Inter";c.fillText(s.rot.toUpperCase().split('').join(' '),W/2,y0-110)}
+  else{c.textAlign='left';c.fillStyle='#d4b062';c.font="600 30px Inter";c.font="700 62px Cinzel";const tt=s.t.replace(/[;:,.]+$/,''),nt=sldLin(c,tt,1620,3);c.font="500 46px Literata";const hi=s.itens.reduce((a,it)=>a+sldLin(c,it.x,1530,2)*60+46+(it.r?40:0),0);
+    const y0=Math.max(170,(H-(90+nt*78+50+hi))/2+40);c.font="600 30px Inter";c.fillStyle='#d4b062';c.fillText(('TÓPICO '+s.n).split('').join(' '),150,y0);
+    c.fillStyle=ouro;c.font="700 62px Cinzel";const n=sldTxt(c,tt,150,y0+90,1620,78,3);let y=y0+90+n*78+50;
+    for(const it of s.itens){c.fillStyle='#d4b062';c.beginPath();c.arc(168,y-18,10,0,7);c.fill();c.fillStyle='#f4ead2';c.font="500 46px Literata";const k=sldTxt(c,it.x,205,y,1530,60,2);
+      if(it.r){c.fillStyle='#e9cf8a';c.font="600 34px Inter";c.fillText(it.r,205,y+k*60);y+=40}y+=k*60+46}}
+  c.shadowBlur=0;c.textAlign='right';c.fillStyle='rgba(243,220,154,.55)';c.font="500 24px Inter";c.fillText('Construindo & Compartilhando · '+(SL.i+1)+'/'+SL.lista.length,W-60,H-44);
+  $('#sld-n').textContent=(SL.i+1)+'/'+SL.lista.length;$('#sld-orig').hidden=!SL.img[SL.chave+':'+SL.i]}
+async function abrirSlides(f,meu){if(!livreAssin()){pedeAssinatura('Slides para assinantes','Transforme cada esboço em uma apresentação pronta para o telão.');return}
+  if(!f){toast('Abra um esboço primeiro');return}SL.lista=slidesDe(f,meu);SL.i=0;SL.chave=meu?'m'+(f.id||0):'e'+f.id;
+  if(!SL_TEX){SL_TEX=await imgCarregada('textura.jpg')}
+  try{await Promise.all(["700 84px Cinzel","italic 400 48px Literata","500 46px Literata","600 30px Inter","110px 'Great Vibes'"].map(x=>document.fonts.load(x)))}catch(e){}
+  $('#sld-v').hidden=false;document.body.style.overflow='hidden';sldDesenha();try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}
+const sldIr=d=>{SL.i=Math.max(0,Math.min(SL.lista.length-1,SL.i+d));sldDesenha()};
+function sldFechar(){$('#sld-v').hidden=true;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});if(!$('#reader').classList.contains('on'))document.body.style.overflow=''}
+$('#sld').onclick=async()=>{if($('#reader').classList.contains('meu'))return abrirSlides(MEU_ABERTO,true);abrirSlides(cur?await conteudo(cur):null,false)};
+$('#sld-x').onclick=sldFechar;$('#sld-a').onclick=()=>sldIr(-1);$('#sld-p').onclick=()=>sldIr(1);$('#sld-ant').onclick=()=>sldIr(-1);$('#sld-prox').onclick=()=>sldIr(1);
+document.addEventListener('keydown',e=>{if($('#sld-v').hidden)return;if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown')sldIr(1);else if(e.key==='ArrowLeft'||e.key==='PageUp')sldIr(-1);else if(e.key==='Escape')sldFechar()});
+{let x0=null;$('#sld-c').addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});$('#sld-c').addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)sldIr(dx<0?1:-1);x0=null})}
+$('#sld-img').onclick=()=>{$('#sld-file').value='';$('#sld-file').click()};
+$('#sld-file').onchange=async()=>{const fi=$('#sld-file').files[0];if(!fi)return;const im=await imgCarregada(URL.createObjectURL(fi));if(!im){toast('Não foi possível abrir a imagem');return}SL.img[SL.chave+':'+SL.i]=im;sldDesenha()};
+$('#sld-orig').onclick=()=>{delete SL.img[SL.chave+':'+SL.i];sldDesenha()};
+$('#sld-fs').onclick=()=>{const v=$('#sld-v');if(document.fullscreenElement)document.exitFullscreen();else if(v.requestFullscreen)v.requestFullscreen().catch(()=>toast('No iPhone, use o espelhamento de tela para o telão'));else toast('No iPhone, use o espelhamento de tela para o telão')};
+const sldBlob=()=>new Promise(r=>$('#sld-c').toBlob(r,'image/jpeg',.92));
+$('#sld-bx').onclick=async()=>{const b=await sldBlob();const n=`slide-${SL.i+1}.jpg`;const f=new File([b],n,{type:'image/jpeg'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(()=>{});return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click()};
+$('#sld-todos').onclick=async()=>{const at=SL.i,fs=[];toast('Preparando os slides…');for(let k=0;k<SL.lista.length;k++){SL.i=k;sldDesenha();fs.push(new File([await sldBlob()],`slide-${String(k+1).padStart(2,'0')}.jpg`,{type:'image/jpeg'}))}SL.i=at;sldDesenha();
+  if(navigator.canShare&&navigator.canShare({files:fs})){navigator.share({files:fs}).catch(()=>{});return}
+  for(const f of fs){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();await new Promise(r=>setTimeout(r,350))}};
+
+// ================= MEU ESBOÇO: compartilhar em texto =================
+let MEU_ABERTO=null;
+function compartilharMeu(m){const L=[m.titulo?m.titulo.toUpperCase():'MEU ESBOÇO',m.texto?'Texto: '+m.texto:'',m.tema?'Tema: '+m.tema:'',m.introducao?'\nINTRODUÇÃO\n'+m.introducao:'',m.corpo?'\nDESENVOLVIMENTO\n'+m.corpo:'',m.conclusao?'\nCONCLUSÃO\n'+m.conclusao:'','\n— Preparado no app Construindo & Compartilhando: https://app.construindoecompartilhando.com.br'].filter(Boolean).join('\n');
+  if(navigator.share){navigator.share({title:m.titulo||'Meu esboço',text:L}).catch(()=>{});return}
+  location.href='https://wa.me/?text='+encodeURIComponent(L)}
+
+// ================= ILUSTRAÇÕES (assinantes) =================
+let ILU=[],iluTema='',iluEdit=null;
+const TEMAS_ESB=()=>[...new Set(D.map(x=>x.tema).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt'));
+async function carregarIlu(){if(DEMO||!sb||!(sub||autor)){ILU=[];return}try{const r=await sb.from('ilustracoes').select('*').order('tema').order('id');ILU=r.error?[]:(r.data||[])}catch(e){ILU=[]}}
+const iluCard=(i,tm=true)=>`<div class="ilu">${tm?`<span class="tm">${esc(i.tema)}</span>`:''}<h4>${esc(i.titulo)}</h4>${paras(i.texto)}${i.aplicacao?`<p class="ap"><b>Aplicação:</b> ${esc(i.aplicacao)}</p>`:''}</div>`;
+function renderIlustr(){
+  if(!livreAssin()){$('#ilu-temas').innerHTML='';$('#ilu-list').innerHTML='<p class="empty">O banco de ilustrações é um recurso para assinantes.</p>'+(!C.MODO_LOJA?planosHTML():'');return}
+  const T=[...new Set(ILU.filter(i=>i.publicado||autor).map(i=>i.tema))].sort((a,b)=>a.localeCompare(b,'pt'));
+  $('#ilu-temas').innerHTML=`<button class="chip${!iluTema?' on':''}" data-ilt="">Todos</button>`+T.map(t=>`<button class="chip${iluTema===t?' on':''}" data-ilt="${esc(t)}">${esc(t)}</button>`).join('');
+  const L=ILU.filter(i=>(i.publicado||autor)&&(!iluTema||i.tema===iluTema));
+  $('#ilu-list').innerHTML=L.length?L.map(i=>iluCard(i,!iluTema)).join(''):'<p class="empty">Em breve, ilustrações para este tema.</p>'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ilugo]');if(!b)return;iluTema=b.dataset.ilugo;closeReader();show('ilustr');scrollTo(0,0)});
+$('#ilu-temas').addEventListener('click',e=>{const b=e.target.closest('[data-ilt]');if(!b)return;iluTema=b.dataset.ilt;renderIlustr()});
+function pintarIluReader(f){const el=$('#r-ilu');if(!el)return;if(!livreAssin()||!f){el.innerHTML='';return}
+  const L=ILU.filter(i=>i.publicado&&i.tema===f.tema).slice(0,2);
+  el.innerHTML=L.length?`<h3>💡 Ilustração para esta mensagem</h3>${L.map(i=>iluCard(i,false)).join('')}<button class="ghost" data-ilugo="${esc(f.tema)}">Ver mais ilustrações de ${esc(f.tema)}</button>`:''}
+function renderPainelIlu(){const T=[...new Set([...TEMAS_ESB(),...ILU.map(i=>i.tema)])].sort((a,b)=>a.localeCompare(b,'pt'));
+  $('#il-tema').innerHTML=T.map(t=>`<option>${esc(t)}</option>`).join('');
+  $('#il-adm').innerHTML=ILU.map(i=>`<div class="adm"><div>${esc(i.titulo)}<small>${esc(i.tema)}${i.publicado?'':' · oculta'}</small></div><span class="bt"><button class="ed" data-iled="${i.id}">Editar</button><button data-ildel="${i.id}">Apagar</button></span></div>`).join('')||'<p class="empty">Nenhuma ilustração ainda.</p>'}
+$('#f-ilu').onsubmit=async e=>{e.preventDefault();if(!autor)return;const m=t=>$('#il-msg').textContent=t;m('Salvando…');
+  const row={tema:$('#il-tema').value,titulo:$('#il-tit').value.trim(),texto:$('#il-txt').value.trim(),aplicacao:$('#il-ap').value.trim()||null};
+  const r=iluEdit?await sb.from('ilustracoes').update(row).eq('id',iluEdit):await sb.from('ilustracoes').insert(row);
+  if(r.error){m('Erro: '+r.error.message);return}m('Salvo ✓');iluEdit=null;$('#f-ilu').reset();$('#il-cancel').hidden=true;await carregarIlu();renderPainelIlu()};
+$('#il-cancel').onclick=()=>{iluEdit=null;$('#f-ilu').reset();$('#il-cancel').hidden=true;$('#il-msg').textContent=''};
+$('#il-adm').addEventListener('click',async e=>{const ed=e.target.closest('[data-iled]');if(ed){const i=ILU.find(x=>x.id===+ed.dataset.iled);iluEdit=i.id;$('#il-tema').value=i.tema;$('#il-tit').value=i.titulo;$('#il-txt').value=i.texto;$('#il-ap').value=i.aplicacao||'';$('#il-cancel').hidden=false;$('#f-ilu').scrollIntoView({behavior:'smooth'});return}
+  const dl=e.target.closest('[data-ildel]');if(dl&&confirm('Apagar esta ilustração?')){const r=await sb.from('ilustracoes').delete().eq('id',+dl.dataset.ildel);if(r.error)toast('Erro: '+r.error.message);await carregarIlu();renderPainelIlu()}});
+
+// ================= DEVOCIONAL DO DIA (assinantes) =================
+let DV=[],dvEdit=null;
+async function carregarDev(){if(DEMO||!sb||!(sub||autor)){DV=[];pintarDevHome();return}try{const r=await sb.from('devocionais').select('*').order('data',{ascending:false}).limit(90);DV=r.error?[]:(r.data||[])}catch(e){DV=[]}pintarDevHome()}
+const dvHoje=()=>DV.find(d=>d.data===hojeBR()&&d.publicado);
+function pintarDevHome(){const b=$('#devc');if(!b)return;const d=dvHoje();if(!d||!livreAssin()){b.hidden=true;return}b.hidden=false;
+  b.innerHTML=`<span class="k">☀️ Devocional do dia</span><b>${esc(d.titulo)}</b>${d.referencia?`<span class="r">${esc(d.referencia)}</span>`:''}`}
+$('#devc').onclick=()=>show('devoc');
+const dvArt=d=>`<article class="dv-art"><span class="sc" style="font:26px/1 'Great Vibes';color:var(--gold)">${dataBR(d.data)}</span><h2 class="gt" style="margin:4px 0 6px">${esc(d.titulo)}</h2>${d.versiculo?`<p class="vq">“${esc(d.versiculo)}”${d.referencia?`<br><small>${esc(d.referencia)}</small>`:''}</p>`:d.referencia?`<p class="note">${esc(d.referencia)}</p>`:''}<div class="prose">${paras(d.texto)}</div>${d.oracao?`<div class="or"><b>Oração</b>${esc(d.oracao)}</div>`:''}</article>`;
+function renderDevoc(){
+  if(!livreAssin()){$('#dv-hoje').innerHTML='<p class="empty">O devocional do dia é um recurso para assinantes.</p>'+(!C.MODO_LOJA?planosHTML():'');$('#dv-ant').innerHTML='';return}
+  const h=hojeBR(),d=dvHoje(),ant=DV.filter(x=>x.publicado&&x.data<h);
+  $('#dv-hoje').innerHTML=d?dvArt(d):'<p class="empty">O devocional de hoje ainda não foi publicado. Veja os anteriores abaixo.</p>';
+  $('#dv-ant').innerHTML=ant.length?`<div class="sec"><h3>Devocionais anteriores</h3></div>`+ant.slice(0,30).map(x=>`<button class="artc" data-dv="${x.id}"><span class="im">☀️</span><span><b>${esc(x.titulo)}</b><span class="m">${dataBR(x.data)}${x.referencia?' · '+esc(x.referencia):''}</span></span></button>`).join(''):''}
+$('#dv-ant').addEventListener('click',e=>{const b=e.target.closest('[data-dv]');if(!b)return;const d=DV.find(x=>x.id===+b.dataset.dv);if(!d)return;$('#dv-hoje').innerHTML=dvArt(d)+'<button class="ghost" id="dv-volta">← Voltar ao devocional de hoje</button>';scrollTo({top:0,behavior:'smooth'});$('#dv-volta').onclick=renderDevoc});
+function renderPainelDev(){if(!$('#dv-data').value)$('#dv-data').value=hojeBR();
+  $('#dv-adm').innerHTML=DV.map(d=>`<div class="adm"><div>${dataBR(d.data)} · ${esc(d.titulo)}<small>${d.data>hojeBR()?'agendado':''}${d.publicado?'':' · oculto'}</small></div><span class="bt"><button class="ed" data-dved="${d.id}">Editar</button><button data-dvdel="${d.id}">Apagar</button></span></div>`).join('')||'<p class="empty">Nenhum devocional ainda. Dica: escreva vários de uma vez, com datas futuras; eles aparecem sozinhos no dia.</p>'}
+$('#f-dev').onsubmit=async e=>{e.preventDefault();if(!autor)return;const m=t=>$('#dv-msg').textContent=t;m('Salvando…');
+  const row={data:$('#dv-data').value,titulo:$('#dv-tit').value.trim(),referencia:$('#dv-ref').value.trim()||null,versiculo:$('#dv-ver').value.trim().replace(/^["“]|["”]$/g,'')||null,texto:$('#dv-txt').value.trim(),oracao:$('#dv-ora').value.trim()||null};
+  const r=dvEdit?await sb.from('devocionais').update(row).eq('id',dvEdit):await sb.from('devocionais').insert(row);
+  if(r.error){m(/duplicate|unique/i.test(r.error.message)?'Já existe um devocional para este dia. Edite o que já está na lista.':'Erro: '+r.error.message);return}
+  m('Salvo ✓');dvEdit=null;$('#f-dev').reset();$('#dv-cancel').hidden=true;await carregarDev();renderPainelDev()};
+$('#dv-cancel').onclick=()=>{dvEdit=null;$('#f-dev').reset();$('#dv-cancel').hidden=true;$('#dv-msg').textContent='';renderPainelDev()};
+$('#dv-adm').addEventListener('click',async e=>{const ed=e.target.closest('[data-dved]');if(ed){const d=DV.find(x=>x.id===+ed.dataset.dved);dvEdit=d.id;$('#dv-data').value=d.data;$('#dv-tit').value=d.titulo;$('#dv-ref').value=d.referencia||'';$('#dv-ver').value=d.versiculo||'';$('#dv-txt').value=d.texto;$('#dv-ora').value=d.oracao||'';$('#dv-cancel').hidden=false;$('#f-dev').scrollIntoView({behavior:'smooth'});return}
+  const dl=e.target.closest('[data-dvdel]');if(dl&&confirm('Apagar este devocional?')){const r=await sb.from('devocionais').delete().eq('id',+dl.dataset.dvdel);if(r.error)toast('Erro: '+r.error.message);await carregarDev();renderPainelDev()}});
+
+// ================= PLANEJAR UMA SÉRIE NA AGENDA =================
+$('#ag-serie').onclick=()=>{if(!livreAssin()){pedeAssinatura('Recurso para assinantes','Planeje uma série inteira de pregações de uma vez.');return}
+  const L=SR.filter(s=>s.publicado||autor);if(!L.length){toast('Ainda não há séries disponíveis');return}
+  $('#ags-serie').innerHTML=L.map(s=>`<option value="${s.id}">${esc(s.titulo)} (${SI.filter(i=>i.serie_id===s.id).length} mensagens)</option>`).join('');
+  if(!$('#ags-ini').value)$('#ags-ini').value=hojeBR();$('#f-ags').hidden=false;$('#ag-serie').hidden=true;$('#ags-msg').textContent=''};
+$('#ags-cancel').onclick=()=>{$('#f-ags').hidden=true;$('#ag-serie').hidden=false};
+$('#f-ags').onsubmit=async e=>{e.preventDefault();const m=t=>$('#ags-msg').textContent=t;
+  const s=SR.find(x=>x.id===+$('#ags-serie').value);const it=SI.filter(i=>i.serie_id===s.id).sort((a,b)=>a.ordem-b.ordem);if(!it.length){m('Esta série ainda não tem mensagens.');return}
+  const ini=new Date($('#ags-ini').value+'T12:00:00'),passo=+$('#ags-freq').value;
+  const rows=it.map((i,k)=>{const x=D.find(e=>e.id===i.esboco_id);const d=new Date(ini.getTime()+k*passo*864e5);
+    return{email:email.toLowerCase(),data:d.toISOString().slice(0,10),hora:$('#ags-hora').value||null,titulo:x?x.titulo:'Mensagem '+(k+1),igreja:$('#ags-igr').value.trim()||null,observacao:`Série: ${s.titulo} (${k+1}/${it.length})`,esboco_id:i.esboco_id}});
+  m('Agendando…');let r;try{r=await sb.from('agenda').insert(rows)}catch(x){r={error:x}}
+  if(r.error&&erroRede(r.error)){rows.forEach((row,k)=>agPend({t:'ins',id:-(Date.now()+k),row}));renderAgenda();m('');toast('Sem internet: série guardada no aparelho');$('#f-ags').hidden=true;$('#ag-serie').hidden=false;return}
+  if(r.error){m('Erro: '+r.error.message);return}
+  m('');$('#f-ags').hidden=true;$('#ag-serie').hidden=false;toast(`Série agendada: ${rows.length} mensagens`);await carregarAgenda()};
+// flyer a partir de um compromisso da agenda
+function flyerDaAgenda(a){const x=a.esboco_id?D.find(e=>e.id===a.esboco_id):null;
+  document.querySelector('[data-fa="fly"]').click();
+  setTimeout(()=>{const set=(id,v)=>{const el=$('#'+id);if(el&&v!=null)el.value=v};
+    set('fy-tema',(x?x.titulo:a.titulo).charAt(0)+(x?x.titulo:a.titulo).slice(1).toLowerCase());set('fy-ref',x?x.texto||'':'');set('fy-data',a.data);set('fy-hora',a.hora?String(a.hora).slice(0,5):'');set('fy-local',a.igreja||'');
+    if(!$('#fy-tipo').value)set('fy-tipo','Culto');try{flyDraw()}catch(e){}toast('Flyer preenchido com os dados da agenda');$('#b-fly').scrollIntoView({behavior:'smooth'})},300)}
 
 // ================= MEUS ESBOÇOS (o assinante escreve o seu; dicas dos esboços do Pr. Max) =================
 let ME=[],meEdit=null,meTimer=null,meDica=0;
@@ -2158,10 +2422,10 @@ function dicasMe(){const box=$('#me-dicas');const R=sugestoesMe();
 // ----- ver o próprio esboço no leitor (com modo púlpito e cronômetro) -----
 function blocosMe(t){return String(t||'').split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>/^\d+\s*[\)\.\-–]\s*\D/.test(l)&&!/^\d+\.\d/.test(l)?`<div class="t"><b>${esc(l)}</b></div>`:/^\d+\.\d+/.test(l)?`<p class="s"><b>${esc(l)}</b></p>`:/^[a-z]\)/i.test(l)?`<p class="i">${esc(l)}</p>`:`<p>${esc(l)}</p>`).join('')}
 function abrirMeu(m){
-  cur=null;$('#reader').classList.add('meu');
+  cur=null;MEU_ABERTO=m;$('#reader').classList.add('meu');
   $('#rhead').innerHTML=`<div class="n">Meu esboço${m.tema?' · '+esc(m.tema):''}</div><span class="sc">escrito por você</span><h2 class="gt">${esc(m.titulo||'Sem título')}</h2>${m.texto?`<span class="base">Texto: ${esc(m.texto)}</span>`:''}`;
-  $('#rbody').innerHTML=`${m.introducao?'<h3>Introdução</h3>'+blocosMe(m.introducao):''}${m.corpo?'<h3>Desenvolvimento</h3>'+blocosMe(m.corpo):''}${m.conclusao?'<h3>Conclusão</h3>'+blocosMe(m.conclusao):''}`;
-  apelidos().then(()=>linkarRefs($('#rbody'))).catch(()=>{});
+  $('#rbody').innerHTML=`${m.introducao?'<h3>Introdução</h3>'+blocosMe(m.introducao):''}${m.corpo?'<h3>Desenvolvimento</h3>'+blocosMe(m.corpo):''}${m.conclusao?'<h3>Conclusão</h3>'+blocosMe(m.conclusao):''}<div class="printonly">Esboço preparado${email?' por '+esc(email):''} no app Construindo &amp; Compartilhando – Esboços com Mensagens · app.construindoecompartilhando.com.br</div>`;
+  apelidos().then(()=>linkarRefs($('#rbody'))).catch(()=>{}).then(()=>marcarGlossario($('#rbody')));
   $('#reader').style.setProperty('--z',z);$('#reader').classList.add('on');$('#reader').scrollTop=0;document.body.style.overflow='hidden'}
 function mostrarMeus(){show('meus');$('#f-me').hidden=true;$('#me-list').hidden=false;carregarMeus()}
 $('#me-novo').onclick=()=>abrirFormMe(null);
@@ -2245,7 +2509,7 @@ function boasVindas(){
   const r=()=>{el.innerHTML=`<div class="sl">${BV[i][0]==='FOTO'?FOTO_HTML:'<div class="ic">'+BV[i][0]+'</div>'}<h2 class="gt">${BV[i][1]}</h2><p>${BV[i][2]}</p>${BV[i][0]==='FOTO'?'<button class="lk" id="bv-a">Conhecer o autor</button>':''}</div><div class="dots">${BV.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div><div class="row"><button class="ghost" id="bv-p">${i?'Voltar':'Pular'}</button><button class="cta" id="bv-n" style="margin:0">${i<BV.length-1?'Próximo':'Começar'}</button></div>`;
     const ba=$('#bv-a');if(ba)ba.onclick=()=>{fim();show('autor')};$('#bv-p').onclick=()=>{if(i)i--,r();else fim()};$('#bv-n').onclick=()=>{if(i<BV.length-1)i++,r();else fim()}};r();
 }
-const route=()=>{if(location.hash==='#plano'){history.replaceState(null,'',location.pathname);bEstado={m:'livros',aba:'ler'};show('biblia');return}const m=location.hash.match(/^#esboco-(\d+)$/);if(m&&D.length)openReader(+m[1]);const n=location.hash.match(/^#(pregador|artigo)-(\d+)$/);if(n&&P.length)n[1]==='pregador'?abrirPregador(+n[2]):abrirArtigo(+n[2])};
+const route=()=>{if(location.hash==='#devocional'){history.replaceState(null,'',location.pathname);show('devoc');return}if(location.hash==='#plano'){history.replaceState(null,'',location.pathname);bEstado={m:'livros',aba:'ler'};show('biblia');return}const m=location.hash.match(/^#esboco-(\d+)$/);if(m&&D.length)openReader(+m[1]);const n=location.hash.match(/^#(pregador|artigo)-(\d+)$/);if(n&&P.length)n[1]==='pregador'?abrirPregador(+n[2]):abrirArtigo(+n[2])};
 window.addEventListener('hashchange',route);
 let seen=false;try{seen=sessionStorage.getItem('splash')==='1';sessionStorage.setItem('splash','1')}catch(e){}
 if(seen)$('#splash').style.display='none';
