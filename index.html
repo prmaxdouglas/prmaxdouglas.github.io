@@ -888,6 +888,8 @@ async function prepararOffline(forcar){
   const agora=Date.now();if(!forcar&&agora-store.get('off_quando',0)<12*3600e3){pintarOffline();return}
   offBaixando=true;pintarOffline('Baixando para usar sem internet…');
   try{
+    // fontes dos flyers (ficam guardadas para criar flyers sem internet)
+    try{await Promise.all(["700 60px Cinzel","500 40px Cinzel","60px 'Great Vibes'","italic 400 36px Literata","500 28px Inter","600 28px Inter","700 28px Inter","800 28px Inter","400 60px Anton","700 40px Literata","italic 700 28px Inter"].map(x=>document.fonts.load(x).catch(()=>0)))}catch(e){}
     // Bíblia completa
     if(!store.get('biblia_off',0)||forcar){const c=await caches.open('cc-libs');const L=['biblia/livros.json',...Array.from({length:66},(_,i)=>`biblia/${String(i+1).padStart(2,'0')}.json`)];
       let ok=0;for(const u of L){try{const r=await fetch(u);if(r.ok){await c.put(u,r);ok++}}catch(e){}}if(ok===L.length)store.set('biblia_off',1)}
