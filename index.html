@@ -451,6 +451,17 @@ body.offl{padding-top:30px}body.offl .reader{top:calc(env(safe-area-inset-top,0p
 .gl-or{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:12px}.gl-or>div{border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:rgba(212,176,98,.06)}
 .gl-or .w{font:600 30px/1.3 "Times New Roman",serif;color:#f3dc9a}.gl-or .w[dir=rtl]{text-align:right}.gl-or small{display:block;color:var(--soft);font-size:12.5px;margin-top:2px}
 .gl-in p{font:15.5px/1.6 Literata,serif;color:var(--ink);margin:0 0 10px}.gl-in .fx{font-size:11.5px;color:var(--soft)}
+.lv{position:fixed;inset:0;z-index:2400;background:#1a1714;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.lv[hidden]{display:none}
+.lv .lvb{display:flex;align-items:center;gap:4px;padding:calc(env(safe-area-inset-top,0px) + 6px) 8px 6px;background:#0b0a09;border-bottom:1px solid var(--line);color:var(--ink)}
+.lv .lvb button{background:none;border:0;min-width:44px;min-height:44px;color:var(--ink);font:600 18px Inter;border-radius:10px}
+.lv .lvb b{flex:1;font:600 14px Inter;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lv .lvp{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:10px 0 40px}
+.lv .pg{position:relative;margin:0 auto 10px;background:#fff;box-shadow:0 2px 10px #0008}
+.lv .pg canvas{display:block;width:100%;height:100%;pointer-events:none}
+.lv .pg .lvwm{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;overflow:hidden}
+.lv .pg .lvwm span{transform:rotate(-30deg);font:600 15px Inter;color:rgba(120,90,30,.16);white-space:nowrap}
+.lv .lvn{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);left:50%;transform:translateX(-50%);background:#000b;color:#fff;font:600 12px Inter;padding:5px 12px;border-radius:20px}
 .sld-v{position:fixed;inset:0;z-index:2500;background:#000;display:flex;flex-direction:column}
 .sld-st{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
 .sld-st canvas{max-width:100%;max-height:100%;width:auto;height:auto;aspect-ratio:16/9}
@@ -902,6 +913,7 @@ body.offl{padding-top:30px}body.offl .reader{top:calc(env(safe-area-inset-top,0p
 </nav>
 
 <div class="gl-pop" id="gl-pop" hidden role="dialog" aria-label="Palavra no original"><div class="gl-in" id="gl-in"></div></div>
+<div class="lv" id="lv" hidden role="dialog" aria-label="Leitor de livro"><div class="lvb"><button id="lv-x" aria-label="Fechar">✕</button><b id="lv-t"></b><button id="lv-m" aria-label="Diminuir">A−</button><button id="lv-p" aria-label="Aumentar">A+</button></div><div class="lvp" id="lv-pg"></div><div class="lvn" id="lv-n"></div></div>
 <div class="sld-v" id="sld-v" hidden role="dialog" aria-label="Apresentação em slides">
   <div class="sld-st"><canvas id="sld-c" width="1920" height="1080"></canvas><button class="sld-z sld-zl" id="sld-ant" aria-label="Slide anterior"></button><button class="sld-z sld-zr" id="sld-prox" aria-label="Próximo slide"></button></div>
   <div class="sld-bar">
@@ -1769,13 +1781,36 @@ function renderBonus(){const B=C.BONUS||[];const lv=livreAssin();document.queryS
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-livro]');if(!b)return;const L=(C.BONUS||[])[+b.dataset.livro];if(!L)return;
   if(!livreAssin()){pedeAssinatura('Bônus para assinantes',`"${L.titulo}"${L.autor?', de '+L.autor+',':''} é um presente para quem assina o app.`);return}
   if(!sb){toast('Disponível no app conectado');return}
-  const w=window.open('','_blank');toast('Abrindo o livro…');
-  if(!navigator.onLine){try{const c=await caches.open('cc-libs');const r=await c.match('/__off/livro/'+L.arquivo);
-      if(r){const u=URL.createObjectURL(new Blob([await r.blob()],{type:'application/pdf'}));if(w)w.location=u;else location.href=u;return}}catch(x){}
-    if(w)w.close();toast('Sem internet: este livro ainda não foi baixado. Use "Baixar / atualizar agora" na Conta.');return}
-  let data=null,error=null;try{({data,error}=await sb.storage.from('bonus').createSignedUrl(L.arquivo,6*3600))}catch(x){error=x}
-  if(error||!data){if(w)w.close();toast('Não foi possível abrir agora. Tente de novo.');return}
-  if(w)w.location=data.signedUrl;else location.href=data.signedUrl});
+  abrirLivro(L)});
+// Leitor de livros dentro do app (sem botão de baixar ou compartilhar)
+let LV=null;
+async function abrirLivro(L){toast('Abrindo o livro…');let buf=null;const c=await caches.open('cc-libs').catch(()=>null);
+  if(c){try{const r=await c.match('/__off/livro/'+L.arquivo);if(r)buf=await r.arrayBuffer()}catch(x){}}
+  if(!buf){if(!navigator.onLine){toast('Sem internet: este livro ainda não foi baixado. Use "Baixar / atualizar agora" na Conta.');return}
+    try{const {data,error}=await sb.storage.from('bonus').createSignedUrl(L.arquivo,120);if(error||!data)throw 0;const r=await fetch(data.signedUrl);if(!r.ok)throw 0;
+      const r2=r.clone();buf=await r.arrayBuffer();if(c)c.put('/__off/livro/'+L.arquivo,r2).catch(()=>{})}catch(x){toast('Não foi possível abrir agora. Tente de novo.');return}}
+  let lib;try{lib=await carregaJS('https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js','pdfjsLib');lib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js'}
+  catch(x){toast('Abra o app com internet uma vez para preparar o leitor.');return}
+  let doc;try{doc=await lib.getDocument({data:new Uint8Array(buf)}).promise}catch(x){toast('Não foi possível abrir este livro.');return}
+  if(LV&&LV.obs)LV.obs.disconnect();LV={doc,z:1,feito:{},L};
+  $('#lv-t').textContent=L.titulo;$('#lv').hidden=false;document.body.style.overflow='hidden';
+  history.pushState({lv:1},'',location.pathname+location.search+'#livro');lvMontar()}
+async function lvMontar(){const {doc}=LV,box=$('#lv-pg');box.innerHTML='';LV.feito={};
+  const p1=await doc.getPage(1),v1=p1.getViewport({scale:1}),W=Math.min(box.clientWidth-16,900)*LV.z,H=W*v1.height/v1.width;
+  const marca=esc((email||'Assinante')+' · Construindo & Compartilhando');
+  for(let i=1;i<=doc.numPages;i++)box.insertAdjacentHTML('beforeend',`<div class="pg" data-pg="${i}" style="width:${W}px;height:${H}px"><div class="lvwm"><span>${marca}</span></div></div>`);
+  if(LV.obs)LV.obs.disconnect();
+  LV.obs=new IntersectionObserver(es=>es.forEach(en=>{const pg=+en.target.dataset.pg;if(en.isIntersecting)lvPag(pg,en.target)}),{root:box,rootMargin:'600px 0px'});
+  box.querySelectorAll('.pg').forEach(e=>LV.obs.observe(e));
+  const cnt=()=>{$('#lv-n').textContent=Math.min(doc.numPages,Math.floor((box.scrollTop+box.clientHeight/3)/(H+10))+1)+' / '+doc.numPages};box.onscroll=cnt;cnt()}
+async function lvPag(n,el){if(LV.feito[n])return;LV.feito[n]=1;try{const p=await LV.doc.getPage(n),dpr=Math.min(devicePixelRatio||1,2),v0=p.getViewport({scale:1}),sc=el.clientWidth*dpr/v0.width,v=p.getViewport({scale:sc});
+  const cv=document.createElement('canvas');cv.width=v.width;cv.height=v.height;el.prepend(cv);await p.render({canvasContext:cv.getContext('2d'),viewport:v}).promise}catch(x){LV.feito[n]=0}}
+function fecharLivro(){if(!LV)return;if(LV.obs)LV.obs.disconnect();try{LV.doc.destroy()}catch(x){}LV=null;$('#lv').hidden=true;$('#lv-pg').innerHTML='';document.body.style.overflow='';if(location.hash==='#livro')history.replaceState(null,'',location.pathname+location.search)}
+$('#lv-x').onclick=()=>{if(location.hash==='#livro')history.back();else fecharLivro()};
+addEventListener('popstate',()=>{if(LV&&location.hash!=='#livro')fecharLivro()});
+const lvZoom=d=>{if(!LV)return;const box=$('#lv-pg'),f=box.scrollTop/(box.scrollHeight||1);LV.z=Math.max(1,Math.min(2.5,LV.z+d));lvMontar().then(()=>box.scrollTop=f*box.scrollHeight)};
+$('#lv-p').onclick=()=>lvZoom(.25);$('#lv-m').onclick=()=>lvZoom(-.25);
+$('#lv').addEventListener('contextmenu',e=>e.preventDefault());
 renderBonus();
 // ================= DOAÇÕES (PIX da igreja; some nas versões das lojas) =================
 function renderDoacao(){const D_=C.DOACAO;const ok=D_&&D_.chave&&!C.MODO_LOJA;document.querySelectorAll('[data-doacao]').forEach(el=>{el.hidden=!ok;if(!ok)return;
