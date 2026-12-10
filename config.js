@@ -19,7 +19,8 @@ window.APP_CONFIG = {
   BONUS: [
     { titulo: "Antes da Mensagem", autor: "Pr. Max Douglas", capa: "bonus-antes.jpg", arquivo: "antes-da-mensagem.pdf" },
     { titulo: "Pregadores como Apolo, Igrejas como Éfeso", autor: "Pr. Max Douglas", capa: "bonus-apolo.jpg", arquivo: "pregadores-como-apolo.pdf" },
-    { titulo: "Pregação Relevante", autor: "Pr. Neto Andrade", capa: "bonus-pregacao.jpg", arquivo: "pregacao-relevante.pdf" }
+    { titulo: "Pregação Relevante", autor: "Pr. Neto Andrade", capa: "bonus-pregacao.jpg", arquivo: "pregacao-relevante.pdf" },
+    { titulo: "Entenda a Bíblia – Manual de Interpretação Bíblica", autor: "Pr. Neto Andrade", capa: "bonus-entenda.jpg", arquivo: "entenda-a-biblia.pdf" }
   ],
   // Doações (PIX da igreja). Aparece na página do autor e na Conta; some no app das lojas (MODO_LOJA).
   // Para tirar, apague a chave. Quando mudar a finalidade (ex.: construção), troque só o texto.
