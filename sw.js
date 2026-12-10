@@ -2,7 +2,7 @@
 // - "casca" do app, Bíblia, fontes e bibliotecas ficam guardadas no aparelho;
 // - as respostas do servidor (lista de esboços, pregadores, estudos, agenda…) ficam
 //   guardadas na última vez que a pessoa abriu com internet e são usadas quando cair a conexão.
-const CACHE = "cc-v37";            // casca (troca a cada versão)
+const CACHE = "cc-v38";            // casca (troca a cada versão)
 const LIBS = "cc-libs";            // fontes e bibliotecas externas (permanente)
 const DADOS = "cc-dados";          // respostas do servidor (apagado ao sair da conta)
 const SUPA = "tfbensjghcqcveputsju.supabase.co";

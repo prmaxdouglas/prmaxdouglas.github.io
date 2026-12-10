@@ -879,6 +879,7 @@ let ES=[],EF={},V=[],SR=[],SI=[],CAT=[],P=[],R=[],RF={},A=[],seg='podcast',autor
 const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const open_=x=>!!x&&(x.gratuito||sub);
 // ================= SEM INTERNET =================
+const erroRede=e=>!navigator.onLine||/fetch|network|load|conex|offline/i.test(String(e&&(e.message||e)));
 const temSessaoGuardada=()=>{try{return Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k))}catch(e){return false}};
 async function offGuardar(nome,dados){try{const c=await caches.open('cc-dados');await c.put('/__off/'+nome,new Response(JSON.stringify(dados),{headers:{'Content-Type':'application/json'}}))}catch(e){}}
 async function offLer(nome){try{const c=await caches.open('cc-dados');const r=await c.match('/__off/'+nome);return r?await r.json():null}catch(e){return null}}
@@ -897,7 +898,17 @@ async function prepararOffline(forcar){
     if(sub||autor){const h=hojeBR();let todos=[],de=0;
       for(;;){const r=await sb.from('esbocos').select('*').lte('lib',h).order('id').range(de,de+99);if(r.error)throw r.error;todos=todos.concat(r.data||[]);if(!r.data||r.data.length<100)break;de+=100}
       await offGuardar('esbocos',todos);store.set('off_qtd',todos.length)}
-    // telas que dependem do servidor ficam guardadas ao serem carregadas; aqui só garantimos as listas principais
+    // estudos e artigos completos
+    try{const r=await sb.from('estudos').select('*');if(!r.error)await offGuardar('estudos',r.data||[])}catch(e){}
+    try{const r=await sb.from('artigos').select('*');if(!r.error)await offGuardar('artigos',r.data||[])}catch(e){}
+    // fotos dos pregadores, capas de estudos e artigos (ficam guardadas pelo app)
+    try{const imgs=new Set();(P||[]).forEach(g=>{if(g.foto)imgs.add(imgUrl(g.foto));if(g.capa)imgs.add(imgUrl(g.capa))});(ES||[]).forEach(x=>x.imagem&&imgs.add(imgUrl(x.imagem)));(R||[]).forEach(x=>x.imagem&&imgs.add(imgUrl(x.imagem)));
+      await Promise.all([...imgs].map(u=>fetch(u).catch(()=>0)))}catch(e){}
+    // livros bônus (PDF) para ler sem internet
+    if(livreAssin()){const c=await caches.open('cc-libs');for(const L of (C.BONUS||[])){try{if(await c.match('/__off/livro/'+L.arquivo)&&!forcar)continue;
+      const {data}=await sb.storage.from('bonus').createSignedUrl(L.arquivo,600);if(!data)continue;const r=await fetch(data.signedUrl);if(r.ok)await c.put('/__off/livro/'+L.arquivo,r)}catch(e){}}}
+    // leitores de Word/PDF/Pages (para importar esboço sem internet)
+    try{await Promise.all(['https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js','https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js','https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js','https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js'].map(u=>fetch(u,{mode:'no-cors'}).catch(()=>0)))}catch(e){}
     try{await carregarMeus()}catch(e){}
     store.set('off_quando',agora);
   }catch(e){}
@@ -905,10 +916,11 @@ async function prepararOffline(forcar){
 }
 function pintarOffline(txt){const b=$('#off-box');if(!b)return;if(!email||DEMO){b.hidden=true;return}b.hidden=false;
   const q=store.get('off_qtd',0),bi=store.get('biblia_off',0),qd=store.get('off_quando',0);
-  b.innerHTML=`<h4>📶 Usar sem internet</h4><p>${txt?esc(txt):qd?`Pronto no aparelho: ${bi?'Bíblia completa':'Bíblia (parcial)'}${(sub||autor)&&q?`, ${q} esboços com mensagens`:''}, pregadores, estudos, agenda e seus esboços. Atualizado em ${new Date(qd).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}.`:'Ainda não baixado. Toque no botão com a internet ligada.'}</p>
+  b.innerHTML=`<h4>📶 Usar sem internet</h4><p>${txt?esc(txt):qd?`Pronto no aparelho: ${bi?'Bíblia completa':'Bíblia (parcial)'}${(sub||autor)&&q?`, ${q} esboços com mensagens`:''}, séries, favoritos, pregadores, artigos, estudos, livros bônus, agenda, flyers e seus esboços. Só os áudios precisam de internet. Atualizado em ${new Date(qd).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}.`:'Ainda não baixado. Toque no botão com a internet ligada.'}</p>
   <button class="ghost" id="off-baixar" ${offBaixando?'disabled':''}>${offBaixando?'Baixando…':'Baixar / atualizar agora'}</button>`;
   $('#off-baixar').onclick=()=>{if(!navigator.onLine){toast('Ligue a internet para baixar');return}prepararOffline(true)}}
 async function enviarPendentes(){if(DEMO||!sb||!navigator.onLine||!email)return;
+  try{await agEnviar()}catch(e){}
   const pn=store.get('pend_notas',{});for(const id of Object.keys(pn)){try{const r=await sb.from('anotacoes').upsert({email:email.toLowerCase(),esboco_id:+id,texto:pn[id],atualizado:new Date().toISOString()},{onConflict:'email,esboco_id'});if(!r.error){const q=store.get('pend_notas',{});delete q[id];store.set('pend_notas',q)}}catch(e){}}
   const pm=store.get('pend_meus',[]);if(!pm.length)return;let rest=[];
   for(const m of pm){const {id,_pend,...row}=m;try{const r=id>0?await sb.from('meus_esbocos').update(row).eq('id',id).select().single():await sb.from('meus_esbocos').insert({...row,email:email.toLowerCase()}).select().single();
@@ -1249,7 +1261,7 @@ let voltarDe='pregadores';
 async function abrirArtigo(id){
   const a=R.find(x=>x.id===id);if(!a)return;const g=P.find(x=>x.id===a.pregador_id)||{nome:''};
   if(lkArt(a)){$('#sheet h2').textContent='Este artigo é para assinantes';$('#sheettxt').textContent=`"${a.titulo}" faz parte do conteúdo exclusivo para assinantes.${email?'':' Se já é assinante, entre com o e-mail da compra.'}`;$('#sheetgo').textContent=email?'Ver minha conta':'Entrar';$('#sheet').classList.add('on');return}
-  if(!RF[id]){const {data,error}=await sb.from('artigos').select('*').eq('id',id).maybeSingle();if(error||!data){toast('Não foi possível abrir o artigo.');return}RF[id]=data}
+  if(!RF[id]){let data=null;try{const r=await sb.from('artigos').select('*').eq('id',id).maybeSingle();data=r.error?null:r.data}catch(e){}if(!data){const o=await offLer('artigos');data=o&&o.find(x=>x.id===id)}if(!data){toast(navigator.onLine?'Não foi possível abrir o artigo.':'Sem internet: este artigo ainda não foi baixado.');return}RF[id]=data}
   const f=RF[id];voltarDe=g.id?'pregador:'+g.id:'pregadores';
   $('#adet').innerHTML=`${f.imagem?`<div class="ahero" style="background-image:url('${esc(imgUrl(f.imagem))}')"></div>`:''}
   <span class="sc" style="font:26px/1 'Great Vibes';color:var(--gold)">artigo</span><h2 class="ah gt">${esc(f.titulo)}</h2>
@@ -1653,7 +1665,10 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-livr
   if(!livreAssin()){pedeAssinatura('Bônus para assinantes',`"${L.titulo}"${L.autor?', de '+L.autor+',':''} é um presente para quem assina o app.`);return}
   if(!sb){toast('Disponível no app conectado');return}
   const w=window.open('','_blank');toast('Abrindo o livro…');
-  const {data,error}=await sb.storage.from('bonus').createSignedUrl(L.arquivo,6*3600);
+  if(!navigator.onLine){try{const c=await caches.open('cc-libs');const r=await c.match('/__off/livro/'+L.arquivo);
+      if(r){const u=URL.createObjectURL(new Blob([await r.blob()],{type:'application/pdf'}));if(w)w.location=u;else location.href=u;return}}catch(x){}
+    if(w)w.close();toast('Sem internet: este livro ainda não foi baixado. Use "Baixar / atualizar agora" na Conta.');return}
+  let data=null,error=null;try{({data,error}=await sb.storage.from('bonus').createSignedUrl(L.arquivo,6*3600))}catch(x){error=x}
   if(error||!data){if(w)w.close();toast('Não foi possível abrir agora. Tente de novo.');return}
   if(w)w.location=data.signedUrl;else location.href=data.signedUrl});
 renderBonus();
@@ -1957,7 +1972,7 @@ function renderEstudos(){
 async function abrirEstudo(id){
   const e=ES.find(x=>x.id===id);if(!e)return;
   if(lkEst(e)){$('#sheet h2').textContent='Este estudo é para assinantes';$('#sheettxt').textContent=`"${e.titulo}" faz parte dos estudos exclusivos para assinantes.${email?'':' Se já é assinante, entre com o e-mail da compra.'}`;$('#sheetgo').textContent=email?'Ver minha conta':'Entrar';$('#sheet').classList.add('on');return}
-  if(!EF[id]){const {data,error}=await sb.from('estudos').select('*').eq('id',id).maybeSingle();if(error||!data){toast('Não foi possível abrir o estudo.');return}EF[id]=data}
+  if(!EF[id]){let data=null;try{const r=await sb.from('estudos').select('*').eq('id',id).maybeSingle();data=r.error?null:r.data}catch(e){}if(!data){const o=await offLer('estudos');data=o&&o.find(x=>x.id===id)}if(!data){toast(navigator.onLine?'Não foi possível abrir o estudo.':'Sem internet: este estudo ainda não foi baixado.');return}EF[id]=data}
   const f=EF[id];
   $('#edet').innerHTML=`${f.imagem?`<div class="ahero" style="background-image:url('${esc(imgUrl(f.imagem))}')"></div>`:''}<span class="sc" style="font:26px/1 'Great Vibes';color:var(--gold)">estudo bíblico</span><h2 class="ah gt">${esc(f.titulo)}</h2>
   <p class="note" style="margin:0 0 14px">${esc(f.categoria||'')}${f.texto_base?' · '+esc(f.texto_base):''}</p><div class="prose" id="e-prose">${paras(f.conteudo)}</div>
@@ -2009,7 +2024,7 @@ async function salvarNota(id,texto){
 let AG=[],agEsboco=null,agEdit=null;
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 async function carregarAgenda(){if(DEMO||!sb||!email){AG=[];renderAgenda();return}
-  const {data,error}=await sb.from('agenda').select('*').order('data').order('hora');AG=error?[]:(data||[]);renderAgenda()}
+  let data=null,error=null;try{({data,error}=await sb.from('agenda').select('*').order('data').order('hora'))}catch(x){error=x}AG=error?[]:(data||[]);agAplicar();renderAgenda()}
 function renderAgenda(){
   const L=$('#ag-list');if(!L)return;
   if(!email){L.innerHTML='<p class="empty">Entre na sua conta para usar a agenda de pregações.</p>';$('#ag-novo').hidden=true;return}
@@ -2044,14 +2059,30 @@ $('#ag-pick').addEventListener('click',e=>{const b=e.target.closest('[data-agp]'
 $('#ag-esc').addEventListener('click',e=>{if(e.target.id==='ag-tirar'){agEsboco=null;$('#ag-esc').innerHTML=''}});
 $('#f-ag').onsubmit=async e=>{e.preventDefault();const m=t=>$('#ag-msg').textContent=t;
   const row={email:email.toLowerCase(),data:$('#ag-data').value,hora:$('#ag-hora').value||null,titulo:$('#ag-tit').value.trim(),igreja:$('#ag-igr').value.trim()||null,observacao:$('#ag-obs').value.trim()||null,esboco_id:agEsboco};
-  $('#ag-salvar').disabled=true;const r=agEdit?await sb.from('agenda').update(row).eq('id',agEdit):await sb.from('agenda').insert(row);$('#ag-salvar').disabled=false;
+  if(agEdit&&agEdit<0){agPend({t:'upd',id:agEdit,row});toast('Guardado no aparelho');fecharFormAg();renderAgenda();return}
+  $('#ag-salvar').disabled=true;let r;try{r=agEdit&&agEdit>0?await sb.from('agenda').update(row).eq('id',agEdit):await sb.from('agenda').insert(row)}catch(x){r={error:x}}$('#ag-salvar').disabled=false;
+  if(r.error&&erroRede(r.error)){agPend(agEdit?{t:'upd',id:agEdit,row}:{t:'ins',id:-Date.now(),row});toast('Sem internet: guardado no aparelho');fecharFormAg();renderAgenda();return}
   if(r.error){m('Erro: '+r.error.message);return}toast('Salvo na agenda');fecharFormAg();await carregarAgenda()};
 $('#ag-list').addEventListener('click',async e=>{
   const cl=e.target.closest('[data-agcal]');if(cl){agCalendario([AG.find(x=>x.id===+cl.dataset.agcal)]);return}
   if(e.target.closest('#ag-cal-todos')){agCalendario(AG.filter(a=>a.data>=hojeBR()&&!a.pregado));return}
-  const ok=e.target.closest('[data-agok]');if(ok){const a=AG.find(x=>x.id===+ok.dataset.agok);await sb.from('agenda').update({pregado:!a.pregado}).eq('id',a.id);await carregarAgenda();return}
+  const ok=e.target.closest('[data-agok]');if(ok){const a=AG.find(x=>x.id===+ok.dataset.agok);let r;try{r=a.id>0?await sb.from('agenda').update({pregado:!a.pregado}).eq('id',a.id):{error:{message:'offline'}}}catch(x){r={error:x}}
+    if(r.error&&(erroRede(r.error)||a.id<0)){agPend({t:'upd',id:a.id,row:{pregado:!a.pregado}});renderAgenda();return}await carregarAgenda();return}
   const ed=e.target.closest('[data-aged]');if(ed){abrirFormAg(AG.find(x=>x.id===+ed.dataset.aged));return}
-  const dl=e.target.closest('[data-agdel]');if(dl){const a=AG.find(x=>x.id===+dl.dataset.agdel);if(!confirm('Apagar "'+a.titulo+'" da agenda?'))return;await sb.from('agenda').delete().eq('id',a.id);await carregarAgenda()}});
+  const dl=e.target.closest('[data-agdel]');if(dl){const a=AG.find(x=>x.id===+dl.dataset.agdel);if(!confirm('Apagar "'+a.titulo+'" da agenda?'))return;let r;try{r=a.id>0?await sb.from('agenda').delete().eq('id',a.id):{error:{message:'offline'}}}catch(x){r={error:x}}
+    if(r.error&&(erroRede(r.error)||a.id<0)){agPend({t:'del',id:a.id});renderAgenda();return}await carregarAgenda()}});
+// agenda sem internet: guarda as mudanças e envia quando voltar
+function agAplicar(){for(const o of store.get('pend_ag',[])){const i=AG.findIndex(a=>a.id===o.id);
+  if(o.t==='ins'&&i<0)AG.push({...o.row,id:o.id,_pend:1});else if(o.t==='upd'&&i>=0)AG[i]={...AG[i],...o.row,_pend:1};else if(o.t==='del'&&i>=0)AG.splice(i,1)}
+  AG.sort((a,b)=>(a.data+(a.hora||'')).localeCompare(b.data+(b.hora||'')))}
+function agPend(o){let L=store.get('pend_ag',[]);
+  if(o.id<0&&o.t!=='ins'){const k=L.findIndex(x=>x.id===o.id&&x.t==='ins');if(k>=0){if(o.t==='del')L.splice(k,1);else L[k].row={...L[k].row,...o.row}}store.set('pend_ag',L);agAplicar2(o);return}
+  L.push(o);store.set('pend_ag',L);agAplicar2(o)}
+function agAplicar2(o){const i=AG.findIndex(a=>a.id===o.id);if(o.t==='ins')AG.push({...o.row,id:o.id,_pend:1});else if(o.t==='upd'&&i>=0)AG[i]={...AG[i],...o.row,_pend:1};else if(o.t==='del'&&i>=0)AG.splice(i,1);
+  AG.sort((a,b)=>(a.data+(a.hora||'')).localeCompare(b.data+(b.hora||'')))}
+async function agEnviar(){const L=store.get('pend_ag',[]);if(!L.length)return;const rest=[];
+  for(const o of L){try{const r=o.t==='ins'?await sb.from('agenda').insert(o.row):o.t==='upd'?await sb.from('agenda').update(o.row).eq('id',o.id):await sb.from('agenda').delete().eq('id',o.id);if(r.error)rest.push(o)}catch(x){rest.push(o)}}
+  store.set('pend_ag',rest);if(rest.length<L.length)await carregarAgenda()}
 // Calendário do celular: gera um arquivo .ics (iPhone, Android, Google, Outlook) com aviso 1 hora antes
 function agICS(lista){const f=t=>String(t||'').replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/([,;])/g,'\\$1');
   const st=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Construindo e Compartilhando//Agenda//PT','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
