@@ -471,6 +471,8 @@ body.offl{padding-top:30px}body.offl .reader{top:calc(env(safe-area-inset-top,0p
 .spam-aviso{margin:10px 0 12px;padding:11px 13px;border-radius:12px;border:1px solid rgba(212,176,98,.45);background:rgba(212,176,98,.08);font:13.5px/1.5 Inter;color:var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 13px;font:600 13px Inter}.chip.on{background:linear-gradient(90deg,#f3dc9a,#b88a3a);color:#0b0906;border-color:transparent}
 .ags{border:1px solid var(--gold2);border-radius:16px;padding:14px;margin:6px 0 14px;background:rgba(212,176,98,.06)}
+.pdf-menu{position:fixed;z-index:60;background:var(--card,#1a1815);border:1px solid var(--gold2,#8a6d1d);border-radius:12px;padding:6px;display:flex;flex-direction:column;min-width:190px;box-shadow:0 10px 30px rgba(0,0,0,.5)}.pdf-menu button{background:none;border:0;color:var(--ink,#f3ead8);text-align:left;padding:12px 14px;font:600 15px Inter,sans-serif;border-radius:8px}.pdf-menu button:active{background:rgba(212,175,55,.15)}
+.rbar{overflow-x:auto;scrollbar-width:none}.rbar::-webkit-scrollbar{display:none}
 </style>
 </head>
 <body>
@@ -932,7 +934,7 @@ body.offl{padding-top:30px}body.offl .reader{top:calc(env(safe-area-inset-top,0p
     <button id="pul" aria-label="Modo púlpito"><svg class="ico" viewBox="0 0 24 24" style="stroke:currentColor"><path d="M12 3v3M5.6 5.6l2.1 2.1M3 12h3M18.4 5.6l-2.1 2.1M21 12h-3"/><path d="M6 20h12M8 20v-4a4 4 0 0 1 8 0v4"/></svg></button>
     <button id="shr" aria-label="Compartilhar"><svg class="ico" viewBox="0 0 24 24" style="stroke:currentColor;fill:none"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.9 7.6-4.6M8.2 13.1l7.6 4.6"/></svg></button>
     <button id="sld" aria-label="Apresentar em slides"><svg class="ico" viewBox="0 0 24 24" style="stroke:currentColor;fill:none"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8M10 8l4 2-4 2z"/></svg></button>
-    <button id="prt" aria-label="Imprimir ou salvar em PDF"><svg class="ico" viewBox="0 0 24 24" style="stroke:currentColor;fill:none"><path d="M7 9V3h10v6"/><rect x="3.5" y="9" width="17" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg></button>
+    <button id="prt" aria-label="Baixar em PDF ou imprimir"><svg class="ico" viewBox="0 0 24 24" style="stroke:currentColor;fill:none"><path d="M7 9V3h10v6"/><rect x="3.5" y="9" width="17" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg></button>
     <button id="agd" aria-label="Agendar pregação"><svg class="ico" viewBox="0 0 24 24" style="stroke:currentColor;fill:none"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v4M10 15h4"/></svg></button>
     <button id="fav" aria-label="Favoritar"><svg class="ico" id="favico" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
   </div>
@@ -974,7 +976,7 @@ body.offl{padding-top:30px}body.offl .reader{top:calc(env(safe-area-inset-top,0p
 <script>
 {
 const C=window.APP_CONFIG||{};
-try{if(document.referrer.startsWith('android-app://'))sessionStorage.setItem('loja','1');if(sessionStorage.getItem('loja')==='1')C.MODO_LOJA=true}catch(e){}
+try{const q=new URLSearchParams(location.search);if(document.referrer.startsWith('android-app://')||q.get('origem')==='loja'){sessionStorage.setItem('loja','1');localStorage.setItem('cc_loja','1')}if(sessionStorage.getItem('loja')==='1'||localStorage.getItem('cc_loja')==='1')C.MODO_LOJA=true}catch(e){}
 const DEMO=!C.SUPABASE_URL;
 const sb=DEMO?null:window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
 const $=s=>document.querySelector(s);
@@ -1015,7 +1017,7 @@ async function prepararOffline(forcar){
     if(forcar&&livreAssin()){const c=await caches.open('cc-libs');for(const L of (C.BONUS||[])){try{if(await c.match('/__off/livro/'+L.arquivo)&&!forcar)continue;
       const {data}=await sb.storage.from('bonus').createSignedUrl(L.arquivo,600);if(!data)continue;const r=await fetch(data.signedUrl);if(r.ok)await c.put('/__off/livro/'+L.arquivo,r)}catch(e){}}}
     // leitores de Word/PDF/Pages (para importar esboço sem internet)
-    try{await Promise.all(['https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js','https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js','https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js','https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js'].map(u=>fetch(u,{mode:'no-cors'}).catch(()=>0)))}catch(e){}
+    try{await Promise.all(['https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js','https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js','https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js','https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js','https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js'].map(u=>fetch(u,{mode:'no-cors'}).catch(()=>0)))}catch(e){}
     try{await carregarMeus()}catch(e){}
     store.set('off_quando',agora);
   }catch(e){}
@@ -1612,7 +1614,101 @@ document.addEventListener('click',e=>{const a=e.target.closest('a.ref');if(a){e.
 
 
 // ===== imprimir / PDF =====
-$('#prt').onclick=()=>{if(!email||DEMO){toast('Entre na sua conta para imprimir');return}const t=document.title;if($('#reader').classList.contains('meu')&&MEU_ABERTO){document.title=(MEU_ABERTO.titulo||'Meu esboço')+' - Construindo & Compartilhando';toast('Escolha “Salvar em PDF” ou a impressora');setTimeout(()=>{window.print();document.title=t},350);return}const x=D.find(e=>e.id===cur);if(x)document.title=`${x.titulo} - Esboços com Mensagens - Pr. Max Douglas`;setTimeout(()=>{window.print();document.title=t},50)};
+$('#prt').onclick=menuPdf;
+const imprimirEsb=()=>{if(!email||DEMO){toast('Entre na sua conta para imprimir');return}const t=document.title;if($('#reader').classList.contains('meu')&&MEU_ABERTO){document.title=(MEU_ABERTO.titulo||'Meu esboço')+' - Construindo & Compartilhando';toast('Escolha “Salvar em PDF” ou a impressora');setTimeout(()=>{window.print();document.title=t},350);return}const x=D.find(e=>e.id===cur);if(x)document.title=`${x.titulo} - Esboços com Mensagens - Pr. Max Douglas`;setTimeout(()=>{window.print();document.title=t},50)};
+// ===== baixar o esboço em PDF (arquivo pronto, sem tela de impressão) =====
+// gera o PDF de um esboço (funciona no navegador e no node)
+function pdfEsboco(jsPDF,f,o){
+  o=o||{};
+  const doc=new jsPDF({unit:'mm',format:'a4'});
+  const W=210,H=297,ML=20,MR=20,MT=20,MB=22,CW=W-ML-MR;
+  const GOLD=[138,109,29],INK=[25,25,25],SOFT=[90,90,90];
+  let y=MT;
+  const dec=s=>String(s||'').replace(/&quot;/g,'"').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&nbsp;/g,' ').replace(/&#39;/g,"'").replace(/ /g,' ');
+  function segs(html,base){ // -> [{t,b,i}]
+    const out=[];let b=!!base.b,it=!!base.i;const re=/<(\/?)(b|strong|i|em)\b[^>]*>|<br\s*\/?>|<[^>]+>/gi;let last=0,m;
+    html=String(html||'');
+    while((m=re.exec(html))){if(m.index>last)out.push({t:dec(html.slice(last,m.index)),b,i:it});
+      if(m[2]){const on=!m[1];if(/b|strong/i.test(m[2]))b=on||!!base.b;else it=on||!!base.i}
+      else if(/^<br/i.test(m[0]))out.push({t:'\n',b,i:it});
+      last=re.lastIndex}
+    if(last<html.length)out.push({t:dec(html.slice(last)),b,i:it});
+    return out}
+  const st=(b,i)=>b&&i?'bolditalic':b?'bold':i?'italic':'normal';
+  function novaPag(){doc.addPage();y=MT}
+  function precisa(h){if(y+h>H-MB)novaPag()}
+  function para(html,opt){ // escreve parágrafo com estilos
+    const sz=opt.size||11.5,lh=sz*0.42,x0=ML+(opt.indent||0),mw=CW-(opt.indent||0);
+    doc.setFontSize(sz);doc.setTextColor(...(opt.color||INK));
+    // quebra em palavras mantendo estilo
+    const toks=[];for(const s of segs(html,opt)){const parts=s.t.split(/(\s+)/);for(const p of parts){if(p==='')continue;toks.push({t:p,b:s.b,i:s.i,nl:p.includes('\n')})}}
+    const lines=[];let line=[],w=0;
+    const meas=t=>{doc.setFont('times',st(t.b,t.i));return doc.getTextWidth(t.t)};
+    for(const t of toks){
+      if(t.nl){lines.push(line);line=[];w=0;continue}
+      const sp=/^\s+$/.test(t.t);if(sp&&!line.length)continue;
+      const tw=meas(sp?{...t,t:' '}:t);
+      if(!sp&&w+tw>mw&&line.length){while(line.length&&/^\s+$/.test(line[line.length-1].t))line.pop();lines.push(line);line=[];w=0}
+      line.push(sp?{...t,t:' '}:t);w+=tw}
+    if(line.length)lines.push(line);
+    if(opt.before)y+=opt.before;
+    const bar=opt.bar;const startY=y;
+    for(const ln of lines){precisa(lh+1);let x=x0;
+      for(const t of ln){doc.setFont('times',st(t.b,t.i));doc.text(t.t,x,y+lh*0.8);x+=doc.getTextWidth(t.t)}
+      if(bar){doc.setDrawColor(...GOLD);doc.setLineWidth(0.8);doc.line(ML+1,y-0.5,ML+1,y+lh+0.3)}
+      y+=lh+0.6}
+    y+=opt.after!=null?opt.after:2.2}
+  function centro(txt,sz,style,color,after){doc.setFont('times',style);doc.setFontSize(sz);doc.setTextColor(...color);
+    for(const l of doc.splitTextToSize(dec(txt),CW)){precisa(sz*0.45);doc.text(l,W/2,y+sz*0.36,{align:'center'});y+=sz*0.45}y+=after||0}
+  function secao(t){precisa(14);y+=4;doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.setTextColor(...GOLD);doc.text(t.toUpperCase(),ML,y+3.5,{charSpace:0.6});y+=7}
+  // cabeçalho
+  doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(...GOLD);
+  doc.text('CONSTRUINDO & COMPARTILHANDO · ESBOÇOS COM MENSAGENS',W/2,y,{align:'center',charSpace:0.4});y+=5;
+  if(f.vol||f.tema){doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(...SOFT);doc.text([f.vol?'Volume '+f.vol:'',f.tema||'',f.n?'esboço '+f.n:''].filter(Boolean).join(' · '),W/2,y,{align:'center'});y+=6}
+  else y+=2;
+  centro(f.titulo||'Esboço',18,'bold',INK,2);
+  centro('Texto: '+(f.texto||'a critério do pregador'),11.5,'bolditalic',GOLD,3);
+  doc.setDrawColor(...GOLD);doc.setLineWidth(0.3);doc.line(W/2-25,y,W/2+25,y);y+=5;
+  const blocoOpt={p:{},t:{b:true,before:3,indent:4,bar:true,after:2.5},s:{indent:6},i:{indent:12,after:1.4},q:{i:true,indent:8,color:SOFT},note:{i:true,indent:6,color:SOFT}};
+  const escreve=arr=>(arr||[]).forEach(([k,h])=>para(h,blocoOpt[k]||{}));
+  escreve(f.leitura);
+  if((f.intro||[]).length){secao('Introdução');escreve(f.intro)}
+  if((f.corpo||[]).length){y+=2;escreve(f.corpo)}
+  if((f.conclusao||[]).length){secao('Conclusão');escreve(f.conclusao)}
+  // rodapé
+  const n=doc.getNumberOfPages();
+  for(let p=1;p<=n;p++){doc.setPage(p);doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(130,130,130);
+    const rod='© Max Douglas · Construindo & Compartilhando – Esboços com Mensagens. Cópia para uso pessoal'+(o.email?' de '+o.email:'')+'; é proibida a reprodução ou distribuição. Citações bíblicas: ACF.';
+    const ls=doc.splitTextToSize(rod,CW-18);doc.text(ls,ML,H-13);doc.text(p+'/'+n,W-MR,H-13,{align:'right'})}
+  return doc}
+
+const JSPDF_URL='https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js';
+function meuParaPdf(m){const L=t=>String(t||'').split(/\n+/).map(x=>x.trim()).filter(Boolean).map(x=>[/^(\d{1,2}[\)\.]|[IVX]{1,4}\s*[\-–\.\)])\s*\S/.test(x)&&x.length<200?'t':'p',esc(x)]);
+  return {titulo:m.titulo||'Meu esboço',texto:m.texto,tema:m.tema,intro:L(m.introducao),corpo:L(m.corpo),conclusao:L(m.conclusao)}}
+async function baixarPdf(){
+  if(!email||DEMO){toast('Entre na sua conta para baixar em PDF');return}
+  let f=null,nome='';
+  if($('#reader').classList.contains('meu')&&MEU_ABERTO){f=meuParaPdf(MEU_ABERTO);nome=f.titulo}
+  else{const x=D.find(e=>e.id===cur);if(!x)return;f=await conteudo(cur);if(!f){toast('Não foi possível abrir o esboço');return}nome=f.titulo+' - Pr. Max Douglas'}
+  toast('Preparando o PDF…');
+  let lib;try{lib=await carregaJS(JSPDF_URL,'jspdf')}catch(e){toast('Ligue a internet uma vez para preparar o PDF');return}
+  try{
+    const doc=pdfEsboco(lib.jsPDF,f,{email});
+    const arq=(nome||'Esboço').replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,' ').trim().slice(0,90)+'.pdf';
+    const blob=doc.output('blob');const file=new File([blob],arq,{type:'application/pdf'});
+    const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
+    if(ios&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]}).catch(()=>{});return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=arq;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
+    toast('PDF baixado: '+arq);
+  }catch(e){toast('Não foi possível gerar o PDF')}
+}
+function menuPdf(){let m=$('#pdf-menu');if(m){m.remove();return}
+  m=document.createElement('div');m.id='pdf-menu';m.className='pdf-menu';
+  m.innerHTML='<button data-pm="pdf">⤓ Baixar em PDF</button><button data-pm="prt">Imprimir</button>';
+  const r=$('#prt').getBoundingClientRect();m.style.top=(r.bottom+6)+'px';m.style.right=Math.max(8,innerWidth-r.right)+'px';
+  document.body.appendChild(m);
+  m.onclick=e=>{const b=e.target.closest('[data-pm]');if(!b)return;m.remove();if(b.dataset.pm==='pdf')baixarPdf();else imprimirEsb()};
+  setTimeout(()=>document.addEventListener('click',function f(e){if(!e.target.closest('#pdf-menu')){const x=$('#pdf-menu');if(x)x.remove();document.removeEventListener('click',f)}}),0)}
 // ===== busca única =====
 async function buscaGeral(q){
   q=q.trim();$('#g-q2').value=q;show('busca');const R=$('#g-res');if(!q){R.innerHTML='';return}
@@ -2258,7 +2354,7 @@ async function marcarGlossario(raiz){if(!raiz||!livreAssin())return;const G=awai
       const b=document.createElement('button');b.className='gl';b.dataset.gl=gi;b.textContent=meio.nodeValue;meio.replaceWith(b);N.push(resto);usados++;break}}}
 document.addEventListener('click',async e=>{const b=e.target.closest('.gl');if(!b)return;const G=await glossario();const g=G[+b.dataset.gl];if(!g)return;
   const bloco=(x,l,rtl)=>x?`<div><span class="w"${rtl?' dir="rtl" lang="he"':' lang="grc"'}>${esc(x[0])}</span><small>${l} · <i>${esc(x[1])}</i> · Strong ${esc(x[2])}</small></div>`:'';
-  $('#gl-in').innerHTML=`<span class="k">Palavra no original</span><h4>${esc(g.t)}</h4><div class="gl-or">${bloco(g.he,'Hebraico',1)}${bloco(g.gr,'Grego',0)}</div><p>${esc(g.s)}</p><p class="fx">Base: Concordância de Strong (domínio público). Toque fora para fechar.</p>`;
+  $('#gl-in').innerHTML=`<span class="k">Palavra no original</span><h4>${esc(g.t)}</h4><div class="gl-or">${bloco(g.he,'Hebraico',1)}${bloco(g.gr,'Grego',0)}</div><p>${esc(g.s)}</p><p class="fx">Base: Concordância de Strong (domínio público) e léxicos do STEPBible.org, Tyndale House (CC BY 4.0). Toque fora para fechar.</p>`;
   $('#gl-pop').hidden=false});
 $('#gl-pop').onclick=e=>{if(e.target.id==='gl-pop')$('#gl-pop').hidden=true};
 
