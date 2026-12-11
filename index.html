@@ -473,6 +473,7 @@ body.offl{padding-top:30px}body.offl .reader{top:calc(env(safe-area-inset-top,0p
 .ags{border:1px solid var(--gold2);border-radius:16px;padding:14px;margin:6px 0 14px;background:rgba(212,176,98,.06)}
 .pdf-menu{position:fixed;z-index:60;background:var(--card,#1a1815);border:1px solid var(--gold2,#8a6d1d);border-radius:12px;padding:6px;display:flex;flex-direction:column;min-width:190px;box-shadow:0 10px 30px rgba(0,0,0,.5)}.pdf-menu button{background:none;border:0;color:var(--ink,#f3ead8);text-align:left;padding:12px 14px;font:600 15px Inter,sans-serif;border-radius:8px}.pdf-menu button:active{background:rgba(212,175,55,.15)}
 .rbar{overflow-x:auto;scrollbar-width:none}.rbar::-webkit-scrollbar{display:none}
+.vers{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}.vers button{flex:1;min-height:40px;border-radius:999px;border:1px solid var(--line,#3a342a);background:none;color:var(--soft,#bcb3a2);font:600 13px Inter,sans-serif}.vers button[aria-pressed=true]{border-color:var(--gold,#d4b062);color:var(--gold,#d4b062);background:rgba(212,176,98,.08)}.xref{cursor:pointer;padding:8px 0;border-bottom:1px solid var(--line,#3a342a)}.xref b{color:var(--gold,#d4b062)}
 </style>
 </head>
 <body>
@@ -1001,7 +1002,7 @@ async function prepararOffline(forcar){
     try{await Promise.all(["700 60px Cinzel","500 40px Cinzel","60px 'Great Vibes'","italic 400 36px Literata","500 28px Inter","600 28px Inter","700 28px Inter","800 28px Inter","400 60px Anton","700 40px Literata","italic 700 28px Inter"].map(x=>document.fonts.load(x).catch(()=>0)))}catch(e){}
     // Bíblia completa
     const dadosCaros=navigator.connection&&(navigator.connection.saveData||/2g/.test(navigator.connection.effectiveType||''));
-    if((!store.get('biblia_off',0)&&!dadosCaros)||forcar){const c=await caches.open('cc-libs');const L=['biblia/livros.json','biblia/glossario.json',...Array.from({length:66},(_,i)=>`biblia/${String(i+1).padStart(2,'0')}.json`)];
+    if((!store.get('biblia_off',0)&&!dadosCaros)||forcar){const c=await caches.open('cc-libs');const L=['biblia/livros.json','biblia/glossario.json',...Array.from({length:66},(_,i)=>`biblia/${String(i+1).padStart(2,'0')}.json`),...(VER==='arc'?Array.from({length:66},(_,i)=>`biblia/arc/${String(i+1).padStart(2,'0')}.json`):[])];
       let ok=0;for(const u of L){try{const r=await fetch(u);if(r.ok){await c.put(u,r);ok++}}catch(e){}}if(ok===L.length)store.set('biblia_off',1)}
     // esboços completos (só quem tem acesso)
     if(sub||autor){const h=hojeBR();let todos=[],de=0;
@@ -1576,7 +1577,23 @@ $('#v-painel').addEventListener('click',async e=>{
 // ================= BÍBLIA (Bíblia Livre) =================
 let LIV=null;const BK={};let bEstado={m:'livros'};
 async function livros(){if(!LIV)LIV=await (await fetch('biblia/livros.json')).json();return LIV}
-async function livro(i){if(!BK[i])BK[i]=await (await fetch(`biblia/${String(i).padStart(2,'0')}.json`)).json();return BK[i]}
+const VERS={blivre:{n:'Bíblia Livre',s:'BLIVRE',cred:'Texto bíblico: Bíblia Livre (BLIVRE), Copyright © 2018 Diego Santos, Mario Sérgio e Marco Teles. Licença Creative Commons Atribuição 4.0 Brasil.',dir:'biblia/'},
+  arc:{n:'Almeida 1911',s:'ARC 1911',cred:'Texto bíblico: Almeida, Edição Revista e Corrigida (Lisboa, 1911), em domínio público, com a grafia original da época. Texto digitalizado pelo Projeto Gutenberg.',dir:'biblia/arc/'}};
+let VER=store.get('bver','blivre');if(!VERS[VER])VER='blivre';
+function trocarVersao(v){if(!VERS[v]||v===VER)return;VER=v;store.set('bver',v);for(const k in BK)delete BK[k];atualizarCredBiblia()}
+function atualizarCredBiblia(){const c=document.querySelector('#b-ler .cred');if(c)c.textContent=VERS[VER].cred+' Os esboços com mensagens citam a ACF. Referências cruzadas: OpenBible.info (CC BY), com base no Treasury of Scripture Knowledge.';const v=document.querySelector('#vsheet .cred');if(v)v.textContent=VERS[VER].n+' ('+VERS[VER].s+')'}
+const versChips=()=>`<div class="vers" role="group" aria-label="Versão da Bíblia">${Object.entries(VERS).map(([k,x])=>`<button data-bv="${k}" aria-pressed="${k===VER}">${x.n}</button>`).join('')}</div>`;
+async function livro(i){if(!BK[i])BK[i]=await (await fetch(`${VERS[VER].dir}${String(i).padStart(2,'0')}.json`)).json();return BK[i]}
+const REFX={};async function refsCruzDe(i){if(!REFX[i]){try{REFX[i]=await (await fetch(`biblia/ref/${String(i).padStart(2,'0')}.json`)).json()}catch(e){REFX[i]={}}}return REFX[i]}
+async function mostrarRefsCruzadas(i,c,vs){const L=await livros();const b=L.find(x=>x.i===i);const R_=await refsCruzDe(i);
+  const lista=[];for(const v of vs)for(const r of (R_[c+'.'+v]||[]))if(!lista.includes(r))lista.push(r);
+  $('#vs-t').textContent=`Referências de ${b.n} ${c}.${vs.join(',')}`;
+  if(!lista.length){$('#vs-b').innerHTML='<p>Nenhuma referência cruzada para este versículo.</p>'}
+  else{const out=[];for(const r of lista.slice(0,12)){const m=r.match(/^(\d+)\.(\d+)\.(\d+)(?:-(?:(\d+)\.)?(\d+))?$/);if(!m)continue;const bi=+m[1],ci=+m[2],vi=+m[3];const bb=L.find(x=>x.i===bi);let t='';try{t=((await livro(bi))[ci-1]||[])[vi-1]||''}catch(e){}
+      const ate=m[5]?(m[4]?`-${m[4]}.${m[5]}`:`-${m[5]}`):'';out.push(`<p class="xref" data-br="${bi}|${ci}|${vi}"><b>${esc(bb?bb.n:'')} ${ci}.${vi}${ate}</b> ${esc(t)}</p>`)}
+    $('#vs-b').innerHTML=out.join('')+'<p class="cred">Toque numa referência para abrir o capítulo.</p>'}
+  vsAlvo={i,c,v:vs[0]};$('#vsheet').classList.add('on')}
+setTimeout(atualizarCredBiblia,0);
 // apelidos: abreviações e nomes por extenso
 const semAc=t=>String(t).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,'');
 let ALIAS=null;
@@ -1608,7 +1625,7 @@ async function mostrarRef(ref){
   vsAlvo={i:+id,c:+cap,v:vv[0]};$('#vsheet').classList.add('on');
 }
 $('#vs-x').onclick=()=>$('#vsheet').classList.remove('on');
-$('#vsheet').onclick=e=>{if(e.target.id==='vsheet')$('#vsheet').classList.remove('on')};
+$('#vsheet').onclick=e=>{if(e.target.id==='vsheet'){$('#vsheet').classList.remove('on');return}const x=e.target.closest('.xref');if(x){const [i,c,v]=x.dataset.br.split('|').map(Number);$('#vsheet').classList.remove('on');if(cur!==null)closeReader();abrirCap(i,c,v)}};
 $('#vs-ab').onclick=()=>{$('#vsheet').classList.remove('on');if(cur!==null)closeReader();abrirCap(vsAlvo.i,vsAlvo.c,vsAlvo.v)};
 document.addEventListener('click',e=>{const a=e.target.closest('a.ref');if(a){e.preventDefault();e.stopPropagation();apelidos().then(()=>mostrarRef(a.dataset.ref))}},true);
 
@@ -1801,11 +1818,12 @@ function abrirMbar(){let m=$('#mbar');if(!bSel.length){fecharMbar();return}
   const L=LIV.find(x=>x.i===bEstado.i);const vs=[...bSel].sort((a,b)=>a-b);const ref=`${L.n} ${bEstado.c}.${vs.join(',')}`;
   m.innerHTML=`<div class="r"><b>${esc(ref)}</b><button class="ac" style="flex:0 0 auto;padding:0 12px" data-mx>Fechar</button></div>
   <div class="r">${Object.entries(CORES).map(([k,c])=>`<button class="cor" data-mc="${k}" style="background:${c}" aria-label="Destacar em ${k}"></button>`).join('')}<button class="ac" style="flex:0 0 auto;padding:0 12px" data-mc="">Tirar</button></div>
-  <div class="r"><button class="ac" data-mcp>Copiar</button><button class="ac" data-msh>Compartilhar</button></div>`;
-  const txt=()=>vs.map(v=>`${v} ${(BK[bEstado.i][bEstado.c-1]||[])[v-1]||''}`).join(' ')+`\n— ${ref} (Bíblia Livre)`;
+  <div class="r"><button class="ac" data-mrf>Referências</button><button class="ac" data-mcp>Copiar</button><button class="ac" data-msh>Compartilhar</button></div>`;
+  const txt=()=>vs.map(v=>`${v} ${(BK[bEstado.i][bEstado.c-1]||[])[v-1]||''}`).join(' ')+`\n— ${ref} (${VERS[VER].s})`;
   m.onclick=async e=>{
     if(e.target.closest('[data-mx]')){fecharMbar();return}
     const c=e.target.closest('[data-mc]');if(c){for(const v of vs){const k=`${bEstado.i}|${bEstado.c}|${v}`;if(c.dataset.mc)MARCAS[k]=c.dataset.mc;else delete MARCAS[k];const p=$('#bv'+v);if(p){if(c.dataset.mc)p.dataset.m=c.dataset.mc;else delete p.dataset.m}}store.set('marcas',MARCAS);fecharMbar();toast(c.dataset.mc?'Versículo destacado':'Destaque removido');return}
+    if(e.target.closest('[data-mrf]')){const i_=bEstado.i,c_=bEstado.c;fecharMbar();mostrarRefsCruzadas(i_,c_,vs);return}
     if(e.target.closest('[data-mcp]')){try{await navigator.clipboard.writeText(txt());toast('Copiado')}catch(x){toast('Não foi possível copiar')}fecharMbar();return}
     if(e.target.closest('[data-msh]')){try{if(navigator.share)await navigator.share({text:txt()+'\n'+location.origin});else{await navigator.clipboard.writeText(txt());toast('Copiado')}}catch(x){}fecharMbar()}}}
 function letraB(d){let z=store.get('bz',1);z=Math.min(1.8,Math.max(.8,+(z+d).toFixed(2)));store.set('bz',z);const t=$('.btxt');if(t)t.style.setProperty('--bz',z)}
@@ -1818,14 +1836,14 @@ async function renderBiblia(){fecharMbar();
   if(bEstado.m==='livros'){
     const g=t=>L.filter(b=>b.t===t).map(b=>`<button data-bl="${b.i}">${esc(b.n)}<small>${b.c} cap.</small></button>`).join('');
     const ul=store.get('ultimo_cap',null),ub=ul&&L.find(x=>x.i===ul.i);const nM=Object.keys(MARCAS).length;
-    M.innerHTML=planoHTML(L)+(ub?`<button class="cont2" data-br="${ul.i}|${ul.c}|0"><small>Continuar a leitura</small>${esc(ub.n)} ${ul.c}</button>`:'')+(nM?`<button class="cont2" data-bm="marcas"><small>Meus destaques</small>${nM} versículo(s) destacado(s)</button>`:'')+`<div class="btest">Antigo Testamento</div><div class="bgrid">${g('AT')}</div><div class="btest">Novo Testamento</div><div class="bgrid">${g('NT')}</div>`;
+    M.innerHTML=versChips()+planoHTML(L)+(ub?`<button class="cont2" data-br="${ul.i}|${ul.c}|0"><small>Continuar a leitura</small>${esc(ub.n)} ${ul.c}</button>`:'')+(nM?`<button class="cont2" data-bm="marcas"><small>Meus destaques</small>${nM} versículo(s) destacado(s)</button>`:'')+`<div class="btest">Antigo Testamento</div><div class="bgrid">${g('AT')}</div><div class="btest">Novo Testamento</div><div class="bgrid">${g('NT')}</div>`;
   }else if(bEstado.m==='caps'){
     const b=L.find(x=>x.i===bEstado.i);
     M.innerHTML=`<button class="vback" data-bm="livros">← Livros</button><h3 class="gt" style="font:700 22px Cinzel,serif;margin:4px 0 12px">${esc(b.n)}</h3><div class="cgrid">${Array.from({length:b.c},(_,k)=>`<button data-bc="${k+1}">${k+1}</button>`).join('')}</div>`;
   }else if(bEstado.m==='cap'){
     const b=L.find(x=>x.i===bEstado.i);const ch=(await livro(b.i))[bEstado.c-1]||[];
     M.innerHTML=`<button class="vback" data-bm="caps">← ${esc(b.n)}</button><h3 class="gt" style="font:700 22px Cinzel,serif;margin:4px 0 8px">${esc(b.n)} ${bEstado.c}</h3>
-    <div class="btools"><button data-bz="-0.1" aria-label="Diminuir letra">A−</button><button data-bz="0.1" aria-label="Aumentar letra">A+</button><span class="sp"></span><small style="color:var(--soft);font-size:12px">Toque no versículo para destacar</small></div>
+    ${versChips()}<div class="btools"><button data-bz="-0.1" aria-label="Diminuir letra">A−</button><button data-bz="0.1" aria-label="Aumentar letra">A+</button><span class="sp"></span><small style="color:var(--soft);font-size:12px">Toque no versículo para destacar</small></div>
     <div class="btxt" style="--bz:${store.get('bz',1)};font-size:calc(17px*var(--bz,1))">${ch.map((t,k)=>{const mk=MARCAS[`${b.i}|${bEstado.c}|${k+1}`];return `<p id="bv${k+1}"${bEstado.v===k+1?' class="hl"':''}${mk?` data-m="${mk}"`:''}><sup>${k+1}</sup>${esc(t)}</p>`}).join('')}</div>
     <div class="bnav"><button data-bp="-1"${bEstado.i===1&&bEstado.c===1?' disabled':''}>← Anterior</button><button data-bp="1"${bEstado.i===66&&bEstado.c===b.c?' disabled':''}>Próximo →</button></div>`;
     store.set('ultimo_cap',{i:b.i,c:bEstado.c});
@@ -1851,6 +1869,7 @@ $('#v-biblia').addEventListener('click',async e=>{
     const d=+pl.dataset.d;if(a==='ler'){const x=planoDias(L,P_.id)[d-1].ini;abrirCap(x[0].i,x[1],null);return}
     if(a==='ok'){P_=planoAtual();P_.feitos=[...new Set([...(P_.feitos||[]),d])];store.set('plano',P_);toast('Dia '+d+' lido. Glória a Deus!');renderBiblia();return}}
   const pt=e.target.closest('[data-pt]');if(pt){const P_=store.get('plano',{feitos:[]});const d=+pt.dataset.pt;P_.feitos=(P_.feitos||[]).includes(d)?P_.feitos.filter(x=>x!==d):[...(P_.feitos||[]),d];store.set('plano',P_);pt.classList.toggle('ok');pt.lastElementChild.textContent=P_.feitos.includes(d)?'✓':'';return}
+  const bvc=e.target.closest('[data-bv]');if(bvc){trocarVersao(bvc.dataset.bv);renderBiblia();toast('Versão: '+VERS[VER].n);return}
   const z=e.target.closest('[data-bz]');if(z){letraB(+z.dataset.bz);return}
   const vp=e.target.closest('.btxt p');if(vp&&bEstado.m==='cap'){const v=+vp.id.slice(2);const k=bSel.indexOf(v);if(k<0){bSel.push(v);vp.classList.add('sel')}else{bSel.splice(k,1);vp.classList.remove('sel')}abrirMbar();return}
   const t=e.target.closest('[data-bs]');if(t){bEstado.aba=t.dataset.bs;renderBiblia();return}
