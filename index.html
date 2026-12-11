@@ -1054,10 +1054,12 @@ function renderList(){
   else if(o==='az')L.sort((a,b)=>a.titulo.localeCompare(b.titulo,'pt'));
   else L.sort((a,b)=>(BOOKS.indexOf(a.livro)+1||99)-(BOOKS.indexOf(b.livro)+1||99));
   if(q){const sc=x=>norm(x.titulo).includes(q)?0:1;L.sort((a,b)=>sc(a)-sc(b))}
-  let nd=0;if(off){const a=L.filter(disp),b=L.filter(x=>!disp(x));nd=a.length;L=a.concat(b)}
+  // os que já podem ser abertos vêm sempre primeiro; as prévias (ainda não liberadas) depois, da mais próxima para a mais distante
+  const prev=x=>x.lib&&x.lib>hj;
+  let nd=0;{const a=L.filter(x=>off?disp(x):!prev(x)),b=L.filter(x=>off?!disp(x):prev(x));if(!off)b.sort((x,y)=>(x.lib||'').localeCompare(y.lib||''));nd=a.length;L=a.concat(b)}
   $('#count').textContent=L.length+(L.length===1?' esboço com mensagem':' esboços com mensagens')+(off?' · sem internet: os disponíveis aparecem primeiro':'');
   $('#fbadge').classList.toggle('on',!!tema);$('#ftxt').textContent=tema;
-  $('#list').innerHTML=L.length?L.map((x,i)=>(off&&nd&&i===nd?'<li class="empty" style="padding:14px 4px 6px;text-align:left;font-size:13px">📶 Os esboços abaixo precisam de internet</li>':'')+row(x)).join(''):'<li class="empty">Nenhum esboço com mensagem encontrado.</li>';
+  $('#list').innerHTML=L.length?L.map((x,i)=>(nd&&i===nd&&nd<L.length?`<li class="empty" style="padding:14px 4px 6px;text-align:left;font-size:13px">${off?'📶 Os esboços abaixo precisam de internet':'⏳ Prévias: estes ainda vão ser liberados'}</li>`:'')+row(x)).join(''):'<li class="empty">Nenhum esboço com mensagem encontrado.</li>';
 }
 function renderThemes(){
   const c={};D.forEach(x=>c[x.tema]=(c[x.tema]||0)+1);
@@ -1731,8 +1733,8 @@ async function buscaGeral(q){
   q=q.trim();$('#g-q2').value=q;show('busca');const R=$('#g-res');if(!q){R.innerHTML='';return}
   const n=norm(q);let h='';
   const A_=await apelidos().catch(()=>null);const m=A_&&new RegExp(`^(${LIVRO_RE})\\.?\\s?(\\d{1,3})(?:\\s?[.:]\\s?(\\d{1,3}))?`).exec(q);
-  if(m&&A_[semAc(m[1])]){const L=await livros();const b=L.find(x=>x.i===A_[semAc(m[1])]);h+=`<div class="gsec">Bíblia</div><button class="gbtn" data-gb="${b.i}|${m[2]}|${m[3]||0}">Abrir ${esc(b.n)} ${m[2]}${m[3]?'.'+m[3]:''}<small>Ler na Bíblia Livre</small></button>`}
-  const es=D.filter(x=>x._s.includes(n)).sort((a,b)=>(norm(a.titulo).includes(n)?0:1)-(norm(b.titulo).includes(n)?0:1));
+  if(m&&A_[semAc(m[1])]){const L=await livros();const b=L.find(x=>x.i===A_[semAc(m[1])]);h+=`<div class="gsec">Bíblia</div><button class="gbtn" data-gb="${b.i}|${m[2]}|${m[3]||0}">Abrir ${esc(b.n)} ${m[2]}${m[3]?'.'+m[3]:''}<small>Ler na ${VERS[VER].n}</small></button>`}
+  const hj_=new Date(Date.now()-3*3600e3).toISOString().slice(0,10),pv=x=>x.lib&&x.lib>hj_?1:0;const es=D.filter(x=>x._s.includes(n)).sort((a,b)=>pv(a)-pv(b)||(norm(a.titulo).includes(n)?0:1)-(norm(b.titulo).includes(n)?0:1));
   if(es.length)h+=`<div class="gsec">Esboços com Mensagens (${es.length})</div><ul class="list">${es.slice(0,30).map(row).join('')}</ul>${es.length>30?`<button class="gbtn" data-gacv>Ver todos os ${es.length} no Acervo</button>`:''}`;
   const sr=SR.filter(x=>norm(x.titulo).includes(n)||norm(x.descricao).includes(n));
   if(sr.length)h+=`<div class="gsec">Séries</div>`+sr.map(x=>`<button class="gbtn" data-s="${x.id}">${esc(x.titulo)}</button>`).join('');
