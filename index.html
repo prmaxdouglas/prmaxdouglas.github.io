@@ -1516,8 +1516,9 @@ $('#shr').onclick=()=>{if($('#reader').classList.contains('meu')&&MEU_ABERTO){co
 // ----- Avisos (notificações) -----
 const b64u=s=>{const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...b].map(c=>c.charCodeAt(0)))};
 const pushOK=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&!!C.VAPID_PUBLIC&&!DEMO;
+const APP_IOS=/ConstruindoApp-iOS/.test(navigator.userAgent);
 async function estadoNotif(){
-  const box=$('#notif');const ios=/iPhone|iPad|iPod/.test(navigator.userAgent),inst=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+  const box=$('#notif');if(APP_IOS){box.hidden=true;return}const ios=/iPhone|iPad|iPod/.test(navigator.userAgent),inst=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
   if(ios&&!inst){box.hidden=!email;$('#notif-txt').innerHTML='No iPhone, os avisos só funcionam com o app instalado: toque em <b>Compartilhar</b> (o quadrado com a seta, embaixo) › <b>Adicionar à Tela de Início</b>. Depois abra o app pelo ícone C&amp;C e ative aqui.';$('#b-notif').hidden=true;return}
   if(!pushOK()){box.hidden=!email?true:false;if(!box.hidden){$('#notif-txt').textContent=/iPhone|iPad/.test(navigator.userAgent)?'No iPhone, os avisos funcionam com o app instalado: toque em Compartilhar › “Adicionar à Tela de Início” e abra o app pelo ícone.':'Este navegador não permite avisos.';$('#b-notif').hidden=true}return}
   box.hidden=false;$('#b-notif').hidden=false;
@@ -1764,7 +1765,7 @@ async function salvarLembrete(hora){const P_=planoAtual();if(!P_)return;
   const rpc=async()=>{let r=await sb.rpc('plano_lembrete',arg);if(r.error&&P_.id==='ano'){const {p_plano,...a3}=arg;r=await sb.rpc('plano_lembrete',a3)}return r};
   let r=await rpc();if(r.error)throw r.error;if(r.data===false){const j=s.toJSON();await sb.rpc('inscrever_push',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth});await rpc()}
   store.set('plano_hora',hora)}
-function abrirLembrete(){
+function abrirLembrete(){if(APP_IOS){alert('Os lembretes do plano de leitura ainda não estão disponíveis no app do iPhone. Em breve!');return}
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent),inst=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
   if(ios&&!inst){alert('No iPhone, o lembrete só funciona com o app instalado: toque em Compartilhar › "Adicionar à Tela de Início" e abra o app pelo ícone.');return}
   if(!pushOK()){toast('Este navegador não permite lembretes');return}
