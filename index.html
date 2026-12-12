@@ -88,7 +88,7 @@ nav.tabs svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1
 .perks li{padding-left:28px;position:relative}
 .perks li::before{content:"";position:absolute;left:4px;top:6px;width:12px;height:7px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
 .note{font-size:13px;color:var(--soft);margin-top:14px}
-.reader{position:fixed;inset:0;background:var(--bg);z-index:10;overflow-y:auto;display:none}
+.reader{position:fixed;inset:0;background:var(--bg);z-index:10;overflow-y:auto;display:none;overscroll-behavior:contain}
 .reader.on{display:block}
 .rbar{position:sticky;top:0;background:rgba(11,10,9,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:2px;padding:6px 8px;z-index:2;color:var(--ink)}
 .rbar button{background:none;border:0;min-width:44px;min-height:44px;border-radius:10px;display:grid;place-items:center;font-weight:600;color:var(--ink)}
@@ -1162,10 +1162,12 @@ async function openReader(id){
   apelidos().then(()=>linkarRefs($('#rbody'))).catch(()=>{}).then(()=>marcarGlossario($('#rbody')));
   $('#reader').style.setProperty('--z',z);
   $('#favico').classList.toggle('fav',favs.includes(id));
-  $('#reader').classList.add('on');$('#reader').scrollTop=0;document.body.style.overflow='hidden';
+  $('#reader').classList.add('on');$('#reader').scrollTop=0;travarFundo();
   if(location.hash!=='#esboco-'+id)history.replaceState(null,'','#esboco-'+id);
 }
-function closeReader(){if(notaTimer&&$('#nota-txt')){clearTimeout(notaTimer);salvarNota(notaId,$('#nota-txt').value)}$('#reader').classList.remove('on','meu');$('#cr-pan').hidden=true;document.body.style.overflow='';cur=null;history.replaceState(null,'',location.pathname+location.search);renderList();renderFavs()}
+let RSY=0;function travarFundo(){RSY=window.scrollY||0;if(APP_IOS)window.scrollTo(0,0);document.body.style.overflow='hidden';document.documentElement.style.overflow='hidden'}
+function soltarFundo(){document.body.style.overflow='';document.documentElement.style.overflow='';if(APP_IOS)window.scrollTo(0,RSY)}
+function closeReader(){if(notaTimer&&$('#nota-txt')){clearTimeout(notaTimer);salvarNota(notaId,$('#nota-txt').value)}$('#reader').classList.remove('on','meu');$('#cr-pan').hidden=true;soltarFundo();cur=null;history.replaceState(null,'',location.pathname+location.search);renderList();renderFavs()}
 document.addEventListener('click',e=>{
   const ai=e.target.closest('[data-a]');if(ai){tocar(+ai.dataset.a);return}
   const se=e.target.closest('[data-s]');if(se){abrirSerie(+se.dataset.s);return}
@@ -2706,7 +2708,7 @@ function abrirMeu(m){
   $('#rhead').innerHTML=`<div class="n">Meu esboço${m.tema?' · '+esc(m.tema):''}</div><span class="sc">escrito por você</span><h2 class="gt">${esc(m.titulo||'Sem título')}</h2>${m.texto?`<span class="base">Texto: ${esc(m.texto)}</span>`:''}`;
   $('#rbody').innerHTML=`${m.introducao?'<h3>Introdução</h3>'+blocosMe(m.introducao):''}${m.corpo?'<h3>Desenvolvimento</h3>'+blocosMe(m.corpo):''}${m.conclusao?'<h3>Conclusão</h3>'+blocosMe(m.conclusao):''}<div class="printonly">Esboço preparado${email?' por '+esc(email):''} no app Construindo &amp; Compartilhando – Esboços com Mensagens · app.construindoecompartilhando.com.br</div>`;
   apelidos().then(()=>linkarRefs($('#rbody'))).catch(()=>{}).then(()=>marcarGlossario($('#rbody')));
-  $('#reader').style.setProperty('--z',z);$('#reader').classList.add('on');$('#reader').scrollTop=0;document.body.style.overflow='hidden'}
+  $('#reader').style.setProperty('--z',z);$('#reader').classList.add('on');$('#reader').scrollTop=0;travarFundo()}
 function mostrarMeus(){show('meus');$('#f-me').hidden=true;$('#me-list').hidden=false;carregarMeus()}
 $('#me-novo').onclick=()=>abrirFormMe(null);
 // ---- Importar esboço de Word (.docx), PDF, Pages ou texto ----
