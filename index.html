@@ -1822,12 +1822,13 @@ function abrirMbar(){let m=$('#mbar');if(!bSel.length){fecharMbar();return}
   if(!m){m=document.createElement('div');m.id='mbar';m.className='mbar';document.body.appendChild(m)}
   const L=LIV.find(x=>x.i===bEstado.i);const vs=[...bSel].sort((a,b)=>a-b);const ref=`${L.n} ${bEstado.c}.${vs.join(',')}`;
   m.innerHTML=`<div class="r"><b>${esc(ref)}</b><button class="ac" style="flex:0 0 auto;padding:0 12px" data-mx>Fechar</button></div>
-  <div class="r">${Object.entries(CORES).map(([k,c])=>`<button class="cor" data-mc="${k}" style="background:${c}" aria-label="Destacar em ${k}"></button>`).join('')}<button class="ac" style="flex:0 0 auto;padding:0 12px" data-mc="">Tirar</button></div>
-  <div class="r"><button class="ac" data-mrf>Referências</button><button class="ac" data-mcp>Copiar</button><button class="ac" data-msh>Compartilhar</button></div>`;
+  <div class="r">${Object.entries(CORES).map(([k,c])=>`<button class="cor" data-mc="${k}" style="background:${c}" aria-label="Destacar em ${k}"></button>`).join('')}<button class="ac" style="flex:0 0 auto;padding:0 12px" data-mc="">Tirar</button></div>${livreAssin()?'':'<p class="note" style="margin:2px 0 6px;font-size:12px">🔒 Destacar com cores e referências cruzadas: recursos para assinantes</p>'}
+  <div class="r"><button class="ac" data-mrf>Referências${livreAssin()?'':' 🔒'}</button><button class="ac" data-mcp>Copiar</button><button class="ac" data-msh>Compartilhar</button></div>`;
   const txt=()=>vs.map(v=>`${v} ${(BK[bEstado.i][bEstado.c-1]||[])[v-1]||''}`).join(' ')+`\n— ${ref} (${VERS[VER].s})`;
   m.onclick=async e=>{
     if(e.target.closest('[data-mx]')){fecharMbar();return}
-    const c=e.target.closest('[data-mc]');if(c){for(const v of vs){const k=`${bEstado.i}|${bEstado.c}|${v}`;if(c.dataset.mc)MARCAS[k]=c.dataset.mc;else delete MARCAS[k];const p=$('#bv'+v);if(p){if(c.dataset.mc)p.dataset.m=c.dataset.mc;else delete p.dataset.m}}store.set('marcas',MARCAS);fecharMbar();toast(c.dataset.mc?'Versículo destacado':'Destaque removido');return}
+    const c=e.target.closest('[data-mc]');if(c&&c.dataset.mc&&!livreAssin()){fecharMbar();pedeAssinatura('Destaques coloridos','Marcar versículos com cores é um recurso para assinantes.');return}if(c){for(const v of vs){const k=`${bEstado.i}|${bEstado.c}|${v}`;if(c.dataset.mc)MARCAS[k]=c.dataset.mc;else delete MARCAS[k];const p=$('#bv'+v);if(p){if(c.dataset.mc)p.dataset.m=c.dataset.mc;else delete p.dataset.m}}store.set('marcas',MARCAS);fecharMbar();toast(c.dataset.mc?'Versículo destacado':'Destaque removido');return}
+    if(e.target.closest('[data-mrf]')&&!livreAssin()){fecharMbar();pedeAssinatura('Referências cruzadas','As referências cruzadas da Bíblia são um recurso para assinantes.');return}
     if(e.target.closest('[data-mrf]')){const i_=bEstado.i,c_=bEstado.c;fecharMbar();mostrarRefsCruzadas(i_,c_,vs);return}
     if(e.target.closest('[data-mcp]')){try{await navigator.clipboard.writeText(txt());toast('Copiado')}catch(x){toast('Não foi possível copiar')}fecharMbar();return}
     if(e.target.closest('[data-msh]')){try{if(navigator.share)await navigator.share({text:txt()+'\n'+location.origin});else{await navigator.clipboard.writeText(txt());toast('Copiado')}}catch(x){}fecharMbar()}}}
