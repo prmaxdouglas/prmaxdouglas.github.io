@@ -896,6 +896,7 @@ body.offl{padding-top:30px}body.offl .reader{top:calc(env(safe-area-inset-top,0p
       <div class="notif" id="notif" hidden><b>Avisos de esboço novo</b><p id="notif-txt">Receba um aviso no celular toda segunda e quinta, quando sair esboço com mensagem novo.</p><button class="cta" id="b-notif" style="margin:0">Ativar avisos</button></div>
       <button class="cta" id="b-painel" hidden style="margin-top:6px">Painel do Autor</button>
       <button class="ghost" id="b-sair">Sair</button>
+      <button class="ghost" id="b-excluir" style="border:0;font-size:13px;color:#c97a6a;margin-top:2px">Excluir minha conta</button>
     </div>
     <div id="c-assinar" class="planos-venda" hidden></div>
     <div class="off-box" id="off-box" hidden></div>
@@ -1165,6 +1166,7 @@ $('#f-codigo').onsubmit=async e=>{e.preventDefault();const tk=$('#codigo').value
   if(error){msg('Código inválido ou vencido. Tente de novo.');return}
   msg('');$('#codigo').value='';$('#f-codigo').hidden=true;$('#f-email').hidden=false;await carregar();toast(sub?'Bem-vindo! Acervo liberado.':'Entrou, mas sem assinatura ativa.')};
 $('#b-sair').onclick=async()=>{store.set('off_estado',null);store.set('off_quando',0);try{await caches.delete('cc-dados')}catch(e){}if(!DEMO)await sb.auth.signOut().catch(()=>{});else store.set('demo_email','');email='';sub=false;autor=false;FULL={};await carregar();toast('Você saiu')};
+$('#b-excluir').onclick=async()=>{if(DEMO){toast('Indisponível na demonstração');return}if(!confirm('Excluir sua conta?\n\nSua conta e seus dados (anotações, agenda e esboços salvos) serão apagados para sempre. Se você tem assinatura paga, cancele também na Hotmart para não ser cobrado novamente.'))return;if(!confirm('Tem certeza? Esta ação não pode ser desfeita.'))return;toast('Excluindo conta…');const {error}=await sb.rpc('excluir_minha_conta');if(error){alert('Não foi possível excluir a conta agora. Tente novamente ou fale com o suporte.');return}await $('#b-sair').onclick();alert('Sua conta foi excluída.')};
 async function carregar(){
   try{
     if(DEMO){
