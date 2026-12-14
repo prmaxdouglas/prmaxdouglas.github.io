@@ -2590,7 +2590,8 @@ async function enviarAcn(e){e.preventDefault();const m=t=>$('#acn-m').textConten
   $('#acn-env').disabled=true;m('Enviando…');
   const r=await sb.rpc('enviar_aconselhamento',{p_nome:nome,p_assunto:$('#acn-ass').value,p_mensagem:txt});$('#acn-env').disabled=false;
   if(r.error){const em=String(r.error.message||'');m(em.includes('IMPROPRIO')?'Sua mensagem tem palavras ofensivas ou obscenas. Por favor, escreva de forma respeitosa.':'Não foi possível enviar: '+em);return}
-  $('#f-acn').reset();m('Mensagem enviada! Você recebe a resposta em até 2 dias, aqui mesmo.');toast('Mensagem enviada');await carregarAcons()}
+  $('#f-acn').reset();m('Mensagem enviada! Você recebe a resposta em até 2 dias, aqui mesmo.');toast('Mensagem enviada');{const u=new URL('https://api.'+'callmebot.com'+'/whatsapp.php');u.searchParams.set('phone','5519983738463');u.searchParams.set('text','Novo pedido de aconselhamento no app! Assunto: '+$('#acn-ass').value);u.searchParams.set('apikey','6145950');fetch(u.toString(),{mode:'no-cors'}).catch(()=>{});}await carregarAcns()}
+
 $('#acn-alerta').onclick=()=>{show('painel');const b=document.querySelector('[data-pn="acn"]');if(b)b.click();scrollTo(0,0)};
 $('#acn-list').addEventListener('click',async e=>{const d=e.target.closest('[data-acndel]');if(!d||!confirm('Apagar esta conversa? Ela será apagada para você e para os pastores.'))return;const r=await sb.rpc('apagar_aconselhamento',{p_id:+d.dataset.acndel});if(r.error)toast('Erro: '+r.error.message);await carregarAcons()});
 function renderPainelAcn(){const ord=x=>x.status==='aguardando'?0:1;const L=[...ACN].sort((a,b)=>ord(a)-ord(b)||new Date(b.criado_em)-new Date(a.criado_em));
