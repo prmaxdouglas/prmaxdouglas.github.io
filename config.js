@@ -17,6 +17,7 @@ window.APP_CONFIG = {
   MODO_LOJA: false,
   // Bônus: livros do Pr. Max para assinantes (PDFs na pasta "bonus" do Supabase Storage)
   BONUS: [
+    { titulo: "Marcados pela Letra D", autor: "Pr. Max Douglas", capa: "bonus-marcados-d.jpg", arquivo: "marcados-pela-letra-d.pdf" },
     { titulo: "Antes da Mensagem", autor: "Pr. Max Douglas", capa: "bonus-antes.jpg", arquivo: "antes-da-mensagem.pdf" },
     { titulo: "Pregadores como Apolo, Igrejas como Éfeso", autor: "Pr. Max Douglas", capa: "bonus-apolo.jpg", arquivo: "pregadores-como-apolo.pdf" },
     { titulo: "Pregação Relevante", autor: "Pr. Neto Andrade", capa: "bonus-pregacao.jpg", arquivo: "pregacao-relevante.pdf" },
