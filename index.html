@@ -674,7 +674,7 @@ body.offl{padding-top:30px}body.offl .reader{top:calc(env(safe-area-inset-top,0p
       <form id="f-com" class="form">
         <label for="cm-livro">Livro *</label><select id="cm-livro" required></select>
         <label for="cm-cap">Capítulo *</label><input id="cm-cap" type="number" min="1" max="150" required>
-        <label for="cm-fonte">Autor do comentário *</label><select id="cm-fonte"><option value="max">Palavra do Pr. Max</option><option value="mh">Matthew Henry (tradução)</option></select>
+        <label for="cm-fonte">Autor do comentário *</label><select id="cm-fonte"><option value="max">Palavra do Pr. Max</option><option value="mh">Matthew Henry (tradução)</option><option value="sp">Spurgeon (tradução)</option></select>
         <button class="ghost" type="button" id="cm-abrir">Abrir o que já existe neste capítulo</button>
         <label for="cm-txt">Comentário *</label><textarea id="cm-txt" required maxlength="300000" rows="12"></textarea>
         <p class="note">Deixe uma linha em branco entre os parágrafos. Para um título, comece a linha com ## e um espaço. Para negrito, escreva **assim**. Referências como Jo 3.16 viram link sozinhas.</p>
@@ -1899,7 +1899,8 @@ function abrirMbar(){let m=$('#mbar');if(!bSel.length){fecharMbar();return}
 function letraB(d){let z=store.get('bz',1);z=Math.min(1.8,Math.max(.8,+(z+d).toFixed(2)));store.set('bz',z);const t=$('.btxt');if(t)t.style.setProperty('--bz',z)}
 // ================= COMENTÁRIOS BÍBLICOS (assinantes) =================
 var COM_IDX=store.get('com_idx',[]);
-const FONTES_COM={max:'Palavra do Pr. Max',mh:'Comentário de Matthew Henry'};
+const FONTES_COM={max:'Palavra do Pr. Max',mh:'Comentário de Matthew Henry',sp:'Comentário de Spurgeon'};const ORD_COM=['max','mh','sp'];
+const CRED_COM={mh:'Matthew Henry, Commentary on the Whole Bible (1710), domínio público. Tradução e revisão: Construindo &amp; Compartilhando.',sp:'C. H. Spurgeon, The Treasury of David e sermões (séc. XIX), domínio público. Tradução e revisão: Construindo &amp; Compartilhando.'};
 const temCom=(i,c)=>(COM_IDX||[]).some(x=>x.livro===i&&x.capitulo===c);
 async function carregarComIdx(){if(DEMO||!sb)return;try{const r=await sb.rpc('capitulos_com_comentario');if(!r.error){COM_IDX=r.data||[];store.set('com_idx',COM_IDX)}}catch(e){}}
 function mdCom(t){const inl=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>').replace(/\n/g,'<br>');
@@ -1916,9 +1917,9 @@ async function renderCom(M,b){const c=bEstado.c;
   let L=[];try{const r=await sb.from('comentarios').select('*').eq('livro',b.i).eq('capitulo',c);L=r.error?[]:(r.data||[])}catch(e){}
   try{await apelidos()}catch(e){}
   if(bEstado.m!=='com'||bEstado.i!==b.i||bEstado.c!==c)return;
-  const ord=['max','mh'];L.sort((x,y)=>ord.indexOf(x.fonte)-ord.indexOf(y.fonte));
+  L.sort((x,y)=>ORD_COM.indexOf(x.fonte)-ORD_COM.indexOf(y.fonte));
   const esb=(D||[]).filter(x=>{const r=refCap(x.texto);return r&&r.i===b.i&&r.c===c});
-  M.innerHTML=topo+(L.length?L.map(x=>`<section class="comblk"><span class="k">${esc(FONTES_COM[x.fonte]||x.fonte)}</span><div class="comtxt">${mdCom(x.texto)}</div>${x.fonte==='mh'?'<p class="cred">Matthew Henry, Commentary on the Whole Bible (1710), domínio público. Tradução e revisão: Construindo &amp; Compartilhando.</p>':''}</section>`).join(''):(livreAssin()?'<p class="empty">Os comentários deste capítulo ainda estão sendo preparados.</p>':'<p class="empty">Os comentários são um recurso para assinantes.</p>'))
+  M.innerHTML=topo+(L.length?L.map(x=>`<section class="comblk"><span class="k">${esc(FONTES_COM[x.fonte]||x.fonte)}</span><div class="comtxt">${mdCom(x.texto)}</div>${CRED_COM[x.fonte]?'<p class="cred">'+CRED_COM[x.fonte]+'</p>':''}</section>`).join(''):(livreAssin()?'<p class="empty">Os comentários deste capítulo ainda estão sendo preparados.</p>':'<p class="empty">Os comentários são um recurso para assinantes.</p>'))
     +(esb.length?`<section class="comblk"><span class="k">Esboços com mensagens sobre este capítulo</span><div class="mlist">${esb.map(x=>`<button data-besb="${x.id}"><b>${esc(x.texto||'')}</b>${esc(x.titulo)}</button>`).join('')}</div></section>`:'');
   M.querySelectorAll('.comtxt').forEach(el=>linkarRefs(el))}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rcom]');if(!b)return;const [i,c]=b.dataset.rcom.split('|').map(Number);if($('#reader').classList.contains('on'))closeReader();abrirCom(i,c)});
@@ -1938,7 +1939,7 @@ async function renderBiblia(){fecharMbar();
   }else if(bEstado.m==='cap'){
     const b=L.find(x=>x.i===bEstado.i);const ch=(await livro(b.i))[bEstado.c-1]||[];
     M.innerHTML=`<button class="vback" data-bm="caps">← ${esc(b.n)}</button><h3 class="gt" style="font:700 22px Cinzel,serif;margin:4px 0 8px">${esc(b.n)} ${bEstado.c}</h3>
-    ${temCom(b.i,bEstado.c)?`<button class="cont2 bcom" data-bcom><small>📖 Comentários${livreAssin()?'':' · 🔒 assinantes'}</small>${[...new Set(COM_IDX.filter(x=>x.livro===b.i&&x.capitulo===bEstado.c).map(x=>x.fonte))].sort().reverse().map(f=>esc(FONTES_COM[f]||f)).join(' · ')}</button>`:''}${versChips()}<div class="btools"><button data-bz="-0.1" aria-label="Diminuir letra">A−</button><button data-bz="0.1" aria-label="Aumentar letra">A+</button><span class="sp"></span><small style="color:var(--soft);font-size:12px">Toque no versículo para destacar</small></div>
+    ${temCom(b.i,bEstado.c)?`<button class="cont2 bcom" data-bcom><small>📖 Comentários${livreAssin()?'':' · 🔒 assinantes'}</small>${[...new Set(COM_IDX.filter(x=>x.livro===b.i&&x.capitulo===bEstado.c).map(x=>x.fonte))].sort((a,b)=>ORD_COM.indexOf(a)-ORD_COM.indexOf(b)).map(f=>esc(FONTES_COM[f]||f)).join(' · ')}</button>`:''}${versChips()}<div class="btools"><button data-bz="-0.1" aria-label="Diminuir letra">A−</button><button data-bz="0.1" aria-label="Aumentar letra">A+</button><span class="sp"></span><small style="color:var(--soft);font-size:12px">Toque no versículo para destacar</small></div>
     <div class="btxt" style="--bz:${store.get('bz',1)};font-size:calc(17px*var(--bz,1))">${ch.map((t,k)=>{const mk=MARCAS[`${b.i}|${bEstado.c}|${k+1}`];return `<p id="bv${k+1}"${bEstado.v===k+1?' class="hl"':''}${mk?` data-m="${mk}"`:''}><sup>${k+1}</sup>${esc(t)}</p>`}).join('')}</div>
     <div class="bnav"><button data-bp="-1"${bEstado.i===1&&bEstado.c===1?' disabled':''}>← Anterior</button><button data-bp="1"${bEstado.i===66&&bEstado.c===b.c?' disabled':''}>Próximo →</button></div>`;
     store.set('ultimo_cap',{i:b.i,c:bEstado.c});
