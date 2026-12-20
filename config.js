@@ -48,7 +48,7 @@ window.APP_CONFIG = {
     ],
     valores: [
       { nome: "Hora/aula", detalhe: "Aula avulsa de 1 hora · pagamento no PIX", preco: "R$ 99,99" },
-      { nome: "Pacote mensal", detalhe: "No PIX ou no cartão parcelado", preco: "R$ 280,00" }
+           { nome: "Pacote mensal", detalhe: "4 aulas por mês, uma por semana (aulas extras conforme disponibilidade) · PIX ou cartão parcelado", preco: "R$ 280,00" }
     ],
     mensagem: "Olá, Pr. Max! Vi a Mentoria no app Construindo & Compartilhando e quero saber como agendar minha aula."
   },SUPORTE_EMAIL: "kmpdcmax@gmail.com",
