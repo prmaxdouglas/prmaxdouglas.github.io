@@ -35,7 +35,23 @@ window.APP_CONFIG = {
     copiaecola: "00020126360014br.gov.bcb.pix0114619696130001265204000053039865802BR5925IGREJA FAMILIA MINISTERIO6008CAMPINAS6226052271vQkz7uZBdcoGJJKCcCTC63043D48",
     qr: "doacao-qr.png"
   },
-  SUPORTE_EMAIL: "kmpdcmax@gmail.com",
+    MENTORIA: {
+    whatsapp: "5519983738463",
+    como: [
+      "Aulas particulares e ao vivo, por chamada de vídeo no WhatsApp.",
+      "Cada aula dura 1 hora. O que passar desse tempo é contado como tempo excedente e gera cobrança.",
+      "O tema pode ser proposto por você ou pelo professor: um esboço que esteja preparando, um texto que esteja estudando, um assunto ou o tema de uma de suas agendas.",
+      "Durante a aula você pode fazer perguntas, tirar dúvidas e comentar o que achar necessário.",
+      "Reserve um lugar onde se sinta à vontade e tenha em mãos sua Bíblia, um caderno, caneta ou lápis.",
+      "O dia e o horário são combinados diretamente com o Pr. Max pelo WhatsApp.",
+      "E, por fim, ore antes, para que sua mente e seu coração estejam preparados para receber a Palavra de Deus."
+    ],
+    valores: [
+      { nome: "Hora/aula", detalhe: "Aula avulsa de 1 hora · pagamento no PIX", preco: "R$ 99,99" },
+      { nome: "Pacote mensal", detalhe: "No PIX ou no cartão parcelado", preco: "R$ 280,00" }
+    ],
+    mensagem: "Olá, Pr. Max! Vi a Mentoria no app Construindo & Compartilhando e quero saber como agendar minha aula."
+  },SUPORTE_EMAIL: "kmpdcmax@gmail.com",
   // Chave pública das notificações (pode ficar pública)
   VAPID_PUBLIC: "BIxNXm-kZPtBgLpYRx0E1ZpuE284OO1NJt9G1xYy-icg0voACUwo8DLcSQ8OMYnuAgDphQ3QYdn2IYYxIJhNDWM"
 };
