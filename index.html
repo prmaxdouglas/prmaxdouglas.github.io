@@ -476,6 +476,7 @@ body.offl{padding-top:30px}body.offl .reader{top:calc(env(safe-area-inset-top,0p
 .pdf-menu{position:fixed;z-index:60;background:var(--card,#1a1815);border:1px solid var(--gold2,#8a6d1d);border-radius:12px;padding:6px;display:flex;flex-direction:column;min-width:190px;box-shadow:0 10px 30px rgba(0,0,0,.5)}.pdf-menu button{background:none;border:0;color:var(--ink,#f3ead8);text-align:left;padding:12px 14px;font:600 15px Inter,sans-serif;border-radius:8px}.pdf-menu button:active{background:rgba(212,175,55,.15)}
 .rbar{overflow-x:auto;scrollbar-width:none}.rbar::-webkit-scrollbar{display:none}
 .vers{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}.vers button{flex:1;min-height:40px;border-radius:999px;border:1px solid var(--line,#3a342a);background:none;color:var(--soft,#bcb3a2);font:600 13px Inter,sans-serif}.vers button[aria-pressed=true]{border-color:var(--gold,#d4b062);color:var(--gold,#d4b062);background:rgba(212,176,98,.08)}.xref{cursor:pointer;padding:8px 0;border-bottom:1px solid var(--line,#3a342a)}.xref b{color:var(--gold,#d4b062)}
+.mt-box .mt-dest{margin-top:12px!important;font-size:15.5px!important}.mt-q{text-align:center;color:var(--soft);margin:4px 0 10px}#mt-det h3{font:600 17px/1.3 Inter,sans-serif;margin:18px 0 8px}.mt-preco{display:flex;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0;background:var(--card2)}.mt-preco b{font:600 14.5px/1.3 Inter,sans-serif}.mt-preco small{display:block;color:var(--soft);font-size:12.5px;margin-top:3px}.mt-preco strong{white-space:nowrap;color:var(--gold,#d4b062);font-size:16px}
 .acn-info{border:1px solid var(--line,#3a342a);border-radius:16px;padding:12px 16px;margin:0 0 16px;background:rgba(212,176,98,.05)}.acn-info p{margin:6px 0;font:14px/1.55 Inter,sans-serif;color:var(--ink,#f3ecdf)}
 .acn-item{border:1px solid var(--line,#3a342a);border-radius:14px;padding:12px 14px;margin:0 0 12px;background:linear-gradient(160deg,var(--card2,#1a1713),#0f0e0c)}.acn-item .st{font:600 12px Inter,sans-serif;color:var(--gold,#d4b062)}.acn-item h4{margin:6px 0;font:700 16px/1.3 Inter,sans-serif;color:var(--ink,#f3ecdf)}.acn-item p{margin:0 0 8px;font:15px/1.6 Literata,serif;color:var(--ink,#f3ecdf)}
 .acn-item .rsp{border-left:3px solid var(--gold,#d4b062);padding:4px 0 0 12px;margin-top:10px}.acn-item .rsp b{display:block;font:600 13px Inter,sans-serif;color:var(--gold,#d4b062);margin-bottom:4px}
@@ -511,7 +512,8 @@ body.offl{padding-top:30px}body.offl .reader{top:calc(env(safe-area-inset-top,0p
       <button class="atalho" data-go="ilustr"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/></svg><b>Ilustrações &amp; Reflexões</b><span>Histórias e reflexões</span></button>
       <button class="atalho" data-go="devoc"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><b>Devocional</b><span>Uma palavra para a semana</span></button>
       <button class="atalho at-largo" data-meus="1"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M14 7l3 3"/></svg><b>Escreva seu esboço</b><span>Com dicas dos esboços do Pr. Max</span></button>
-      <button class="atalho at-largo" data-go="acons"><svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M12 17.5s-3.2-1.9-3.2-4a1.7 1.7 0 0 1 3.2-.8 1.7 1.7 0 0 1 3.2.8c0 2.1-3.2 4-3.2 4z"/></svg><b>Aconselhamento Familiar<span class="acn-dot" id="acn-dot" hidden>Nova resposta</span></b><span>Casamento e família · com o Pr. Max e a Pra. Auricarla</span></button>
+      <button class="atalho" data-go="acons"><svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M12 17.5s-3.2-1.9-3.2-4a1.7 1.7 0 0 1 3.2-.8 1.7 1.7 0 0 1 3.2.8c0 2.1-3.2 4-3.2 4z"/></svg><b>Aconselhamento Familiar<span class="acn-dot" id="acn-dot" hidden>Nova resposta</span></b><span>Casamento e família</span></button>
+      <button class="atalho" data-go="mentor"><svg viewBox="0 0 24 24"><path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6 11.3V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.7"/><path d="M22 9.5v5"/></svg><b>Mentoria</b><span>Aulas particulares com o Pr. Max</span></button>
     </div>
     <div id="sers-wrap" hidden><div class="sec"><h3>Séries para pregar</h3></div><div class="sers" id="sers"></div></div>
     <div style="height:18px"></div>
@@ -888,6 +890,20 @@ body.offl{padding-top:30px}body.offl .reader{top:calc(env(safe-area-inset-top,0p
     <div class="sec"><h3>Minhas conversas</h3></div>
     <div id="acn-list"></div>
   </section>
+  <section id="v-mentor" class="page" hidden>
+    <button class="vback" data-go="home">← Início</button>
+    <h2 class="gt">Mentoria</h2>
+    <p class="lead">Para estudantes da Bíblia e pregadores.</p>
+    <div class="acn-info mt-box">
+      <p>📖 Tem dificuldade de ler e entender a Bíblia?</p>
+      <p>✍️ Sente dificuldade para construir o seu esboço ou para pregá-lo?</p>
+      <p>🎤 Precisa de ajuda na preparação da sua mensagem?</p>
+      <p>🧭 Quer aprender sobre liderança e ministério?</p>
+      <p class="mt-dest">Que tal ter <b>aulas particulares com o Pr. Max Douglas</b>, por videoconferência?</p>
+    </div>
+    <div id="mt-mais-box"><p class="mt-q">Quer saber mais? Toque no botão abaixo.</p><button class="cta" id="mt-mais" style="width:100%">Quero saber mais</button></div>
+    <div id="mt-det" hidden></div>
+  </section>
   <section id="v-devoc" class="page" hidden>
     <button class="vback" data-go="home">← Início</button>
     <h2 class="gt">Devocional da semana</h2>
@@ -1150,7 +1166,7 @@ function renderConta(){if(typeof renderBonus==='function')renderBonus();
 }
 function renderFavs(){const L=D.filter(x=>favs.includes(x.id));$('#favlist').innerHTML=L.length?L.map(row).join(''):'<li class="empty">Toque no marcador dentro de um esboço com mensagem para guardá-lo aqui.</li>'}
 function renderAll(){if(typeof pintarDevHome==='function')pintarDevHome();if(typeof renderHome==='function')renderHome();renderThemes();renderWeek();renderList();renderFavs();renderConta();if(typeof renderExtras==='function')renderExtras()}
-function show(v){if(typeof fecharMbar==='function'&&v!=='biblia')fecharMbar();if(v==='home')renderHome();if(v==='ouvir')renderAudios();if(v==='painel'){renderPainel();renderPainelPA();renderPainelEx();renderPainelEst()}if(v==='pregadores')renderPregadores();if(v==='biblia')renderBiblia();if(v==='ilustr')renderIR();if(v==='acons')renderAcons();if(v==='devoc')renderDevoc();for(const s of['home','busca','autor','inicio','serie','pregadores','pregador','artigo','biblia','estudo','ouvir','favoritos','meus','conta','painel','ilustr','devoc','acons'])$('#v-'+s).hidden=s!==v;document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===({painel:'conta',busca:'home',acons:'home',autor:'home',pregadores:'home',pregador:'home',artigo:'home',serie:'home',favoritos:'home',meus:'home',estudo:'biblia'}[v]||v)));window.scrollTo(0,0)}
+function show(v){if(typeof fecharMbar==='function'&&v!=='biblia')fecharMbar();if(v==='home')renderHome();if(v==='ouvir')renderAudios();if(v==='painel'){renderPainel();renderPainelPA();renderPainelEx();renderPainelEst()}if(v==='pregadores')renderPregadores();if(v==='biblia')renderBiblia();if(v==='ilustr')renderIR();if(v==='acons')renderAcons();if(v==='devoc')renderDevoc();if(v==='mentor')renderMentor();for(const s of['home','busca','autor','inicio','serie','pregadores','pregador','artigo','biblia','estudo','ouvir','favoritos','meus','conta','painel','ilustr','devoc','acons','mentor'])$('#v-'+s).hidden=s!==v;document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===({painel:'conta',busca:'home',acons:'home',mentor:'home',autor:'home',pregadores:'home',pregador:'home',artigo:'home',serie:'home',favoritos:'home',meus:'home',estudo:'biblia'}[v]||v)));window.scrollTo(0,0)}
 const blk=([k,h])=>k==='p'?`<p>${h}</p>`:`<div class="${k==='q'?'lq':k}">${h}</div>`;
 async function conteudo(id){
   if(FULL[id])return FULL[id];
@@ -2607,6 +2623,17 @@ $('#rf-cancel').onclick=()=>{refEdit=null;$('#f-ref').reset();$('#rf-cancel').hi
 $('#rf-adm').addEventListener('click',async e=>{const ed=e.target.closest('[data-rfed]');if(ed){const x=REF.find(r=>r.id===+ed.dataset.rfed);if(!x)return;refEdit=x.id;$('#rf-cat').value=x.categoria;$('#rf-tit').value=x.titulo||'';$('#rf-txt').value=x.texto;$('#rf-pub').checked=!!x.publicado;$('#rf-cancel').hidden=false;$('#f-ref').scrollIntoView({behavior:'smooth'});return}
   const dl=e.target.closest('[data-rfdel]');if(dl&&confirm('Apagar esta reflexão?')){const r=await sb.from('reflexoes').delete().eq('id',+dl.dataset.rfdel);if(r.error)toast('Erro: '+r.error.message);await carregarRef();renderPainelRef()}});
 
+// ================= MENTORIA (aulas particulares, todos veem) =================
+function renderMentor(){$('#mt-det').hidden=true;$('#mt-mais-box').hidden=false}
+function mentorDetalhe(){const M=C.MENTORIA||{};const como=M.como&&M.como.length?M.como:['As aulas são individuais e ao vivo, por videoconferência.','O conteúdo é montado de acordo com a sua necessidade: leitura e interpretação da Bíblia, construção do esboço, pregação, preparação da mensagem, liderança e ministério.','O dia e o horário são combinados diretamente com o Pr. Max.'];
+  const val=(M.valores||[]).filter(v=>v&&v.nome);const tel=String(M.whatsapp||'').replace(/\D/g,'');
+  const wa=tel?'https://wa.me/'+tel+'?text='+encodeURIComponent(M.mensagem||'Olá, Pr. Max! Vi a Mentoria no app Construindo & Compartilhando e quero saber como agendar minha aula.'):'';
+  $('#mt-det').innerHTML=`<h3>Como funcionam as aulas</h3><div class="acn-info">${como.map(t=>'<p>✔️ '+esc(t)+'</p>').join('')}</div>
+  <h3>Valores</h3>${val.length?val.map(v=>`<div class="mt-preco"><div><b>${esc(v.nome)}</b>${v.detalhe?'<small>'+esc(v.detalhe)+'</small>':''}</div><strong>${esc(v.preco||'')}</strong></div>`).join(''):'<p class="lead">Consulte os valores com o Pr. Max pelo WhatsApp.</p>'}
+  ${M.obs?'<p class="lead" style="margin-top:10px">'+esc(M.obs)+'</p>':''}
+  ${wa?`<a class="cta" style="display:block;text-align:center;margin-top:16px" href="${wa}" target="_blank" rel="noopener">Quero agendar minha aula</a>`:''}`;
+  $('#mt-det').hidden=false;$('#mt-mais-box').hidden=true;$('#mt-det').scrollIntoView({behavior:'smooth',block:'start'})}
+$('#mt-mais').addEventListener('click',mentorDetalhe);
 // ================= ACONSELHAMENTO FAMILIAR (assinantes) =================
 let ACN=[],acnUid=null;const ACN_ASS=['Casamento','Vida íntima do casal','Filhos','Família e parentes','Crise ou separação','Outro'];
 const ACN_RUIM=/(^|[^a-z0-9])(porra|caralh\w*|buceta|boceta|piroca|foder|fod[aei]\w*|fdp|put[ao]s?|putaria\w*|vagabund\w*|vadia\w*|arrombad\w*|cuzao|cuzona|viad[ao]\w*|xoxota|xereca|punheta\w*|siririca|boquete\w*|merda\w*|bosta\w*|desgracad\w*|otari[ao]\w*|babaca\w*|retardad\w*|piranha\w*|cacete)(?=$|[^a-z0-9])/;
