@@ -361,6 +361,7 @@ nav.tabs button{font-size:11px}
 @media(min-width:700px){.hero{height:360px;border-radius:0 0 22px 22px}}
 @media(min-width:768px){.app,nav.tabs,.sheet>div,.vsheet>div{max-width:760px}.player{max-width:744px}.rbody{max-width:720px}}
 .planos-venda{display:grid;gap:10px;margin:14px 0 10px}
+.home-oferta{margin:6px 16px 14px;padding:16px;border:1px solid var(--gold2);border-radius:18px;background:linear-gradient(160deg,rgba(240,213,142,.10),rgba(11,10,9,.6))}.home-oferta h2{font:700 19px/1.25 Cinzel,serif;margin:0 0 6px}.home-oferta p{margin:0;color:var(--soft);font-size:14px;line-height:1.45}.home-oferta p b{color:var(--ink)}.home-oferta small{display:block;text-align:center;color:var(--soft);font-size:13px}.home-oferta small button{background:none;border:0;color:var(--gold);font:600 13px Inter,sans-serif;text-decoration:underline;cursor:pointer;padding:4px}
 .plano-btn{display:block;text-align:center;text-decoration:none;padding:12px 14px;border-radius:14px;min-height:52px;box-sizing:border-box}
 .plano-btn b{display:block;font-size:16px}.plano-btn small{display:block;font-size:12.5px;margin-top:3px;opacity:.85;font-weight:500}
 a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}
@@ -496,6 +497,7 @@ body.offl{padding-top:30px}body.offl .reader{top:calc(env(safe-area-inset-top,0p
       <button class="pill" id="sub-pill">Entrar</button>
       <div class="hero-txt"><h1 class="gt">Construindo &amp; Compartilhando</h1><div class="sc">Esboços com Mensagens</div><small>Pr. Max Douglas</small></div>
     </header>
+    <div class="home-oferta" id="home-oferta" hidden><h2 class="gt">Assine e libere todos os esboços com mensagens</h2><p>2 novos toda semana, séries para pregar, devocionais, ilustrações e muito mais. <b>Preço de lançamento: R$ 77,77 por 1 ano inteiro, só até 10/01.</b></p><div class="planos-venda"></div><small>Já é assinante? <button type="button" data-go="conta">Entrar</button></small></div>
     <p class="hello" id="hello"></p>
     <form class="gsearch" id="g-form" role="search"><input id="g-q" type="search" placeholder="Buscar em todo o app" aria-label="Buscar em todo o app"><button type="submit">Buscar</button></form>
     <div class="vdia" id="vdia" hidden></div>
@@ -1160,7 +1162,7 @@ function renderConta(){if(typeof renderBonus==='function')renderBonus();
   }
   $('#b-painel').hidden=!autor;
   const podeVender=!C.MODO_LOJA&&(C.CHECKOUT_URL||(C.PLANOS||[]).length);
-  $('#c-assinar').hidden=!(podeVender&&!sub);$('#sheetvenda').hidden=!(podeVender&&!sub);$('#sheetgo').className=(podeVender&&!sub)?'ghost':'cta';document.querySelectorAll('.planos-venda').forEach(e=>e.innerHTML=planosHTML());
+  $('#c-assinar').hidden=!(podeVender&&!sub);$('#home-oferta').hidden=!(podeVender&&!sub);$('#sheetvenda').hidden=!(podeVender&&!sub);$('#sheetgo').className=(podeVender&&!sub)?'ghost':'cta';document.querySelectorAll('.planos-venda').forEach(e=>e.innerHTML=planosHTML());
   pintarOffline();
   $('#c-suporte').innerHTML=C.SUPORTE_EMAIL?`Dúvidas: <span style="user-select:all">${esc(C.SUPORTE_EMAIL)}</span>`:'';
 }
@@ -2877,7 +2879,7 @@ const BV=[
  ['<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>','Planeje e ouça','Use as séries para pregar várias semanas, organize sua agenda de pregações, leia a Bíblia e ouça as mensagens e o Palavras que Sustentam.']];
 const FOTO_HTML='<div class="foto"><span>MD</span><img src="autor.jpg" alt="Pr. Max Douglas" onerror="this.remove()"></div>';
 function boasVindas(){
-  let seenBV=false;try{seenBV=localStorage.getItem('bv1')==='1'}catch(e){}if(seenBV)return;
+  let seenBV=false;try{seenBV=localStorage.getItem('bv1')==='1'}catch(e){}if(seenBV)return;if(/[?&](utm_|fbclid)/.test(location.search))return;
   const el=document.createElement('div');el.className='bv';el.setAttribute('role','dialog');el.setAttribute('aria-label','Boas-vindas');document.body.appendChild(el);let i=0;
   const fim=()=>{try{localStorage.setItem('bv1','1')}catch(e){}el.remove()};
   const r=()=>{el.innerHTML=`<div class="sl">${BV[i][0]==='FOTO'?FOTO_HTML:'<div class="ic">'+BV[i][0]+'</div>'}<h2 class="gt">${BV[i][1]}</h2><p>${BV[i][2]}</p>${BV[i][0]==='FOTO'?'<button class="lk" id="bv-a">Conhecer o autor</button>':''}</div><div class="dots">${BV.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div><div class="row"><button class="ghost" id="bv-p">${i?'Voltar':'Pular'}</button><button class="cta" id="bv-n" style="margin:0">${i<BV.length-1?'Próximo':'Começar'}</button></div>`;
