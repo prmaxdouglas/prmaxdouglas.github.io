@@ -411,6 +411,23 @@ a.ghost.plano-btn{border:1px solid var(--gold2);color:var(--ink)}a.cta.plano-btn
 .pdias button{display:flex;justify-content:space-between;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 6px;color:var(--ink);font-size:14.5px}
 .pdias button.ok{opacity:.55}.pdias button.hoje{border-color:var(--gold)}.pdias b{color:var(--gold);font-weight:600;min-width:62px}
 .printonly{display:none}
+/* Leitura dos esboços com mensagens: 4 cores (tópico, subtópico, frase, referência) e texto diagramado como livro */
+@media screen{
+.reader{--c-top:#f2c14e;--c-sub:#8fc7f2;--c-fra:#f3eee6;--c-ver:#a8dca0}
+.reader .rbody{color:var(--c-fra);line-height:1.6;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;font-variant-numeric:lining-nums}
+.reader .rbody>h3{color:var(--c-top);text-align:center;margin:34px 0 14px}
+.reader .rbody>p,.reader .rbody>.i,.reader .rbody>.note{margin:0 0 .7em;padding:0;color:var(--c-fra);text-align:justify}
+.reader .rbody>.note{font-style:italic}
+.reader .rbody>.t{margin:1.9em 0 .8em;padding:0 0 .45em;background:none;border:0;border-bottom:1px solid rgba(242,193,78,.45);border-radius:0;color:var(--c-top);font-weight:700;font-size:1.12em;line-height:1.35;text-align:left;hyphens:manual;-webkit-hyphens:manual;break-after:avoid}
+.reader .rbody>.s{margin:1.3em 0 .5em;padding:0;color:var(--c-sub);font-weight:600;font-size:1.03em;line-height:1.45;text-align:left;hyphens:manual;-webkit-hyphens:manual}
+.reader .rbody>.s+.s{margin-top:.6em}
+.reader .rbody>.i{padding-left:1.1em}
+.reader .rbody>.lq{margin:.3em 0 1em;padding:0 0 0 .9em;border-left:2px solid rgba(243,238,230,.3);color:var(--c-fra);font-style:italic;text-align:justify}
+.reader .rbody>.lq+.lq{margin-top:-.4em}
+.reader .rbody a.ref{color:var(--c-ver);text-decoration-color:rgba(168,220,160,.45)}
+.reader .rbody .gl{border-bottom-color:currentColor}
+.reader.pulpit .rbody{line-height:1.5}
+}
 @media print{
   body{background:#fff!important;color:#000!important}
   body>*:not(#reader){display:none!important}
@@ -2517,9 +2534,34 @@ function slidesDe(f,meu){const L=[];
   const cc=meu?f.conclusao:(f.conclusao||[]).map(b=>txtDe(b[1])).join(' ');if(cc)L.push({k:'frase',rot:'Conclusão',t:frase1(cc)});
   L.push({k:'fim',t:tit,sub:ref||''});return L}
 let SL_TEX=null;
-function sldFundo(c,i,img){const W=1920,H=1080;
+// Fundo por tema: cada foto é um arquivo fundo-<nome>.jpg. Nenhum slide fica sem imagem (reserva: biblia)
+const SL_FUNDOS=[
+  ['volta',/arrebat|segunda vinda|volta de (cristo|jesus)|escatolog|trombeta|que ele vem/],
+  ['ceia',/\bceia\b|\bpascoa\b|\bcalice\b/],
+  ['oracao',/\bora(r|cao|coes|ndo)\b|\bjejum|intercess|\bclamor\b|joelhos/],
+  ['missoes',/\bmissoes\b|missionari/],
+  ['contribuicao',/dizimo|\bofertas?\b|contribui/],
+  ['mulheres',/\bmulher(es)?\b|\bmaes?\b/],
+  ['jovens',/\bjove(m|ns)\b|juventude|adolescent/],
+  ['familia',/famil|casamento|\blar\b|\bconjug/],
+  ['adoracao',/\bador(ar|acao|ador|adores)\b|\blouvor/],
+  ['fogo',/avivamento|espirito santo|pentecost/],
+  ['cruz',/evangel|\bcruz\b|calvario|salvacao/],
+  ['lideranca',/\blider|\bpastore|\bobreiros?\b/],
+  ['fe',/\bfe\b|esperanca/],
+  ['vida',/vida crista/],
+  ['biblia',/doutrin|escrituras?\b|\bbiblia\b/]];
+const slNorm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const slTema=t=>{const n=slNorm(t),a=SL_FUNDOS.find(x=>x[1].test(n));return a?a[0]:''};
+const SL_FOTO={};
+async function sldFotos(f){const p=slTema(f.tema),geral=p&&!['fe','vida','biblia'].includes(p)?p:slTema(f.titulo)||p||'biblia';
+  SL.fundo=SL.lista.map(s=>(s.k==='top'&&slTema(s.t))||geral);
+  await Promise.all([...new Set([...SL.fundo,'biblia'])].filter(n=>!SL_FOTO[n]).map(async n=>{SL_FOTO[n]=await imgCarregada('fundo-'+n+'.jpg')}))}
+function sldFundo(c,i,img,tema,lado){const W=1920,H=1080;
   if(img){const k=Math.max(W/img.width,H/img.height),w=img.width*k,h=img.height*k;c.drawImage(img,(W-w)/2,(H-h)/2,w,h);
-    const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(0,0,0,.45)');g.addColorStop(1,'rgba(0,0,0,.8)');c.fillStyle=g;c.fillRect(0,0,W,H);return}
+    const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,tema?'rgba(0,0,0,.15)':'rgba(0,0,0,.45)');g.addColorStop(1,tema?'rgba(0,0,0,.5)':'rgba(0,0,0,.8)');c.fillStyle=g;c.fillRect(0,0,W,H);
+    if(tema){let l;if(lado){l=c.createLinearGradient(0,0,W,0);l.addColorStop(0,'rgba(0,0,0,.68)');l.addColorStop(.7,'rgba(0,0,0,.5)');l.addColorStop(1,'rgba(0,0,0,.1)')}else{l=c.createRadialGradient(W/2,H/2,100,W/2,H/2,W*.5);l.addColorStop(0,'rgba(0,0,0,.55)');l.addColorStop(1,'rgba(0,0,0,0)')}c.fillStyle=l;c.fillRect(0,0,W,H)}
+    return}
   c.fillStyle='#070605';c.fillRect(0,0,W,H);const st=i%6;
   if(st===1&&SL_TEX){c.globalAlpha=.35;c.drawImage(SL_TEX,0,0,W,H);c.globalAlpha=1}
   if(st===0||st===3){const x=st?W*.85:W*.5,y=st?-100:-200;for(let a=0;a<14;a++){c.save();c.translate(x,y);c.rotate(Math.PI*(.25+a*.04));c.fillStyle=`rgba(255,226,160,${.035+a%3*.01})`;c.fillRect(0,-18,2600,36);c.restore()}}
@@ -2531,7 +2573,7 @@ function sldLin(c,t,maxW,maxL){const w=t.split(/\s+/);let l='';const out=[];for(
 function sldTxt(c,t,x,y,maxW,lh,maxL){const w=t.split(/\s+/);let l='',n=0;const out=[];for(const p of w){const tt=l?l+' '+p:p;if(c.measureText(tt).width>maxW&&l){out.push(l);l=p}else l=tt}if(l)out.push(l);
   const L=out.slice(0,maxL);if(out.length>maxL)L[maxL-1]=L[maxL-1].replace(/\S*$/,'…');L.forEach((s,k)=>c.fillText(s,x,y+k*lh));return L.length}
 function sldDesenha(){const s=SL.lista[SL.i];if(!s)return;const cv=$('#sld-c'),c=cv.getContext('2d'),W=1920,H=1080;c.textBaseline='alphabetic';
-  sldFundo(c,SL.i,SL.img[SL.chave+':'+SL.i]);
+  {const sua=SL.img[SL.chave+':'+SL.i],foto=SL_FOTO[(SL.fundo||[])[SL.i]]||SL_FOTO.biblia;sldFundo(c,SL.i,sua||foto,!sua&&!!foto,s.k==='top')}
   const ouro=c.createLinearGradient(0,0,0,H);ouro.addColorStop(0,'#fff3cf');ouro.addColorStop(.6,'#e1bd6a');ouro.addColorStop(1,'#b88a3a');
   c.shadowColor='rgba(0,0,0,.65)';c.shadowBlur=18;c.textAlign='center';
   if(s.k==='capa'||s.k==='fim'){c.font="700 84px Cinzel";const yl=H/2-(sldLin(c,s.t,1600,4)*104+(s.sub?80:0))/2-40;c.fillStyle='#d4b062';c.font="600 30px Inter";c.fillText(s.k==='capa'?'E S B O Ç O   C O M   M E N S A G E M':'A  P A L A V R A  D E  H O J E',W/2,yl);
@@ -2550,6 +2592,7 @@ function sldDesenha(){const s=SL.lista[SL.i];if(!s)return;const cv=$('#sld-c'),c
 async function abrirSlides(f,meu){if(!livreAssin()){pedeAssinatura('Slides para assinantes','Transforme cada esboço em uma apresentação pronta para o telão.');return}
   if(!f){toast('Abra um esboço primeiro');return}SL.lista=slidesDe(f,meu);SL.i=0;SL.chave=meu?'m'+(f.id||0):'e'+f.id;
   if(!SL_TEX){SL_TEX=await imgCarregada('textura.jpg')}
+  await sldFotos(f);
   try{await Promise.all(["700 84px Cinzel","italic 400 48px Literata","500 46px Literata","600 30px Inter","110px 'Great Vibes'"].map(x=>document.fonts.load(x)))}catch(e){}
   $('#sld-v').hidden=false;document.body.style.overflow='hidden';sldDesenha();try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}
 const sldIr=d=>{SL.i=Math.max(0,Math.min(SL.lista.length-1,SL.i+d));sldDesenha()};
